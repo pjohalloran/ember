@@ -1,0 +1,27 @@
+# Replaces the removed astyle config. Read by CLion and clang-format.
+BasedOnStyle: LLVM
+Language: Cpp
+Standard: c++14
+ColumnLimit: 0
+UseTab: Always
+IndentWidth: 4
+TabWidth: 4
+BreakBeforeBraces: Allman
+PointerAlignment: Right
+SpacesInParentheses: true
+SpacesInSquareBrackets: false
+SpaceBeforeParens: ControlStatements
+NamespaceIndentation: All
+IndentCaseLabels: true
+IndentPPDirectives: AfterHash
+AccessModifierOffset: 0
+EmptyLineBeforeAccessModifier: Always
+AllowShortFunctionsOnASingleLine: None
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Never
+AllowShortCaseLabelsOnASingleLine: false
+SortIncludes: Never
+ReflowComments: false
+MaxEmptyLinesToKeep: 2
+KeepEmptyLinesAtTheStartOfBlocks: true
