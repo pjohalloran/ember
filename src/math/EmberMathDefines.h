@@ -1,6 +1,6 @@
 #pragma once
 #ifndef __EMBER_MATH_DEFINES_H
-#define __EMBER_MATH_DEFINES_H
+#	define __EMBER_MATH_DEFINES_H
 
 /*
  * @file EmberMathDefines.h
@@ -19,7 +19,7 @@
 // (Otherwise it returns an empty string)
 // Will also include std::string and std::streams.
 //
-#define EMBER_MATH_TO_STRING
+#	define EMBER_MATH_TO_STRING
 
 //
 // Use Cramer implementation of calculating the inverse of a Matrix.
@@ -37,18 +37,18 @@
 //
 
 // For common std math utils
-#include <cmath>
+#	include <cmath>
 
 // For memset, memcpy
-#include <cstring>
+#	include <cstring>
 
 // For info in 'ToString()'
-#ifdef EMBER_MATH_TO_STRING
-	#include <string>
-	#include <ostream>
-	#include <sstream>
-#endif
+#	ifdef EMBER_MATH_TO_STRING
+#		include <string>
+#		include <ostream>
+#		include <sstream>
+#	endif
 
-#include "core/EmberTypes.h"
+#	include "core/EmberTypes.h"
 
 #endif

@@ -1,6 +1,6 @@
 #pragma once
 #ifndef __EMBER_ABSTRACT_SYSTEM_H
-#define __EMBER_ABSTRACT_SYSTEM_H
+#	define __EMBER_ABSTRACT_SYSTEM_H
 
 /*
  * @file AbstractSystem.h
@@ -8,55 +8,56 @@
  * @date 17/12/2016
  */
 
-#include "core/Ember.h"
+#	include "core/Ember.h"
 
 namespace ember
 {
 	namespace app
 	{
 		using namespace ember::core;
-		
+
 		class AbstractSystem
 		{
 			private:
-			
-				I32 _initPriority;
-				I32 _updatePriority;
-				
+			I32 _initPriority;
+			I32 _updatePriority;
+
 			protected:
-			
-				bool _initialized;
-				
+			bool _initialized;
+
 			public:
-			
-				AbstractSystem( I32 initPriority, I32 updatePriority ) : _initPriority( initPriority ), _updatePriority( updatePriority ), _initialized( false ) { }
-				
-				virtual ~AbstractSystem() { }
-				
-				virtual bool VInitialize( int argc, char **argv ) = 0;
-				
-				virtual void VUpdate() = 0;
-				
-				virtual bool VShutdown() = 0;
-				
-				virtual const char *VGetSystemName() = 0;
-				
-				virtual bool VInitialized() const
-				{
-					return _initialized;
-				}
-				
-				inline I32 GetInitPriority() const
-				{
-					return _initPriority;
-				}
-				
-				inline I32 GetUpdatePriority() const
-				{
-					return _updatePriority;
-				}
+			AbstractSystem( I32 initPriority, I32 updatePriority ) : _initPriority( initPriority ), _updatePriority( updatePriority ), _initialized( false )
+			{
+			}
+
+			virtual ~AbstractSystem()
+			{
+			}
+
+			virtual bool VInitialize( int argc, char **argv ) = 0;
+
+			virtual void VUpdate() = 0;
+
+			virtual bool VShutdown() = 0;
+
+			virtual const char *VGetSystemName() = 0;
+
+			virtual bool VInitialized() const
+			{
+				return _initialized;
+			}
+
+			inline I32 GetInitPriority() const
+			{
+				return _initPriority;
+			}
+
+			inline I32 GetUpdatePriority() const
+			{
+				return _updatePriority;
+			}
 		};
-	}
-}
+	} // namespace app
+} // namespace ember
 
 #endif

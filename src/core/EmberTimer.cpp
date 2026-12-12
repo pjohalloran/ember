@@ -12,7 +12,7 @@
 namespace ember
 {
 	using namespace app;
-	
+
 	namespace core
 	{
 		void EmberTimer::Start()
@@ -21,20 +21,20 @@ namespace ember
 			{
 				return;
 			}
-			
+
 			_start = Application->Time()->GetCurrentTime();
 			_running = true;
 		}
-		
+
 		void EmberTimer::Stop()
 		{
 			if ( !_running )
 			{
 				return;
 			}
-			
+
 			_end = Application->Time()->GetCurrentTime();
 			_running = false;
 		}
-	}
-}
+	} // namespace core
+} // namespace ember

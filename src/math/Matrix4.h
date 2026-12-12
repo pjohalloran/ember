@@ -1,6 +1,6 @@
 #pragma once
 #ifndef __EMBER_MATRIX4_H
-#define __EMBER_MATRIX4_H
+#	define __EMBER_MATRIX4_H
 
 /*
  * @file Matrix4.h
@@ -8,12 +8,12 @@
  * @date 20/12/2016
  */
 
-#include "EmberMathDefines.h"
-#include "EmberMathUtils.h"
+#	include "EmberMathDefines.h"
+#	include "EmberMathUtils.h"
 
-#include "Vector4.h"
-#include "Vector3.h"
-#include "Point3.h"
+#	include "Vector4.h"
+#	include "Vector3.h"
+#	include "Point3.h"
 
 namespace ember
 {
@@ -56,8 +56,7 @@ namespace ember
 		class Matrix4
 		{
 			public:
-			
-				/*
+			/*
 				 * @enum INDEX
 				 *
 				 * The index where a particular element may be found in the 1D array.
@@ -70,70 +69,68 @@ namespace ember
 				 * greater than NUMBER_ELEMENTS-1 will cause a runtime memory index
 				 * access error.
 				 */
-				enum INDEX
-				{
-					M00 = 0,
-					M01,
-					M02,
-					M03,
-					M10,
-					M11,
-					M12,
-					M13,
-					M20,
-					M21,
-					M22,
-					M23,
-					M30,
-					M31,
-					M32,
-					M33,
-					NUMBER_ELEMENTS
-				};
-				
+			enum INDEX
+			{
+				M00 = 0,
+				M01,
+				M02,
+				M03,
+				M10,
+				M11,
+				M12,
+				M13,
+				M20,
+				M21,
+				M22,
+				M23,
+				M30,
+				M31,
+				M32,
+				M33,
+				NUMBER_ELEMENTS
+			};
+
 			private:
-			
-				F32 _mat[NUMBER_ELEMENTS];
-				
-				inline void GetColumnVectors( Vector4 &one, Vector4 &two, Vector4 &three, Vector4 &four ) const
-				{
-					one.Set( _mat[M00], _mat[M01], _mat[M02], _mat[M03] );
-					two.Set( _mat[M10], _mat[M11], _mat[M12], _mat[M13] );
-					three.Set( _mat[M20], _mat[M21], _mat[M22], _mat[M23] );
-					four.Set( _mat[M30], _mat[M31], _mat[M32], _mat[M33] );
-				}
-				
-				inline void GetRowVectors( Vector4 &one, Vector4 &two, Vector4 &three, Vector4 &four ) const
-				{
-					one.Set( _mat[M00], _mat[M10], _mat[M20], _mat[M30] );
-					two.Set( _mat[M01], _mat[M11], _mat[M21], _mat[M31] );
-					three.Set( _mat[M02], _mat[M12], _mat[M22], _mat[M32] );
-					four.Set( _mat[M03], _mat[M13], _mat[M23], _mat[M33] );
-				};
-				
-				/*
+			F32 _mat[NUMBER_ELEMENTS];
+
+			inline void GetColumnVectors( Vector4 &one, Vector4 &two, Vector4 &three, Vector4 &four ) const
+			{
+				one.Set( _mat[M00], _mat[M01], _mat[M02], _mat[M03] );
+				two.Set( _mat[M10], _mat[M11], _mat[M12], _mat[M13] );
+				three.Set( _mat[M20], _mat[M21], _mat[M22], _mat[M23] );
+				four.Set( _mat[M30], _mat[M31], _mat[M32], _mat[M33] );
+			}
+
+			inline void GetRowVectors( Vector4 &one, Vector4 &two, Vector4 &three, Vector4 &four ) const
+			{
+				one.Set( _mat[M00], _mat[M10], _mat[M20], _mat[M30] );
+				two.Set( _mat[M01], _mat[M11], _mat[M21], _mat[M31] );
+				three.Set( _mat[M02], _mat[M12], _mat[M22], _mat[M32] );
+				four.Set( _mat[M03], _mat[M13], _mat[M23], _mat[M33] );
+			};
+
+			/*
 				 * Get a component of the determinant (Determinant helper function).
 				 *
 				 * N.B.
 				 * This method was copied from the m3dInvertMatrix44 method from the
 				 * OpenGL Superbible, 5th edition.
 				 */
-				F32 Det3x3( const I32 i, const I32 j ) const;
-				
+			F32 Det3x3( const I32 i, const I32 j ) const;
+
 			public:
-			
-				explicit Matrix4();
-				
-				explicit Matrix4( const F32 scaler );
-				
-				explicit Matrix4( const F32 matrixArr[NUMBER_ELEMENTS] );
-				
-				explicit Matrix4( const F32 m00, const F32 m10, const F32 m20, const F32 m30, \
-				                  const F32 m01, const F32 m11, const F32 m21, const F32 m31, \
-				                  const F32 m02, const F32 m12, const F32 m22, const F32 m32, \
-				                  const F32 m03, const F32 m13, const F32 m23, const F32 m33 );
-				                  
-				/*
+			explicit Matrix4();
+
+			explicit Matrix4( const F32 scaler );
+
+			explicit Matrix4( const F32 matrixArr[NUMBER_ELEMENTS] );
+
+			explicit Matrix4( const F32 m00, const F32 m10, const F32 m20, const F32 m30,
+							  const F32 m01, const F32 m11, const F32 m21, const F32 m31,
+							  const F32 m02, const F32 m12, const F32 m22, const F32 m32,
+							  const F32 m03, const F32 m13, const F32 m23, const F32 m33 );
+
+			/*
 				 * Sets the elements according to the x, y and z direction vectors
 				 * and the translation/location point.
 				 *
@@ -146,27 +143,27 @@ namespace ember
 				 * @param location The position with respect to the eye
 				 *              coordinate system.
 				 */
-				explicit Matrix4( const Vector3 &xDir, const Vector3 &yDir, const Vector3 &zDir, const Point3 &location );
-				
-				Matrix4( const Matrix4 &matRef );
-				
-				~Matrix4() {};
-				
-				void LoadIdentity();
-				
-				void Zero();
-				
-				void Transpose();
-				
-				void Transposed( Matrix4 &outMatrix ) const;
-				
-				/*
+			explicit Matrix4( const Vector3 &xDir, const Vector3 &yDir, const Vector3 &zDir, const Point3 &location );
+
+			Matrix4( const Matrix4 &matRef );
+
+			~Matrix4() {};
+
+			void LoadIdentity();
+
+			void Zero();
+
+			void Transpose();
+
+			void Transposed( Matrix4 &outMatrix ) const;
+
+			/*
 				 * Return the determinant of this matrix.
 				 * Uses Laplaces' expansion.
 				 */
-				F32 Determinant() const;
-				
-				/*
+			F32 Determinant() const;
+
+			/*
 				 * Inverse this matrix.
 				 * Method used depends on the define flags used to compile
 				 * the lib (laplace or cramer).
@@ -177,9 +174,9 @@ namespace ember
 				 *              return true if the matrix has an inverse and false if
 				 *              not.
 				 */
-				bool Inverse();
-				
-				/*
+			bool Inverse();
+
+			/*
 				 * Return the inverse of this matrix.
 				 * Method used depends on the define flags used to compile
 				 * the lib (laplace or cramer).
@@ -190,158 +187,157 @@ namespace ember
 				 *              return true if the matrix has an inverse and false if
 				 *              not.
 				 */
-				bool Inversed( Matrix4 &outMatrix ) const;
-				
-				Matrix4 operator*( const Matrix4 &rhs ) const;
-				
-				Matrix4 &operator*=( const Matrix4 &rhs );
-				
-				Vector4 operator*( const Vector4 &rhs ) const;
-				
-				Matrix4 &operator=( const Matrix4 &rhs );
-				
-				inline F32 &operator []( const I32 index )
+			bool Inversed( Matrix4 &outMatrix ) const;
+
+			Matrix4 operator*( const Matrix4 &rhs ) const;
+
+			Matrix4 &operator*=( const Matrix4 &rhs );
+
+			Vector4 operator*( const Vector4 &rhs ) const;
+
+			Matrix4 &operator=( const Matrix4 &rhs );
+
+			inline F32 &operator[]( const I32 index )
+			{
+				return _mat[index];
+			};
+
+			inline F32 operator[]( I32 index ) const
+			{
+				return _mat[index];
+			};
+
+			inline const char *ToString() const
+			{
+#	ifdef EMBER_MATH_TO_STRING
+				std::stringstream conv;
+				conv << "|\t" << _mat[M00] << "\t" << _mat[M10] << "\t" << _mat[M20] << "\t" << _mat[M30] << "\t|\n";
+				conv << "|\t" << _mat[M01] << "\t" << _mat[M11] << "\t" << _mat[M21] << "\t" << _mat[M31] << "\t|\n";
+				conv << "|\t" << _mat[M02] << "\t" << _mat[M12] << "\t" << _mat[M22] << "\t" << _mat[M32] << "\t|\n";
+				conv << "|\t" << _mat[M03] << "\t" << _mat[M13] << "\t" << _mat[M23] << "\t" << _mat[M33] << "\t|";
+				return conv.str().c_str();
+#	else
+				return "";
+#	endif
+			};
+
+			inline const F32 *const GetComponentsConst() const
+			{
+				return _mat;
+			};
+
+			inline void GetPosition( Vector4 &pos ) const
+			{
+				pos.Set( _mat[M30], _mat[M31], _mat[M32], _mat[M33] );
+			};
+
+			inline void SetPosition( const Vector4 &pos )
+			{
+				_mat[M30] = pos.X();
+				_mat[M31] = pos.Y();
+				_mat[M32] = pos.Z();
+				_mat[M33] = pos.W();
+			};
+
+			inline void GetPosition( Point3 &pos ) const
+			{
+				Vector4 pos4;
+				GetPosition( pos4 );
+
+				if ( !Compare( pos4.W(), 0.0f ) )
 				{
-					return _mat[index];
-				};
-				
-				inline F32 operator []( I32 index ) const
+					pos.SetX( pos4.X() / pos4.W() );
+					pos.SetY( pos4.Y() / pos4.W() );
+					pos.SetZ( pos4.Z() / pos4.W() );
+				}
+				else
 				{
-					return _mat[index];
-				};
-				
-				inline const char *ToString() const
+					pos.SetX( pos4.X() );
+					pos.SetY( pos4.Y() );
+					pos.SetZ( pos4.Z() );
+				}
+			};
+
+			inline void SetPosition( const Point3 &pos )
+			{
+				_mat[M30] = pos.X();
+				_mat[M31] = pos.Y();
+				_mat[M32] = pos.Z();
+				_mat[M33] = 1.0f;
+			};
+
+			inline void XDir( Vector4 &xDir ) const
+			{
+				xDir.Set( _mat[M00], _mat[M01], _mat[M02], _mat[M03] );
+			};
+
+			inline void SetXDir( const Vector4 &xDir )
+			{
+				_mat[M00] = xDir.X();
+				_mat[M01] = xDir.Y();
+				_mat[M02] = xDir.Z();
+				_mat[M03] = xDir.W();
+			};
+
+			inline void YDir( Vector4 &yDir ) const
+			{
+				yDir.Set( _mat[M10], _mat[M11], _mat[M12], _mat[M13] );
+			};
+
+			inline void SetYDir( const Vector4 &yDir )
+			{
+				_mat[M10] = yDir.X();
+				_mat[M11] = yDir.Y();
+				_mat[M12] = yDir.Z();
+				_mat[M13] = yDir.W();
+			};
+
+			inline void ZDir( Vector4 &zDir ) const
+			{
+				zDir.Set( _mat[M20], _mat[M21], _mat[M22], _mat[M23] );
+			};
+
+			inline void SetZDir( const Vector4 &zDir )
+			{
+				_mat[M20] = zDir.X();
+				_mat[M21] = zDir.Y();
+				_mat[M22] = zDir.Z();
+				_mat[M23] = zDir.W();
+			};
+
+			inline void Set( const F32 *elementsArr )
+			{
+				memcpy( _mat, elementsArr, sizeof( F32 ) * NUMBER_ELEMENTS );
+			};
+
+			inline bool operator==( const Matrix4 &rhs ) const
+			{
+				// Optimization for when you compare a matrix to itself.
+				if ( this == &rhs )
 				{
-					#ifdef EMBER_MATH_TO_STRING
-					std::stringstream conv;
-					conv << "|\t" << _mat[M00] << "\t" << _mat[M10] << "\t" << _mat[M20] << "\t" << _mat[M30] << "\t|\n";
-					conv << "|\t" << _mat[M01] << "\t" << _mat[M11] << "\t" << _mat[M21] << "\t" << _mat[M31] << "\t|\n";
-					conv << "|\t" << _mat[M02] << "\t" << _mat[M12] << "\t" << _mat[M22] << "\t" << _mat[M32] << "\t|\n";
-					conv << "|\t" << _mat[M03] << "\t" << _mat[M13] << "\t" << _mat[M23] << "\t" << _mat[M33] << "\t|";
-					return conv.str().c_str();
-					#else
-					return "";
-					#endif
-				};
-				
-				inline const F32 *const GetComponentsConst() const
-				{
-					return _mat;
-				};
-				
-				inline void GetPosition( Vector4 &pos ) const
-				{
-					pos.Set( _mat[M30], _mat[M31], _mat[M32], _mat[M33] );
-				};
-				
-				inline void SetPosition( const Vector4 &pos )
-				{
-					_mat[M30] = pos.X();
-					_mat[M31] = pos.Y();
-					_mat[M32] = pos.Z();
-					_mat[M33] = pos.W();
-				};
-				
-				inline void GetPosition( Point3 &pos ) const
-				{
-					Vector4 pos4;
-					GetPosition( pos4 );
-					
-					if ( !Compare( pos4.W(), 0.0f ) )
-					{
-						pos.SetX( pos4.X() / pos4.W() );
-						pos.SetY( pos4.Y() / pos4.W() );
-						pos.SetZ( pos4.Z() / pos4.W() );
-					}
-					else
-					{
-						pos.SetX( pos4.X() );
-						pos.SetY( pos4.Y() );
-						pos.SetZ( pos4.Z() );
-					}
-				};
-				
-				inline void SetPosition( const Point3 &pos )
-				{
-					_mat[M30] = pos.X();
-					_mat[M31] = pos.Y();
-					_mat[M32] = pos.Z();
-					_mat[M33] = 1.0f;
-				};
-				
-				inline void XDir( Vector4 &xDir ) const
-				{
-					xDir.Set( _mat[M00], _mat[M01], _mat[M02], _mat[M03] );
-				};
-				
-				inline void SetXDir( const Vector4 &xDir )
-				{
-					_mat[M00] = xDir.X();
-					_mat[M01] = xDir.Y();
-					_mat[M02] = xDir.Z();
-					_mat[M03] = xDir.W();
-				};
-				
-				inline void YDir( Vector4 &yDir ) const
-				{
-					yDir.Set( _mat[M10], _mat[M11], _mat[M12], _mat[M13] );
-				};
-				
-				inline void SetYDir( const Vector4 &yDir )
-				{
-					_mat[M10] = yDir.X();
-					_mat[M11] = yDir.Y();
-					_mat[M12] = yDir.Z();
-					_mat[M13] = yDir.W();
-				};
-				
-				inline void ZDir( Vector4 &zDir ) const
-				{
-					zDir.Set( _mat[M20], _mat[M21], _mat[M22], _mat[M23] );
-				};
-				
-				inline void SetZDir( const Vector4 &zDir )
-				{
-					_mat[M20] = zDir.X();
-					_mat[M21] = zDir.Y();
-					_mat[M22] = zDir.Z();
-					_mat[M23] = zDir.W();
-				};
-				
-				inline void Set( const F32 *elementsArr )
-				{
-					memcpy( _mat, elementsArr, sizeof( F32 ) * NUMBER_ELEMENTS );
-				};
-				
-				inline bool operator==( const Matrix4 &rhs ) const
-				{
-					// Optimization for when you compare a matrix to itself.
-					if ( this == &rhs )
-					{
-						return true;
-					}
-					
-					for ( U32 i = 0; i < NUMBER_ELEMENTS; ++i )
-					{
-						if ( !Compare( _mat[i], rhs._mat[i] ) )
-						{
-							return false;
-						}
-					}
-					
 					return true;
-				};
-				
-				inline bool operator !=( const Matrix4 &rhs ) const
+				}
+
+				for ( U32 i = 0; i < NUMBER_ELEMENTS; ++i )
 				{
-					return !( *this == rhs );
-				};
-				
+					if ( !Compare( _mat[i], rhs._mat[i] ) )
+					{
+						return false;
+					}
+				}
+
+				return true;
+			};
+
+			inline bool operator!=( const Matrix4 &rhs ) const
+			{
+				return !( *this == rhs );
+			};
 		};
-		
+
 		extern const Matrix4 IdentityMatrix;
 		extern const Matrix4 ZeroMatrix;
-		
+
 		/*
 		 * Build a rotation MOVE matrix.
 		 *
@@ -357,7 +353,7 @@ namespace ember
 		 * @return Matrix4& The output matrix.
 		 */
 		Matrix4 &BuildRotationArbitraryMatrix4( const F32 angle, const Vector3 &axis, Matrix4 &outMatrix );
-		
+
 		/*
 		 * Build a rotation MOVE matrix about the X axis.
 		 *
@@ -375,7 +371,7 @@ namespace ember
 		 * @return Matrix4& The output matrix.
 		 */
 		Matrix4 &BuildRotationXMatrix4( const F32 angle, Matrix4 &outMatrix );
-		
+
 		/*
 		 * Build a rotation MOVE matrix about the Y axis.
 		 *
@@ -393,7 +389,7 @@ namespace ember
 		 * @return Matrix4& The output matrix.
 		 */
 		Matrix4 &BuildRotationYMatrix4( const F32 angle, Matrix4 &outMatrix );
-		
+
 		/*
 		 * Build a rotation MOVE matrix about the Z axis.
 		 *
@@ -411,7 +407,7 @@ namespace ember
 		 * @return Matrix4& The output matrix.
 		 */
 		Matrix4 &BuildRotationZMatrix4( const F32 angle, Matrix4 &outMatrix );
-		
+
 		/*
 		 * Build a translation MOVE matrix.
 		 *
@@ -421,7 +417,7 @@ namespace ember
 		 * @return Matrix4& The output matrix.
 		 */
 		Matrix4 &BuildTranslationMatrix4( const Point3 &pos, Matrix4 &outMatrix );
-		
+
 		/*
 		 * Build a scale MOVE matrix.
 		 *
@@ -433,7 +429,7 @@ namespace ember
 		 * @return Matrix4& The output matrix.
 		 */
 		Matrix4 &BuildScaleMatrix4( const Vector3 &scale, Matrix4 &outMatrix );
-		
+
 		/*
 		 * Build a scale MOVE matrix.
 		 *
@@ -447,7 +443,7 @@ namespace ember
 		 * @return Matrix4& The output matrix.
 		 */
 		Matrix4 &BuildScaleArbitraryMatrix4( const Vector3 &scale, const Point3 &pos, Matrix4 &outMatrix );
-		
+
 		/*
 		 * Build a look at VIEW matrix.
 		 *
@@ -464,7 +460,7 @@ namespace ember
 		 * @return Matrix4& The output matrix.
 		 */
 		Matrix4 &BuildLookAt( const Point3 &eyePos, const Point3 &atPos, const Vector3 &upVec, Matrix4 &outMatrix );
-		
+
 		/*
 		 * Build a perspective PROJECTION matrix.
 		 *
@@ -482,7 +478,7 @@ namespace ember
 		 * @return Matrix4& The output matrix.
 		 */
 		Matrix4 &BuildPerspectiveFov( const F32 fov, const F32 aspect, const F32 zNear, const F32 zFar, Matrix4 &outMatrix );
-		
+
 		/*
 		 * Build an orthographic PROJECTION matrix.
 		 *
@@ -502,13 +498,13 @@ namespace ember
 		 * @return Matrix4& The output matrix.
 		 */
 		Matrix4 &BuildOrthographic( const F32 xMin, const F32 xMax, const F32 yMin, const F32 yMax, const F32 zMin, const F32 zMax, Matrix4 &outMatrix );
-		
+
 		/*
 		 * Extract the rotation matrix from a Matrix4.
 		 *
 		 */
 		void ExtractRotationMatrix( const Matrix4 &matrix, Matrix3x3 rotMatArr );
-	}
-}
+	} // namespace math
+} // namespace ember
 
 #endif

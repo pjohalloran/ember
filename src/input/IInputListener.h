@@ -14,16 +14,17 @@ namespace ember
 	namespace input
 	{
 		using namespace ember::core;
-		
+
 		class IInputListener
 		{
 			public:
-			
-				virtual ~IInputListener() { }
-				
-				virtual I32 VGetPriority() const = 0;
+			virtual ~IInputListener()
+			{
+			}
+
+			virtual I32 VGetPriority() const = 0;
 		};
-	}
-}
+	} // namespace input
+} // namespace ember
 
 #endif

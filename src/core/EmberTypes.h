@@ -1,6 +1,6 @@
 #pragma once
 #ifndef __EMBER_GAME_TYPES_H
-#define __EMBER_GAME_TYPES_H
+#	define __EMBER_GAME_TYPES_H
 
 /*
  * @file EmberTypes.h
@@ -24,10 +24,10 @@ namespace ember
 		typedef unsigned long U64;
 		typedef float F32;
 		typedef double F64;
-		
+
 		// Matrix3x3 array definition (a F32 array as it is used in GLSL shaders only).
 		typedef F32 Matrix3x3[9];
-		
+
 		// TODO - i might not need these anymore depending on what i bring over from gameframework
 		// 		// unsigned long is 32 bits or 64 bits depending on the target architecture...
 		// 		// However, 3rd party data chunks used in framework (zlib (.zip), .wav) use 4 bytes for DWORD no matter
@@ -39,7 +39,7 @@ namespace ember
 		// 		typedef ember::core::U32 DWORD;
 		// 		typedef ember::core::U16 WORD;
 		// #endif
-	}
-}
+	} // namespace core
+} // namespace ember
 
 #endif

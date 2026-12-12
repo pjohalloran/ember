@@ -17,9 +17,9 @@ namespace ember
 		StringHash Hash( const char *str )
 		{
 			DCHECK_NOTNULL_F( str, "Hash() invalid parameter" );
-			
-			#if defined(STRING_HASH_DATABASE_ON)
-			
+
+#if defined( STRING_HASH_DATABASE_ON )
+
 			try
 			{
 				return StringHash( str, *ember::app::Application->StringHashDatabase() );
@@ -30,12 +30,12 @@ namespace ember
 				LOG_F( ERROR, "StringHashCollisionError occurred (%s)", error.str() );
 				throw;
 			}
-			
-			#else
-			
+
+#else
+
 			return StringHash( str, *ember::app::Application->StringHashDatabase() );
-			
-			#endif
+
+#endif
 		}
-	}
-}
+	} // namespace core
+} // namespace ember
