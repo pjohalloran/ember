@@ -23,6 +23,21 @@ cmake --build --preset macos-ninja-debug
 
 Build presets are named `<preset>-debug` (and `-release` for the Ninja ones). Output goes to `build/<preset>/` (`bin/<Config>/ember-test`, `lib/<Config>/`). `build/` is ignored. `CMAKE_EXPORT_COMPILE_COMMANDS` is on, so clangd and VS Code work.
 
+### Helper scripts
+Thin wrappers around the commands above, in `scripts/unix/` (`.sh`, for macOS and Linux) and `scripts/windows/` (`.bat`). Each starts from the repo root wherever it is run, and stops with a clear message on failure.
+
+| Script | What it does |
+|---|---|
+| `setup` | Checks `git`, `cmake`, `ninja` (and `pkg-config` on macOS), clones and bootstraps vcpkg to `~/vcpkg` if missing, runs `git submodule update --init`, and prints the `VCPKG_ROOT` line to add to your shell profile |
+| `configure [preset]` | `cmake --preset` (default `macos-ninja`, `linux-ninja` or `windows-vs` by OS) |
+| `build [preset] [debug\|release]` | Configures if needed, then builds (default Debug) |
+| `run [preset] [debug\|release]` | Builds, then launches `ember-test` from the build folder |
+| `xcode` | macOS only (`scripts/unix/xcode.sh`): configures `macos-xcode` and opens the project |
+| `clean [--vcpkg-cache]` | Deletes only `build/`. With the flag it also offers to delete vcpkg's binary cache, after a y/N prompt |
+| `format` | `clang-format -i` on changed and new `.h/.hpp/.c/.cpp` files, skipping `src/thirdparty/`, `src/flextGL/` and `build/` |
+
+Example: `scripts/unix/run.sh` or `scripts\windows\run.bat`. The `.sh` scripts are tested on macOS only (Ninja preset; `xcode.sh` and the `--vcpkg-cache` prompt were not exercised, and `format.sh` was only checked to fail cleanly without `clang-format`). **The `.bat` scripts and all Linux use are untested.**
+
 ### Layout
 - `CMakeLists.txt` (top level), `CMakePresets.json`, `vcpkg.json` (pinned `builtin-baseline`, Lua pinned to 5.4 with an override).
 - `cmake/EmberModule.cmake`: the `ember_sources( <folder> files... )` helper. `cmake/ThirdParty.cmake`: flextGL, string_id and Remotery targets.
