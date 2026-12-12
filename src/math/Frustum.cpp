@@ -11,7 +11,7 @@ namespace ember
 	namespace math
 	{
 
-		Frustrum::Frustrum() : _fov( PI / 4.0f ), _aspect( 1.0f ), _near( 1.0f ), _far( 1000.0f )
+		Frustrum::Frustrum() : _fov( static_cast<F32>( PI / 4.0 ) ), _aspect( 1.0f ), _near( 1.0f ), _far( 1000.0f )
 		{
 		}
 
@@ -43,7 +43,7 @@ namespace ember
 
 		void Frustrum::Init( const F32 fov, const F32 aspect, const F32 nearClip, const F32 farClip )
 		{
-			_fov = F32( DegreesToRadians( fov ) );
+			_fov = F32( DegreesToRadians( static_cast<F64>( fov ) ) );
 			_aspect = aspect;
 			_near = nearClip;
 			_far = farClip;

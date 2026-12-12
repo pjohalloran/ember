@@ -16,7 +16,7 @@ namespace ember
 	{
 		const char *RenderSystem::Name = "Render";
 
-		bool RenderSystem::VInitialize( int argc, char **argv )
+		bool RenderSystem::VInitialize( int /*argc*/, char ** /*argv*/ )
 		{
 			if ( VInitialized() )
 			{

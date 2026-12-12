@@ -351,18 +351,18 @@ namespace ember
 					   ( _vec[3] * rhsVecRef._vec[3] );
 			};
 
-			inline const char *ToString() const
+			inline std::string ToString() const
 			{
 #	ifdef EMBER_MATH_TO_STRING
 				std::stringstream strStream;
 				strStream << "[" << _vec[0] << ", " << _vec[1] << ", " << _vec[2] << ", " << _vec[3] << "]";
-				return strStream.str().c_str();
+				return strStream.str();
 #	else
 				return "";
 #	endif
 			}
 
-			inline const F32 *const GetComponentsConst() const
+			inline const F32 *GetComponentsConst() const
 			{
 				return _vec;
 			};

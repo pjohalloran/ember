@@ -15,7 +15,7 @@ namespace ember
 	{
 		const char *TimeSystem::Name = "Time";
 
-		bool TimeSystem::VInitialize( int argc, char **argv )
+		bool TimeSystem::VInitialize( int /*argc*/, char ** /*argv*/ )
 		{
 			if ( VInitialized() )
 			{

@@ -18,15 +18,15 @@ namespace ember
 {
 	namespace app
 	{
-		void OnGLFWErrorCallback( int error, const char *errorMsg )
+		void OnGLFWErrorCallback( [[maybe_unused]] int error, [[maybe_unused]] const char *errorMsg )
 		{
 			DLOG_F( ERROR, "GLFW error code = %i, message = %s", error, errorMsg );
 		}
 
-		const F32 WindowSystem::DPI = 25.4;
+		const F32 WindowSystem::DPI = 25.4F;
 		const char *WindowSystem::Name = "Window";
 
-		bool WindowSystem::VInitialize( int argc, char **argv )
+		bool WindowSystem::VInitialize( int /*argc*/, char ** /*argv*/ )
 		{
 			if ( VInitialized() )
 			{
@@ -146,8 +146,8 @@ namespace ember
 			int w, h;
 			glfwGetWindowSize( _window, &w, &h );
 
-			width = (F32)w;
-			height = (F32)h;
+			width = static_cast<F32>( w );
+			height = static_cast<F32>( h );
 
 			return true;
 		}
@@ -163,8 +163,8 @@ namespace ember
 			int w, h;
 			glfwGetFramebufferSize( _window, &w, &h );
 
-			width = (F32)w;
-			height = (F32)h;
+			width = static_cast<F32>( w );
+			height = static_cast<F32>( h );
 
 			return true;
 		}
@@ -195,7 +195,7 @@ namespace ember
 
 			int w, h;
 			glfwGetMonitorPhysicalSize( monitor, &w, &h );
-			dpi = mode->width / ( w / DPI );
+			dpi = static_cast<int>( static_cast<F32>( mode->width ) / ( static_cast<F32>( w ) / DPI ) );
 
 			return true;
 		}

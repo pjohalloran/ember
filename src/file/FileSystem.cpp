@@ -15,7 +15,7 @@ namespace ember
 	{
 		const char *FileSystem::Name = "File";
 
-		bool FileSystem::VInitialize( int argc, char **argv )
+		bool FileSystem::VInitialize( int /*argc*/, char ** /*argv*/ )
 		{
 			if ( VInitialized() )
 			{

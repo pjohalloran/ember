@@ -42,9 +42,11 @@
 // For memset, memcpy
 #	include <cstring>
 
+// For the return type of 'ToString()'
+#	include <string>
+
 // For info in 'ToString()'
 #	ifdef EMBER_MATH_TO_STRING
-#		include <string>
 #		include <ostream>
 #		include <sstream>
 #	endif

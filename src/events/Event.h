@@ -53,7 +53,7 @@ namespace ember
 			inline EmberVariant &operator[]( const I32 index )
 			{
 				DCHECK_GE_F( index, 0, "out of bounds lower" );
-				DCHECK_LT_F( index, ArgCount, "out of bounds upper" );
+				DCHECK_LT_F( static_cast<U32>( index ), ArgCount, "out of bounds upper" );
 
 				return Data[index];
 			};

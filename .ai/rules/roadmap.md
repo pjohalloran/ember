@@ -58,7 +58,11 @@ bullet, openal (or SoLoud), imgui, convertutf, gliml, unittest++, libcurl, stb h
 - Verify the `windows-vs` and `linux-ninja` presets on real machines (*untested*).
 - Split the single `ember` library into modules once the `core`/`app` include cycle is removed (*upcoming*).
 - Replace Remotery with Tracy, and optionally flextGL with glad (*upcoming*). Replace string_id with a small in-repo hash (*upcoming*). See `.ai/research/build-and-dependencies-evaluation.md`.
+- Make warnings errors by default (`EMBER_WARNINGS_AS_ERRORS`, for example in the debug presets, still overridable) once Linux (GCC) and Windows (MSVC) build without warnings (*upcoming*). Today it is off by default and only the macOS Clang build is known to be clean.
 - Real unit tests (*upcoming*).
+
+### Known issues
+- `Random::ValueF32()` in `src/math/Random.cpp` adds `0.5f` to a value in 0 to 1, so it returns 0.5 to 1.5. That looks wrong and needs a decision on the intended range.
 
 ## Reference reading
 Terse reading notes from the maintainer, from a file named `GameEngArch2.md`. It most likely refers to *Game Engine Architecture, 2nd edition* (inferred from the name; the numbers are unexplained, and are likely chapter numbers and book line or page ranges). Kept as-is:

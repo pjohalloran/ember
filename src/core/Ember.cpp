@@ -75,7 +75,7 @@ namespace ember
 #endif
 		}
 
-		bool GfCheckGlErrorTrc( const char *msg )
+		bool GfCheckGlErrorTrc( [[maybe_unused]] const char *msg )
 		{
 #if DEBUG
 			GLenum err = glGetError();

@@ -12,7 +12,7 @@ namespace ember
 	{
 		const char *ProfilerSystem::Name = "Profiler";
 
-		bool ProfilerSystem::VInitialize( int argc, char **argv )
+		bool ProfilerSystem::VInitialize( int /*argc*/, char ** /*argv*/ )
 		{
 			if ( VInitialized() )
 			{

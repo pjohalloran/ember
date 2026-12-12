@@ -18,7 +18,7 @@ namespace ember
 		{
 		}
 
-		bool EventSystem::VInitialize( int argc, char **argv )
+		bool EventSystem::VInitialize( int /*argc*/, char ** /*argv*/ )
 		{
 			if ( VInitialized() )
 			{

@@ -43,6 +43,9 @@ target_compile_definitions( ember PUBLIC
 	$<$<CONFIG:Release>:NDEBUG RELEASE>
 )
 
+# Warnings apply to ember's own code only.
+ember_enable_warnings( ember )
+
 add_subdirectory( app )
 add_subdirectory( core )
 add_subdirectory( events )

@@ -26,7 +26,7 @@ namespace ember
 		// GLFW Input callbacks
 		//
 
-		void OnGLFWKeyEvent( GLFWwindow *window, I32 key, I32 scanCode, I32 action, I32 mods )
+		void OnGLFWKeyEvent( GLFWwindow * /*window*/, I32 key, I32 scanCode, I32 action, I32 mods )
 		{
 			DLOG_F( INFO, "key %i scanCode %i action %i mods %i", key, scanCode, action, mods );
 
@@ -38,13 +38,13 @@ namespace ember
 			Application->Input()->TriggerKey( key, scanCode, action, mods );
 		}
 
-		void OnGLFWCharacterInputEvent( GLFWwindow *window, U32 codePoint, I32 mods )
+		void OnGLFWCharacterInputEvent( GLFWwindow * /*window*/, U32 codePoint, I32 mods )
 		{
 			DLOG_F( INFO, "codePoint %i mods %i", codePoint, mods );
 			Application->Input()->TriggerCharacterInput( codePoint, mods );
 		}
 
-		void OnGLFWMouseButtonEvent( GLFWwindow *window, I32 button, I32 action, I32 mods )
+		void OnGLFWMouseButtonEvent( GLFWwindow * /*window*/, I32 button, I32 action, I32 mods )
 		{
 			DLOG_F( INFO, "button %i action %i mods %i", button, action, mods );
 
@@ -56,16 +56,16 @@ namespace ember
 			Application->Input()->TriggerMouseButton( button, action, mods );
 		}
 
-		void OnGLFWMouseMovedEvent( GLFWwindow *window, F64 x, F64 y )
+		void OnGLFWMouseMovedEvent( GLFWwindow * /*window*/, F64 x, F64 y )
 		{
 			DLOG_F( INFO, "x %f y %f", x, y );
-			Application->Input()->TriggerMouseMove( Point2( (F32)x, (F32)y ) );
+			Application->Input()->TriggerMouseMove( Point2( static_cast<F32>( x ), static_cast<F32>( y ) ) );
 		}
 
-		void OnGLFWMouseScrollEvent( GLFWwindow *window, F64 xOffset, F64 yOffset )
+		void OnGLFWMouseScrollEvent( GLFWwindow * /*window*/, F64 xOffset, F64 yOffset )
 		{
 			DLOG_F( INFO, "xOffset %f yOffset %f", xOffset, yOffset );
-			Application->Input()->TriggerMouseScroll( Point2( (F32)xOffset, (F32)yOffset ) );
+			Application->Input()->TriggerMouseScroll( Point2( static_cast<F32>( xOffset ), static_cast<F32>( yOffset ) ) );
 		}
 
 		void OnGLFWJoystickPluggedEvent( I32 joy, I32 event )
@@ -74,7 +74,7 @@ namespace ember
 			Application->Input()->TriggerGamePadConnnection( joy, event );
 		}
 
-		void OnGLFWFileDropEvent( GLFWwindow *window, I32 count, const I8 **paths )
+		void OnGLFWFileDropEvent( GLFWwindow * /*window*/, I32 count, const I8 **paths )
 		{
 			if ( count <= 0 || paths == nullptr )
 			{
@@ -91,7 +91,7 @@ namespace ember
 
 		const char *InputSystem::Name = "Input";
 
-		bool InputSystem::VInitialize( int argc, char **argv )
+		bool InputSystem::VInitialize( int /*argc*/, char ** /*argv*/ )
 		{
 			if ( VInitialized() )
 			{
@@ -160,7 +160,7 @@ namespace ember
 		// InputSystem Trigger API
 		//
 
-		void InputSystem::TriggerKey( I32 key, I32 scanCode, I32 action, I32 mods )
+		void InputSystem::TriggerKey( I32 key, I32 /*scanCode*/, I32 action, I32 /*mods*/ )
 		{
 			for ( IKeyboardListener *i : _keyboardListeners )
 			{
@@ -175,7 +175,7 @@ namespace ember
 			}
 		}
 
-		void InputSystem::TriggerCharacterInput( U32 codePoint, I32 mods )
+		void InputSystem::TriggerCharacterInput( U32 codePoint, I32 /*mods*/ )
 		{
 			for ( IKeyboardListener *i : _keyboardListeners )
 			{
@@ -206,7 +206,7 @@ namespace ember
 			_prevMouse = positionCopy;
 		}
 
-		void InputSystem::TriggerMouseButton( I32 button, I32 action, I32 mods )
+		void InputSystem::TriggerMouseButton( I32 button, I32 action, I32 /*mods*/ )
 		{
 			for ( IMouseListener *i : _mouseListeners )
 			{
@@ -270,7 +270,7 @@ namespace ember
 
 			if ( it != container.end() )
 			{
-				LOG_F( WARNING, "Tried to add duplicate pointer to Listeners (%p)", listener );
+				LOG_F( WARNING, "Tried to add duplicate pointer to Listeners (%p)", static_cast<const void *>( listener ) );
 				return false;
 			}
 

@@ -207,7 +207,7 @@ namespace ember
 				return _mat[index];
 			};
 
-			inline const char *ToString() const
+			inline std::string ToString() const
 			{
 #	ifdef EMBER_MATH_TO_STRING
 				std::stringstream conv;
@@ -215,13 +215,13 @@ namespace ember
 				conv << "|\t" << _mat[M01] << "\t" << _mat[M11] << "\t" << _mat[M21] << "\t" << _mat[M31] << "\t|\n";
 				conv << "|\t" << _mat[M02] << "\t" << _mat[M12] << "\t" << _mat[M22] << "\t" << _mat[M32] << "\t|\n";
 				conv << "|\t" << _mat[M03] << "\t" << _mat[M13] << "\t" << _mat[M23] << "\t" << _mat[M33] << "\t|";
-				return conv.str().c_str();
+				return conv.str();
 #	else
 				return "";
 #	endif
 			};
 
-			inline const F32 *const GetComponentsConst() const
+			inline const F32 *GetComponentsConst() const
 			{
 				return _mat;
 			};

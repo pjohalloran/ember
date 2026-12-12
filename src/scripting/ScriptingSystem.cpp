@@ -84,7 +84,7 @@ namespace ember
 			_initialized = true;
 		}
 
-		bool ScriptingSystem::VInitialize( int argc, char **argv )
+		bool ScriptingSystem::VInitialize( int /*argc*/, char ** /*argv*/ )
 		{
 			return true;
 		}

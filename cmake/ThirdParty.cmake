@@ -15,13 +15,13 @@ add_subdirectory( ${PROJECT_SOURCE_DIR}/src/thirdparty/string_id string_id EXCLU
 add_library( string_id INTERFACE )
 target_link_libraries( string_id INTERFACE foonathan_string_id )
 # The headers sit next to the sources, which its CMake file does not export.
-target_include_directories( string_id INTERFACE ${PROJECT_SOURCE_DIR}/src/thirdparty/string_id )
+target_include_directories( string_id SYSTEM INTERFACE ${PROJECT_SOURCE_DIR}/src/thirdparty/string_id )
 
 # ----- Remotery: git submodule, plain C files -------------------------------
 if( EMBER_ENABLE_PROFILER )
 	set( REMOTERY_DIR ${PROJECT_SOURCE_DIR}/src/thirdparty/Remotery/lib )
 	add_library( Remotery STATIC ${REMOTERY_DIR}/Remotery.c )
-	target_include_directories( Remotery PUBLIC ${REMOTERY_DIR} )
+	target_include_directories( Remotery SYSTEM PUBLIC ${REMOTERY_DIR} )
 	target_compile_definitions( Remotery PUBLIC RMT_ENABLED=1 RMT_USE_OPENGL=1 )
 	if( UNIX AND NOT APPLE )
 		find_package( Threads REQUIRED )

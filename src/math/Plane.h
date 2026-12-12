@@ -126,12 +126,12 @@ namespace ember
 				 */
 			void GetNearestPoint( const Point3 &pt, Point3 &nearestPlanePt ) const;
 
-			inline const char *ToString() const
+			inline std::string ToString() const
 			{
 #	ifdef EMBER_MATH_TO_STRING
 				std::stringstream strStream;
 				strStream << "[ Normal = " << _normal.ToString() << ", D = " << _d << " ]";
-				return strStream.str().c_str();
+				return strStream.str();
 #	else
 				return "";
 #	endif

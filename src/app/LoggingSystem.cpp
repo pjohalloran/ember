@@ -45,7 +45,7 @@ namespace ember
 					std::string name = logFileConfig["name"];
 					int type = logFileConfig["type"];
 					int level = logFileConfig["level"];
-					loguru::add_file( name.c_str(), ( loguru::FileMode )type, ( loguru::Verbosity )level );
+					loguru::add_file( name.c_str(), static_cast<loguru::FileMode>( type ), static_cast<loguru::Verbosity>( level ) );
 				} } );
 
 			loguru::g_stderr_verbosity = logConfig["error_level"];

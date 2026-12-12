@@ -45,6 +45,9 @@ Example: `scripts/unix/run.sh` or `scripts\windows\run.bat`. The `.sh` scripts a
 - **Add a source file:** add its name to that folder's `CMakeLists.txt` and re-run `cmake --preset`. Headers need nothing. Lists are explicit, not globbed.
 - It is one library because `core` and `app` include each other. Splitting it into several libraries is **upcoming** and needs that cycle removed first.
 
+### Warnings
+`cmake/Warnings.cmake` defines `ember_enable_warnings( <target> )`, applied to `ember` and `ember-test` only (never third-party code). Clang/GCC get `-Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wcast-align -Wnull-dereference -Wdouble-promotion -Wformat=2 -Wimplicit-fallthrough`; MSVC gets `/W4`. Pass `-DEMBER_WARNINGS_AS_ERRORS=ON` to fail on any warning (off by default). Only Clang on macOS has been checked, in Debug and Release. New code should build without warnings; use `static_cast`, `[[maybe_unused]]` or a commented-out parameter name rather than silencing a flag.
+
 ### Agent notes
 - Check tools with `which` (`cmake`, `ninja`, `clang-format`) before running them, and report what you could not verify instead of guessing.
 - A build writes a lot of files under `build/` and `~/vcpkg`. Don't run it unless asked or clearly needed to verify your change.

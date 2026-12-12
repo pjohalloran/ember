@@ -110,7 +110,7 @@ namespace ember
 		{
 			eastl::sort( _systems.begin(), _systems.end(), SortForShutdown );
 
-			for ( U32 i = 0, size = _systems.size(); i < size; ++i )
+			for ( U32 i = 0, size = static_cast<U32>( _systems.size() ); i < size; ++i )
 			{
 				if ( _systems[i] != nullptr )
 				{
@@ -161,7 +161,7 @@ namespace ember
 		{
 			bool result = true;
 
-			for ( U32 i = 0, size = _systems.size(); ( result && i < size ); ++i )
+			for ( U32 i = 0, size = static_cast<U32>( _systems.size() ); ( result && i < size ); ++i )
 			{
 				if ( _systems[i] != nullptr )
 				{
@@ -184,7 +184,7 @@ namespace ember
 
 			rmt_BeginCPUSample( VUpdate, 0 );
 
-			for ( U32 i = 0, size = _systems.size(); i < size; ++i )
+			for ( U32 i = 0, size = static_cast<U32>( _systems.size() ); i < size; ++i )
 			{
 				if ( _systems[i] != nullptr )
 				{

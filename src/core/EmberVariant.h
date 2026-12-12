@@ -91,7 +91,8 @@ namespace ember
 					return *this;
 				}
 
-				memcpy( this, (void *)&rhs, sizeof( EmberVariant ) );
+				// EmberVariant is plain data held in a union, so a raw byte copy is fine.
+				memcpy( static_cast<void *>( this ), static_cast<const void *>( &rhs ), sizeof( EmberVariant ) );
 
 				return *this;
 			};
@@ -99,7 +100,7 @@ namespace ember
 			inline void Clear()
 			{
 				type = TypeUndefined;
-				memset( this, 0, sizeof( EmberVariant ) );
+				memset( static_cast<void *>( this ), 0, sizeof( EmberVariant ) );
 			}
 
 			inline bool IsValid() const

@@ -374,7 +374,7 @@ namespace ember
 				return outMatrix;
 			}
 
-			const F32 radians = F32( DegreesToRadians( angle ) );
+			const F32 radians = F32( DegreesToRadians( static_cast<F64>( angle ) ) );
 			const F32 sinAngle = F32( sin( radians ) );
 			const F32 cosAngle = F32( cos( radians ) );
 
@@ -412,7 +412,7 @@ namespace ember
 
 		Matrix4 &BuildRotationXMatrix4( const F32 angle, Matrix4 &outMatrix )
 		{
-			const F32 radians = F32( DegreesToRadians( angle ) );
+			const F32 radians = F32( DegreesToRadians( static_cast<F64>( angle ) ) );
 			const F32 sinAngle = F32( sin( radians ) );
 			const F32 cosAngle = F32( cos( radians ) );
 
@@ -428,7 +428,7 @@ namespace ember
 
 		Matrix4 &BuildRotationYMatrix4( const F32 angle, Matrix4 &outMatrix )
 		{
-			const F32 radians = F32( DegreesToRadians( angle ) );
+			const F32 radians = F32( DegreesToRadians( static_cast<F64>( angle ) ) );
 			const F32 sinAngle = F32( sin( radians ) );
 			const F32 cosAngle = F32( cos( radians ) );
 
@@ -444,7 +444,7 @@ namespace ember
 
 		Matrix4 &BuildRotationZMatrix4( const F32 angle, Matrix4 &outMatrix )
 		{
-			const F32 radians = F32( DegreesToRadians( angle ) );
+			const F32 radians = F32( DegreesToRadians( static_cast<F64>( angle ) ) );
 			const F32 sinAngle = F32( sin( radians ) );
 			const F32 cosAngle = F32( cos( radians ) );
 
@@ -537,7 +537,7 @@ namespace ember
 		{
 			outMatrix.LoadIdentity();
 
-			const F32 yMax = zNear * tanf( F32( DegreesToRadians( fov ) ) * 0.5f );
+			const F32 yMax = zNear * tanf( F32( DegreesToRadians( static_cast<F64>( fov ) ) ) * 0.5f );
 			const F32 yMin = -yMax;
 			const F32 xMin = yMin * aspect;
 			const F32 xMax = -xMin;

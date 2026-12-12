@@ -36,4 +36,5 @@ include( cmake/ThirdParty.cmake )
 
 # ----- Engine -------------------------------------------------------------
 include( cmake/EmberModule.cmake )
+include( cmake/Warnings.cmake )
 add_subdirectory( src )

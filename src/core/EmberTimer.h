@@ -22,7 +22,7 @@ namespace ember
 			bool _running;
 
 			public:
-			EmberTimer() : _running( false ), _start( -1.0 ), _end( -1.0 )
+			EmberTimer() : _start( -1.0 ), _end( -1.0 ), _running( false )
 			{
 			}
 
