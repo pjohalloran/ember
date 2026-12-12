@@ -4,6 +4,8 @@ ember is a hobby C++ game engine. All rules and skills live in `.ai/` so every a
 
 Rules (imported in full):
 @.ai/rules/00-overview.md
+@.ai/rules/roadmap.md
+@.ai/rules/opengl-loader.md
 @.ai/rules/build-and-test.md
 @.ai/rules/code-style.md
 @.ai/rules/dependencies.md

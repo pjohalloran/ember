@@ -19,4 +19,4 @@ All libs are git submodules in `src/thirdparty/` (see `.gitmodules`) and are bui
 - Hide third-party types behind an ember abstraction or typedef where practical (see `StringHash` in `src/core/EmberStringHash.h`). Exceptions exist (`eastl::` containers, `filesystem::path`, loguru macros are used directly).
 - A new dependency needs explicit maintainer approval, a submodule entry, a build script in `projects/thirdparty_build_scripts/`, and a line in this table and the README. The `.gitmodules` file notes the TODO's research list (bullet, openal or SoLoud, imgui, stb, enkiTS, ...); none is added yet.
 - Check a lib's version in its submodule before assuming an API. Use official docs, not memory.
-- **Upcoming:** a dependency audit (versions, licences, what can go) and CMake-based fetching. `notes/TODO.md` mentions conan, but conan is not used today.
+- **Upcoming:** a dependency audit (versions, licences, what can go) and CMake-based fetching. `roadmap.md` mentions conan, but conan is not used today.

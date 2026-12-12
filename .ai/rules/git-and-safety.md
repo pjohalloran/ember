@@ -9,7 +9,7 @@
 - Never edit `src/thirdparty/` submodule contents or commit a submodule pointer change unasked.
 
 ## Do
-- Read `notes/TODO.md` and the relevant `.ai/rules/` file before changing code.
+- Read `roadmap.md` and the relevant `.ai/rules/` file before changing code.
 - Keep changes small and in ember's style. Match the file you are in.
 - Say what you ran and what you could not run.
 - Update the rule files in the same change when you change the build, layout or conventions.

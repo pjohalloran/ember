@@ -19,6 +19,8 @@ Non-negotiables, in case you skip that:
 | File | Covers |
 |---|---|
 | `.ai/rules/00-overview.md` | What ember is, goals, repo layout, the engine's systems |
+| `.ai/rules/roadmap.md` | Goals, what is done, what is open (migrated from the old notes folder) |
+| `.ai/rules/opengl-loader.md` | Regenerating the flextGL OpenGL loader |
 | `.ai/rules/build-and-test.md` | Current premake5/cmake build, styling script, tests, planned CLion/CMake migration |
 | `.ai/rules/code-style.md` | C/C++ conventions, inferred from the code and marked by source |
 | `.ai/rules/dependencies.md` | Third-party libs, how they are built, rules for adding or removing one |

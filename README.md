@@ -28,7 +28,7 @@ Hobbiyst game programming experiments.
 - Open the VS 2017 solution in `projects\generated_project\`.
 
 ## OpenGL Context
-Currently, an OpenGL 4.1 Core Context is used, for instructions on how to setup ember to be used with a different OpenGL profile, [see](notes/GeneratingOpenGLExtensions.md)
+Currently, an OpenGL 4.1 Core Context is used, for instructions on how to setup ember to be used with a different OpenGL profile, [see](.ai/rules/opengl-loader.md)
 
 ## Uses
 - glfw (http://http://www.glfw.org/)

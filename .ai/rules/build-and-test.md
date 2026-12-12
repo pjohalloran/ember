@@ -31,4 +31,4 @@ There is no automated test suite today. `src/ember-test/main.cpp` is a manual de
 The maintainer plans to move to a CLion-friendly build (CMake). Until a thread lands it:
 - Treat the premake5 setup above as the source of truth.
 - Don't add `CMakeLists.txt` or remove premake files unless asked.
-- When it lands, update this file in the same change, and note it in `notes/DONE.md`.
+- When it lands, update this file in the same change, and record it in `roadmap.md`.

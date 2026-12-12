@@ -2,7 +2,7 @@
 
 Each rule is tagged with where it comes from:
 - **[format]** enforced by `.clang-format` / `.editorconfig` (these replaced the old `astyle.conf`; the rules came from it)
-- **[TODO]** stated in `notes/TODO.md` or the README
+- **[TODO]** stated in `roadmap.md` (the former TODO notes) or the README
 - **[build]** set by the premake files
 - **[inferred]** the maintainer's habit, seen consistently in `src/`
 - **[mixed]** the code is inconsistent; the rule says what to do in new code
