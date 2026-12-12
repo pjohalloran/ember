@@ -57,12 +57,12 @@ bullet, openal (or SoLoud), imgui, convertutf, gliml, unittest++, libcurl, stb h
 ### Build and tooling
 - Verify the `windows-vs` and `linux-ninja` presets on real machines (*untested*).
 - Split the single `ember` library into modules once the `core`/`app` include cycle is removed (*upcoming*).
-- Replace Remotery with Tracy, and optionally flextGL with glad (*upcoming*). Replace string_id with a small in-repo hash (*upcoming*). See `.ai/research/build-and-dependencies-evaluation.md`.
+- Replace Remotery with Tracy, and optionally flextGL with glad (*upcoming*). Remove string_id (planned): replace it with a small in-repo hash behind `StringHash`, and drop the `string_id` submodule and the `string_id` target in `cmake/ThirdParty.cmake`. Until then it is kept and its collision database stays off (*upcoming*). See `.ai/research/build-and-dependencies-evaluation.md`.
 - Make warnings errors by default (`EMBER_WARNINGS_AS_ERRORS`, for example in the debug presets, still overridable) once Linux (GCC) and Windows (MSVC) build without warnings (*upcoming*). Today it is off by default and only the macOS Clang build is known to be clean.
 - Real unit tests (*upcoming*).
 
 ### Known issues
-- `STRING_HASH_DATABASE_ON` (string_id's collision-checking database) is not defined by the CMake build, so it is off everywhere. The old Premake build enabled it for Debug. Decide whether to define it for Debug in `src/CMakeLists.txt`.
+- `STRING_HASH_DATABASE_ON` (string_id's collision-checking database) is not defined by the CMake build, so it is off everywhere (the old Premake build enabled it for Debug). Decision: leave it off, since string_id is to be removed (see the string_id item under Build and tooling).
 - `Random::ValueF32()` in `src/math/Random.cpp` adds `0.5f` to a value in 0 to 1, so it returns 0.5 to 1.5. That looks wrong and needs a decision on the intended range.
 
 ## Reference reading
