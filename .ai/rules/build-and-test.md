@@ -39,7 +39,7 @@ Thin wrappers around the commands above, in `scripts/unix/` (`.sh`, for macOS an
 Example: `scripts/unix/run.sh` or `scripts\windows\run.bat`. The `.sh` scripts are tested on macOS only (Ninja preset; `xcode.sh` and the `--vcpkg-cache` prompt were not exercised, and `format.sh` was only checked to fail cleanly without `clang-format`). **The `.bat` scripts and all Linux use are untested.**
 
 ### Layout
-- `CMakeLists.txt` (top level), `CMakePresets.json`, `vcpkg.json` (pinned `builtin-baseline`, Lua pinned to 5.4 with an override).
+- `CMakeLists.txt` (top level), `CMakePresets.json`, `vcpkg.json` (pinned `builtin-baseline`, Lua follows the vcpkg baseline, currently 5.5.1; pin an older one with an `overrides` entry).
 - `cmake/EmberModule.cmake`: the `ember_sources( <folder> files... )` helper. `cmake/ThirdParty.cmake`: flextGL, string_id and Remotery targets.
 - `src/CMakeLists.txt` defines the single static library `ember` (C++20) and its links and platform defines (`TARGET_OS_MAC`, `_WINDOWS`). Each of `src/app`, `core`, `events`, `file`, `input`, `math`, `scripting` has a small `CMakeLists.txt` that lists its `.cpp` files. `src/ember-test/` builds the `ember-test` demo.
 - **Add a source file:** add its name to that folder's `CMakeLists.txt` and re-run `cmake --preset`. Headers need nothing. Lists are explicit, not globbed.

@@ -8,7 +8,7 @@ Most libraries come from vcpkg (manifest mode, `vcpkg.json`, pinned by `builtin-
 | EASTL | vcpkg `eastl` | Containers and algorithms (`eastl::vector`, `eastl::hash_map`, `eastl::sort`). Headers are included as `<EASTL/...>` |
 | loguru | vcpkg `loguru` | Logging (`LOG_F`, `DLOG_F`) and checks (`DCHECK_*_F`). Built as a library: don't define `LOGURU_IMPLEMENTATION` |
 | sol2 | vcpkg `sol2` | Lua bindings, included as `<sol/sol.hpp>`. Needs C++17 or later |
-| lua | vcpkg `lua`, pinned to 5.4 | Scripting runtime. LuaJIT is not used |
+| lua | vcpkg `lua` (5.5.1 at the current baseline) | Scripting runtime. Lua 5.5 with sol2 3.5.0 was checked with a small test program, not with real engine scripts. LuaJIT is not used |
 | string_id (foonathan) | submodule, built with `add_subdirectory` | `StringHash`, the `"text"_id` literal. Not in vcpkg |
 | Remotery | submodule, plain C files | Profiler (`EMBER_ENABLE_PROFILER` CMake option). Not in vcpkg. Replacing it with Tracy is **upcoming** |
 | flextGL | generated loader checked in under `src/flextGL/`; the submodule is only the generator | OpenGL 4.1 core function loader (see `opengl-loader.md`). Replacing it with glad is **upcoming** and optional |

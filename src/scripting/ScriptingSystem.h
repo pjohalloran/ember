@@ -9,8 +9,6 @@
 
 #include "app/AbstractSystem.h"
 
-//#define SOL_USING_CXX_LUA
-//#define SOL_USING_CXX_LUAJIT
 #include <sol/sol.hpp>
 
 namespace ember

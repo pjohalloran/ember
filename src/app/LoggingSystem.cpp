@@ -10,8 +10,6 @@
 
 #include <loguru/loguru.hpp>
 
-//#define SOL_USING_CXX_LUA
-//#define SOL_USING_CXX_LUAJIT
 #include <sol/sol.hpp>
 
 #include "app/EmberApp.h"

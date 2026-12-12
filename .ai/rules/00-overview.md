@@ -20,7 +20,7 @@ Early stage. It builds with CMake (C++20) and opens a GLFW window with an OpenGL
 | `src/events/` | `Event` (id plus up to 8 `EmberVariant` args) and `EventSystem` (still a skeleton) |
 | `src/file/` | `FileSystem` (exe path, uses `std::filesystem`) |
 | `src/input/` | `InputSystem` and listener interfaces for keyboard, mouse and gamepad |
-| `src/scripting/` | `ScriptingSystem` (sol2 plus Lua 5.4) |
+| `src/scripting/` | `ScriptingSystem` (sol2 plus Lua 5.5) |
 | `src/math/` | Vector3/4, Point2/3, Matrix4, Plane, Frustum, BoundingSphere/Cube, Random |
 | `src/ember-test/` | Demo console app (`main.cpp`) |
 | `src/flextGL/` | Generated OpenGL loader (see `opengl-loader.md`) |

@@ -70,10 +70,7 @@ namespace ember
 								  sol::lib::math,
 								  sol::lib::table,
 								  sol::lib::debug,
-								  sol::lib::bit32,
-								  sol::lib::io,
-								  sol::lib::ffi,
-								  sol::lib::jit );
+								  sol::lib::io );
 
 			if ( !InitDefaultConfig() )
 			{

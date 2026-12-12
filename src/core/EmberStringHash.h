@@ -3,7 +3,7 @@
 #	define __EMBER_STRING_HASH_H
 
 // These defines tell string_id to actually store strings in an in memory db and do checks for collisions at runtime
-// Check premake file but as of writing, its only on for DEBUG builds
+// STRING_HASH_DATABASE_ON is not defined by the CMake build yet (the old Premake build turned it on for DEBUG builds)
 #	if defined( STRING_HASH_DATABASE_ON )
 #		define FOONATHAN_STRING_ID_DATABASE
 #		define FOONATHAN_STRING_ID_MULTITHREADED

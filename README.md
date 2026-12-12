@@ -35,5 +35,5 @@ Currently, an OpenGL 4.1 Core Context is used, for instructions on how to setup 
 - `std::filesystem`
 - string_id (https://github.com/foonathan/string_id)
 - sol2 (https://github.com/ThePhD/sol2)
-- Lua 5.4 (https://www.lua.org)
+- Lua 5.5 (https://www.lua.org)
 - vcpkg (https://vcpkg.io)

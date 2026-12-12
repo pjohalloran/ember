@@ -62,6 +62,7 @@ bullet, openal (or SoLoud), imgui, convertutf, gliml, unittest++, libcurl, stb h
 - Real unit tests (*upcoming*).
 
 ### Known issues
+- `STRING_HASH_DATABASE_ON` (string_id's collision-checking database) is not defined by the CMake build, so it is off everywhere. The old Premake build enabled it for Debug. Decide whether to define it for Debug in `src/CMakeLists.txt`.
 - `Random::ValueF32()` in `src/math/Random.cpp` adds `0.5f` to a value in 0 to 1, so it returns 0.5 to 1.5. That looks wrong and needs a decision on the intended range.
 
 ## Reference reading
