@@ -64,6 +64,17 @@
 	
 	#include <assert.h>
 	
+#elif defined( __linux__ )
+
+	#include <assert.h>
+	#include "flextGL/flextGL.h"
+	#include <GLFW/glfw3.h>
+	#define GLFW_FUNC_PRE GLFWAPI
+
+	#define RMT_ENABLED 1
+	#define RMT_USE_OPENGL 1
+	#include "Remotery.h"
+
 #elif TARGET_OS_IPHONE || TARGET_IPHONE_SIMULATOR
 	
 	#ifdef __APPLE__

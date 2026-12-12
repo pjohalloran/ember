@@ -1,0 +1,16 @@
+{
+	"$comment": "Dependencies installed by vcpkg when CMake configures (manifest mode). string_id, Remotery and flextGL are not here: see cmake/ThirdParty.cmake.",
+	"name": "ember",
+	"version": "0.1.0",
+	"builtin-baseline": "db20020a4860fff83f4345c0f67f24eba553b7d7",
+	"dependencies": [
+		"glfw3",
+		"eastl",
+		"loguru",
+		"sol2",
+		"lua"
+	],
+	"overrides": [
+		{ "$comment": "Lua 5.4 only, see the migration plan.", "name": "lua", "version": "5.4.8" }
+	]
+}

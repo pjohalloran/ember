@@ -14,6 +14,6 @@ Rules (imported in full):
 @.ai/rules/skills.md
 @.ai/rules/git-and-safety.md
 
-Non-negotiables: read-only git is fine without asking, anything that writes (commit, push, PR) only when explicitly requested; `src/thirdparty/` (never edit or format it) and `gameframework` are read-only; no exceptions or RTTI in new code, C++14 only; document what exists, mark planned work as upcoming; never invent facts or commands.
+Non-negotiables: read-only git is fine without asking, anything that writes (commit, push, PR) only when explicitly requested; `src/thirdparty/` (never edit or format it) and `gameframework` are read-only; no exceptions or RTTI in new code, C++20; document what exists, mark planned work as upcoming; never invent facts or commands.
 
 Skills: portable folders in `.ai/skills/<name>/SKILL.md` only (never in `.claude/`, `.codex/` or `.agents/`; see `.ai/rules/skills.md`). Skill: `style-changes` (`.ai/skills/style-changes/SKILL.md`), run it after every completed code change.

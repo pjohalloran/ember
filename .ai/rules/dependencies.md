@@ -1,22 +1,23 @@
 # Dependencies
 
-All libs are git submodules in `src/thirdparty/` (see `.gitmodules`) and are built or copied into `include/` and `lib/` by `projects/thirdparty_build_scripts/<lib>.lua`. Never edit submodule contents.
+Most libraries come from vcpkg (manifest mode, `vcpkg.json`, pinned by `builtin-baseline`). A few are git submodules in `src/thirdparty/` (see `.gitmodules`) or checked in. Never edit submodule contents. See `build-and-test.md` for how to build.
 
-| Lib | Use |
-|---|---|
-| glfw | Window, input, OpenGL context |
-| flextGL | OpenGL function loader (generated, checked in under `src/flextGL/`) |
-| EASTL | Containers and algorithms (`eastl::vector`, `eastl::hash_map`, `eastl::sort`) |
-| loguru | Logging (`LOG_F`, `DLOG_F`) and checks (`DCHECK_*_F`) |
-| Remotery | Profiler (opt in through the `Remotery.*` options) |
-| filesystem (wjakob) | `filesystem::path` |
-| string_id (foonathan) | `StringHash`, the `"text"_id` literal |
-| sol2 | Lua bindings |
-| lua / luajit | Scripting runtime (`sol2.Config` chooses) |
+| Lib | Source | Use |
+|---|---|---|
+| glfw | vcpkg `glfw3` | Window, input, OpenGL context |
+| EASTL | vcpkg `eastl` | Containers and algorithms (`eastl::vector`, `eastl::hash_map`, `eastl::sort`). Headers are included as `<EASTL/...>` |
+| loguru | vcpkg `loguru` | Logging (`LOG_F`, `DLOG_F`) and checks (`DCHECK_*_F`). Built as a library: don't define `LOGURU_IMPLEMENTATION` |
+| sol2 | vcpkg `sol2` | Lua bindings, included as `<sol/sol.hpp>`. Needs C++17 or later |
+| lua | vcpkg `lua`, pinned to 5.4 | Scripting runtime. LuaJIT is not used |
+| string_id (foonathan) | submodule, built with `add_subdirectory` | `StringHash`, the `"text"_id` literal. Not in vcpkg |
+| Remotery | submodule, plain C files | Profiler (`EMBER_ENABLE_PROFILER` CMake option). Not in vcpkg. Replacing it with Tracy is **upcoming** |
+| flextGL | generated loader checked in under `src/flextGL/`; the submodule is only the generator | OpenGL 4.1 core function loader (see `opengl-loader.md`). Replacing it with glad is **upcoming** and optional |
+| `std::filesystem` | C++ standard library | Paths (`FileSystem`). Use the `std::error_code` overloads, no exceptions |
 
 ## Rules
 - Prefer header-only libs, then static libs. No dynamic libs except OpenGL.
-- Hide third-party types behind an ember abstraction or typedef where practical (see `StringHash` in `src/core/EmberStringHash.h`). Exceptions exist (`eastl::` containers, `filesystem::path`, loguru macros are used directly).
-- A new dependency needs explicit maintainer approval, a submodule entry, a build script in `projects/thirdparty_build_scripts/`, and a line in this table and the README. The `.gitmodules` file notes the TODO's research list (bullet, openal or SoLoud, imgui, stb, enkiTS, ...); none is added yet.
-- Check a lib's version in its submodule before assuming an API. Use official docs, not memory.
-- **Upcoming:** a dependency audit (versions, licences, what can go) and CMake-based fetching. `roadmap.md` mentions conan, but conan is not used today.
+- Hide third-party types behind an ember abstraction or typedef where practical (see `StringHash` in `src/core/EmberStringHash.h`). Exceptions exist (`eastl::` containers, loguru macros, `std::filesystem::path` are used directly).
+- A new dependency needs explicit maintainer approval. Prefer adding it to `vcpkg.json` and a `find_package` in the top-level `CMakeLists.txt`. If vcpkg does not have it, use a submodule and a target in `cmake/ThirdParty.cmake`. Add a line to this table and the README.
+- Updating a vcpkg package means changing `builtin-baseline` (or an `overrides` entry) in `vcpkg.json` and checking the build.
+- Check a lib's version before assuming an API. Use official docs, not memory.
+- **Upcoming:** removing the string_id dependency (a small in-repo hash) and switching Remotery to Tracy. See `.ai/research/build-and-dependencies-evaluation.md` for the evaluation.

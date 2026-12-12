@@ -1,0 +1,54 @@
+# The ember engine library. Each folder below adds its own source files to it.
+
+add_library( ember STATIC )
+
+# Code includes headers rooted at src/, like "core/Ember.h".
+target_include_directories( ember PUBLIC ${CMAKE_CURRENT_SOURCE_DIR} )
+
+target_link_libraries( ember PUBLIC
+	glfw
+	EASTL
+	loguru::loguru
+	sol2::sol2
+	${LUA_LIBRARIES}
+	string_id
+	flextGL
+)
+target_include_directories( ember PUBLIC ${LUA_INCLUDE_DIR} )
+
+if( EMBER_ENABLE_PROFILER )
+	target_link_libraries( ember PUBLIC Remotery )
+endif()
+
+# The engine code chooses its platform branch with these defines.
+if( APPLE )
+	target_compile_definitions( ember PUBLIC TARGET_OS_MAC=1 )
+	find_library( COCOA Cocoa REQUIRED )
+	find_library( IOKIT IOKit REQUIRED )
+	find_library( COREVIDEO CoreVideo REQUIRED )
+	find_library( OPENGL OpenGL REQUIRED )
+	target_link_libraries( ember PUBLIC ${COCOA} ${IOKIT} ${COREVIDEO} ${OPENGL} )
+elseif( WIN32 )
+	target_compile_definitions( ember PUBLIC _WINDOWS NOMINMAX )
+	target_link_libraries( ember PUBLIC opengl32 )
+elseif( UNIX )
+	# Linux: glfw uses X11 or Wayland, and OpenGL comes from Mesa or the GPU driver.
+	find_package( OpenGL REQUIRED )
+	find_package( Threads REQUIRED )
+	target_link_libraries( ember PUBLIC OpenGL::GL Threads::Threads ${CMAKE_DL_LIBS} )
+endif()
+
+target_compile_definitions( ember PUBLIC
+	$<$<CONFIG:Debug>:DEBUG>
+	$<$<CONFIG:Release>:NDEBUG RELEASE>
+)
+
+add_subdirectory( app )
+add_subdirectory( core )
+add_subdirectory( events )
+add_subdirectory( file )
+add_subdirectory( input )
+add_subdirectory( math )
+add_subdirectory( scripting )
+
+add_subdirectory( ember-test )

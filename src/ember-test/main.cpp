@@ -2,7 +2,7 @@
 
 #include "events/Event.h"
 
-#include <eastl/hash_map.h>
+#include <EASTL/hash_map.h>
 
 using namespace ember::core;
 using namespace ember::app;

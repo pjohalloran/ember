@@ -3,7 +3,7 @@
 Each rule is tagged with where it comes from:
 - **[format]** enforced by `.clang-format` / `.editorconfig` (these replaced the old `astyle.conf`; the rules came from it)
 - **[TODO]** stated in `roadmap.md` (the former TODO notes) or the README
-- **[build]** set by the premake files
+- **[build]** set by the CMake files
 - **[inferred]** the maintainer's habit, seen consistently in `src/`
 - **[mixed]** the code is inconsistent; the rule says what to do in new code
 
@@ -13,9 +13,9 @@ Match the file you are editing. Don't reformat code you aren't changing.
 When you finish a change that touches C/C++ files, run the `style-changes` skill (`.ai/skills/style-changes/SKILL.md`) before reporting the work done. It formats only the files you changed and never touches `src/thirdparty/`. Skip it for changes with no `.h`/`.c`/`.cpp` files.
 
 ## Language and platform
-- C++14 **[build]** (`cppdialect "C++14"`, `-std=c++14 -stdlib=libc++` on macOS). Don't use C++17 or later features.
+- C++20 **[build]** (`CMAKE_CXX_STANDARD 20` in the top-level `CMakeLists.txt`). Don't use C++23 or later features. Prefer the simple subset: no coroutines, concepts or ranges unless asked. Use `std::filesystem` with the `std::error_code` overloads (no throwing overloads).
 - No exceptions **[TODO]**, and no RTTI **[TODO]**: don't use `throw`, `try`, `catch`, `dynamic_cast` or `typeid` in new code. Note: the build files don't pass `-fno-exceptions` or `-fno-rtti` today, so nothing enforces this.
-- Desktop only: macOS and Windows **[TODO]**. Platform code goes behind `_WINDOWS` / `TARGET_OS_MAC` defines **[build]**, mostly in `core/EmberPlatform.h`.
+- Desktop only: macOS, Windows and Linux **[TODO]**. Platform code goes behind `_WINDOWS` / `TARGET_OS_MAC` / `__linux__` **[build]**, mostly in `core/EmberPlatform.h`. The Linux branch is untested.
 - Simplicity and data-oriented design **[TODO]**: plain structs and arrays over deep class hierarchies; few classes.
 
 ## Formatting

@@ -6,7 +6,7 @@ Living list of what is done and what is open. Migrated from the former `notes/TO
 - Desktop only. Run equally well on macOS and Windows.
 - Simplicity.
 - Performance, with data-oriented design as priority 1.
-- Minimal, useful third-party libs. The original goal said to install them with the conan package manager; conan is **not** used today (libs are git submodules built by premake/cmake), so treat that as a dropped or upcoming goal until the build migration decides.
+- Minimal, useful third-party libs. The original goal said to install them with the conan package manager; conan is **not** used today (libs come from vcpkg, with a few git submodules), so treat that as a dropped or upcoming goal until the build migration decides.
 - Third-party header-only libs preferred, static libs at a stretch, no dynamic libs (except OpenGL).
 - Third-party libs hidden behind abstractions, called directly only when they are understandable.
 - C/C++ with no exceptions, no deep object hierarchies in critical parts, minimal classes.
@@ -22,6 +22,7 @@ Living list of what is done and what is open. Migrated from the former `notes/TO
 - Brought over from gameframework: premake scripts, gamebase (some), math.
 - Decided not to bring over from gameframework: datastructures.
 - Strings: string hash functionality added (`StringHash`, `core/EmberStringHash.h`).
+- CMake + vcpkg build replaced premake5 and the Lua build scripts (macOS Ninja and Xcode verified). C++ standard moved to C++20, `std::filesystem` replaced `wjakob/filesystem`, Lua 5.4 only (LuaJIT dropped), libs upgraded (glfw 3.5, EASTL 3.27, loguru 2.x, sol2 3.x). Linux branch added in `EmberPlatform.h` (untested).
 - flextGL and Remotery are git submodules because they are too custom or are tools to be conan dependencies.
 
 ## Open
@@ -53,10 +54,11 @@ bullet, openal (or SoLoud), imgui, convertutf, gliml, unittest++, libcurl, stb h
 - More tools in addition to the glsl compiler.
 - Component-based system.
 
-### Build and tooling (*upcoming*)
-- CLion/CMake migration (see `build-and-test.md`).
-- Dependency audit (see `dependencies.md`).
-- Real unit tests.
+### Build and tooling
+- Verify the `windows-vs` and `linux-ninja` presets on real machines (*untested*).
+- Split the single `ember` library into modules once the `core`/`app` include cycle is removed (*upcoming*).
+- Replace Remotery with Tracy, and optionally flextGL with glad (*upcoming*). Replace string_id with a small in-repo hash (*upcoming*). See `.ai/research/build-and-dependencies-evaluation.md`.
+- Real unit tests (*upcoming*).
 
 ## Reference reading
 Terse reading notes from the maintainer, from a file named `GameEngArch2.md`. It most likely refers to *Game Engine Architecture, 2nd edition* (inferred from the name; the numbers are unexplained, and are likely chapter numbers and book line or page ranges). Kept as-is:

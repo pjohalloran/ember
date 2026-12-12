@@ -6,7 +6,7 @@
 
 //#define SOL_USING_CXX_LUA
 //#define SOL_USING_CXX_LUAJIT
-#include <sol2/sol.hpp>
+#include <sol/sol.hpp>
 
 #include "WindowSystem.h"
 

@@ -1,34 +1,42 @@
 # Build and test
 
-Only document or run what exists. Mark anything not yet present as **upcoming**.
+Only document or run what exists. Mark anything not yet verified or not present as **upcoming** or **untested**.
 
-## Current build (premake5 + cmake, Xcode or Visual Studio)
-Tools: `premake5` (project generation), `cmake` (third-party libs), Xcode on macOS, VS 2017 on Windows. Submodules must be cloned: `git submodule update --init --recursive`.
+## Build (CMake + vcpkg)
+One build system: CMake, with dependencies from vcpkg in manifest mode. It replaced premake5 and the Lua build scripts.
 
-| Step | macOS | Windows |
-|---|---|---|
-| Build third-party libs | `. build_scripts/build_dependancies.sh` (runs `premake5 build_thirdparty` in `projects/`) | `build_scripts\build_dependancies.bat` |
-| Generate project | `. build_scripts/regen_project.sh` (`premake5 xcode4`) | `build_scripts\regen_project.bat` (`premake5 vs2017`) |
-| Build | Open `projects/generated_project/` in Xcode | Open the VS solution in `projects\generated_project\` |
-| Clean third-party | `build_scripts/clean_dependancies.sh` (`premake5 clean_thirdparty`) | |
+Tools: `cmake` (3.25 or newer), a generator (`ninja`, Xcode or Visual Studio 2022), `pkgconf` on macOS (a vcpkg host tool), and a vcpkg checkout (a full clone, not shallow) with `VCPKG_ROOT` pointing at it. The presets read `VCPKG_ROOT`, and vcpkg installs the packages in `vcpkg.json` during `cmake --preset`.
 
-- `projects/premake5.lua` defines workspace `ember-engine` (Debug and Release) with projects `flextGL` (C lib), `Remotery` (C lib), `ember` (C++14 static lib) and `ember-test` (console app that links everything).
-- `projects/thirdparty.lua` defines the `build_thirdparty` and `clean_thirdparty` actions and the options (`EASTL.Config`, `string_id.Config`, `sol2.Config` lua or luajit, `Remotery.Enabled`, `Remotery.API`). Each lib has its own script in `projects/thirdparty_build_scripts/*.lua`. They install headers and libs into `include/` and `lib/` at the repo root and write `projects/thirdparty_build_flags.lua`, which `premake5.lua` loads.
-- Output: libs to `lib/`, executables to `bin/`.
-- Only macOS and Windows are accepted by `check_platform_supported()`. Linux is not supported.
+```bash
+export VCPKG_ROOT=~/vcpkg      # a full clone of https://github.com/microsoft/vcpkg
+git submodule update --init    # string_id, Remotery (and flextGL, only for regenerating the loader)
+cmake --preset macos-ninja
+cmake --build --preset macos-ninja-debug
+```
+
+| Preset | Platform | Generator | Status |
+|---|---|---|---|
+| `macos-ninja` | macOS, CLion | Ninja Multi-Config | built and run by the maintainer |
+| `macos-xcode` | macOS, Xcode | Xcode | built (`BUILD SUCCEEDED`) |
+| `windows-vs` | Windows | Visual Studio 17 2022 | **untested** |
+| `linux-ninja` | Linux (Steam Machine, CLion) | Ninja Multi-Config | **untested** |
+
+Build presets are named `<preset>-debug` (and `-release` for the Ninja ones). Output goes to `build/<preset>/` (`bin/<Config>/ember-test`, `lib/<Config>/`). `build/` is ignored. `CMAKE_EXPORT_COMPILE_COMMANDS` is on, so clangd and VS Code work.
+
+### Layout
+- `CMakeLists.txt` (top level), `CMakePresets.json`, `vcpkg.json` (pinned `builtin-baseline`, Lua pinned to 5.4 with an override).
+- `cmake/EmberModule.cmake`: the `ember_sources( <folder> files... )` helper. `cmake/ThirdParty.cmake`: flextGL, string_id and Remotery targets.
+- `src/CMakeLists.txt` defines the single static library `ember` (C++20) and its links and platform defines (`TARGET_OS_MAC`, `_WINDOWS`). Each of `src/app`, `core`, `events`, `file`, `input`, `math`, `scripting` has a small `CMakeLists.txt` that lists its `.cpp` files. `src/ember-test/` builds the `ember-test` demo.
+- **Add a source file:** add its name to that folder's `CMakeLists.txt` and re-run `cmake --preset`. Headers need nothing. Lists are explicit, not globbed.
+- It is one library because `core` and `app` include each other. Splitting it into several libraries is **upcoming** and needs that cycle removed first.
 
 ### Agent notes
-- The tools above (`premake5`, `cmake`, `clang-format`) may be missing on the machine. Check with `which` before running, and report what you could not verify instead of guessing.
-- A build needs Xcode or VS and writes lots of files. Don't run it unless asked or clearly needed to verify your change.
+- Check tools with `which` (`cmake`, `ninja`, `clang-format`) before running them, and report what you could not verify instead of guessing.
+- A build writes a lot of files under `build/` and `~/vcpkg`. Don't run it unless asked or clearly needed to verify your change.
+- Never claim the Windows or Linux presets work until a person has run them.
 
 ## Tests
-There is no automated test suite today. `src/ember-test/main.cpp` is a manual demo. Don't claim tests pass. **Upcoming:** a real unit test setup (UnitTest++ is on the TODO list of libs to research).
+There is no automated test suite today. `src/ember-test/main.cpp` is a manual demo that opens a window. Don't claim tests pass. **Upcoming:** a real unit test setup (UnitTest++ is on the TODO list of libs to research).
 
 ## Formatting
-`.editorconfig` (tabs, LF, trimmed whitespace) and `.clang-format` (Allman, tabs, padded parentheses, right-aligned pointers) define the style. CLion reads both. They replace the old astyle setup (`build_scripts/astyle.conf` and `code_styler.sh` were removed). `clang-format` may not be installed, so check with `which clang-format`. Format only the files you change (`clang-format -i <file>`) and don't reformat the repo or `src/thirdparty/`. `.clang-format` has not been validated against the existing code, so review the diff of any formatted file. **Never format anything under `src/thirdparty/`.** It is guarded by `src/thirdparty/.clang-format` (`DisableFormat: true`), `.clang-format-ignore`, and `.editorconfig` (settings unset there), but an editor "reformat" command can still bypass these, so don't run one on a thirdparty file. See `code-style.md`.
-
-## Upcoming: CLion and CMake migration (not done)
-The maintainer plans to move to a CLion-friendly build (CMake). Until a thread lands it:
-- Treat the premake5 setup above as the source of truth.
-- Don't add `CMakeLists.txt` or remove premake files unless asked.
-- When it lands, update this file in the same change, and record it in `roadmap.md`.
+`.editorconfig` (tabs, LF, trimmed whitespace) and `.clang-format` (Allman, tabs, padded parentheses, right-aligned pointers) define the style. CLion reads both. `clang-format` may not be installed, so check with `which clang-format`. Format only the files you change (`clang-format -i <file>`) and don't reformat the repo or `src/thirdparty/`. `.clang-format` has not been validated against the existing code, so review the diff of any formatted file. **Never format anything under `src/thirdparty/`.** It is guarded by `src/thirdparty/.clang-format` (`DisableFormat: true`), `.clang-format-ignore`, and `.editorconfig` (settings unset there), but an editor "reformat" command can still bypass these. See `code-style.md`.

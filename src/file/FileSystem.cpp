@@ -6,7 +6,8 @@
 
 #include "FileSystem.h"
 
-#include <filesystem/path.h>
+#include <filesystem>
+#include <system_error>
 
 namespace ember
 {
@@ -22,8 +23,16 @@ namespace ember
 				return true;
 			}
 			
-            _exePath = filesystem::path::getcwd();
-			DLOG_F( INFO, "FileSystem using ExePath = %s", _exePath.str().c_str() );
+            std::error_code ec;
+			_exePath = std::filesystem::current_path( ec );
+			if ( ec )
+			{
+				LOG_F( ERROR, "Failed to get the current directory: %s", ec.message().c_str() );
+				return false;
+			}
+
+
+			DLOG_F( INFO, "FileSystem using ExePath = %s", _exePath.string().c_str() );
 			
 			LOG_F( INFO, "%s initialized", Name );
 			_initialized = true;
