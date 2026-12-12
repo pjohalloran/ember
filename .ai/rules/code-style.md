@@ -10,7 +10,7 @@ Each rule is tagged with where it comes from:
 Match the file you are editing. Don't reformat code you aren't changing.
 
 ## After every change
-When you finish a change that touches C/C++ files, run the `style-changes` skill (`.ai/skills/style-changes/SKILL.md`) before reporting the work done. It formats only the files you changed and never touches `src/thirdparty/`. Skip it for changes with no `.h`/`.c`/`.cpp` files.
+Run the `style-changes` skill (`.ai/skills/style-changes/SKILL.md`) after any change that touches C/C++ files. It formats only your changed files and never touches `src/thirdparty/`.
 
 ## Language and platform
 - C++20 **[build]** (`CMAKE_CXX_STANDARD 20` in the top-level `CMakeLists.txt`). Don't use C++23 or later features. Prefer the simple subset: no coroutines, concepts or ranges unless asked. Use `std::filesystem` with the `std::error_code` overloads (no throwing overloads).
@@ -25,7 +25,7 @@ When you finish a change that touches C/C++ files, run the `style-changes` skill
 - Spaces inside parentheses and around operators: `if ( x != nullptr && y )`, `for ( U32 i = 0; i < n; ++i )` **[format]**. Index brackets are not padded: `_systems[i]` **[inferred]**. `sizeof( F32 )` is padded **[inferred]**.
 - Blank lines around blocks, and blank lines keep the indent whitespace **[format]** (old astyle behaviour: empty lines inside functions may contain tabs; `.clang-format` does not reproduce this, so don't churn those lines).
 - Linux (`\n`) line endings **[format]**.
-- Format with `clang-format -i` on the files you change, or the CLion formatter, rather than by hand. Never format `src/thirdparty/`.
+- Format with `clang-format -i` (check `which clang-format`, it may not be installed) or the CLion formatter on the files you change, rather than by hand. `.clang-format` has not been validated against the existing code, so review the diff of any formatted file. Never format `src/thirdparty/`: it is guarded by `src/thirdparty/.clang-format`, `.clang-format-ignore` and `.editorconfig`, but an editor "reformat" command can bypass them.
 - **[mixed]** A few files use 4 spaces (`EmberApp.h`, `FileSystem.h`). Don't copy that; new code uses tabs.
 
 ## Naming

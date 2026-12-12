@@ -12,7 +12,7 @@
 - Read `roadmap.md` and the relevant `.ai/rules/` file before changing code.
 - Keep changes small and in ember's style. Match the file you are in.
 - Say what you ran and what you could not run.
-- Update the rule files in the same change when you change the build, layout or conventions.
+- Keep the markdown current as you go, in the same change: when you change the build, layout, dependencies, conventions or status, update the affected files (`.ai/rules/`, `roadmap.md`, `README.md`, `AGENTS.md`, skills). Update only where it makes sense, keep one home per fact (link, don't copy), and never describe planned work as done.
 
 ## Don't
 - Don't edit `src/thirdparty/` or `gameframework`.

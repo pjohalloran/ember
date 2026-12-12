@@ -3,10 +3,10 @@
 Living list of what is done and what is open. Migrated from the former `notes/TODO.md` and `notes/DONE.md` (the `notes/` folder no longer exists). Agents: read this before large work. When you finish or add an item, update it in the same change. Items marked *(upcoming)* are not built yet, so never describe them as existing.
 
 ## Goals
-- Desktop only. Run equally well on macOS and Windows.
+- Desktop only. Run equally well on macOS, Windows and Linux.
 - Simplicity.
 - Performance, with data-oriented design as priority 1.
-- Minimal, useful third-party libs. The original goal said to install them with the conan package manager; conan is **not** used today (libs come from vcpkg, with a few git submodules), so treat that as a dropped or upcoming goal until the build migration decides.
+- Minimal, useful third-party libs. Libs come from vcpkg, with a few git submodules.
 - Third-party header-only libs preferred, static libs at a stretch, no dynamic libs (except OpenGL).
 - Third-party libs hidden behind abstractions, called directly only when they are understandable.
 - C/C++ with no exceptions, no deep object hierarchies in critical parts, minimal classes.
@@ -22,8 +22,8 @@ Living list of what is done and what is open. Migrated from the former `notes/TO
 - Brought over from gameframework: premake scripts, gamebase (some), math.
 - Decided not to bring over from gameframework: datastructures.
 - Strings: string hash functionality added (`StringHash`, `core/EmberStringHash.h`).
-- CMake + vcpkg build replaced premake5 and the Lua build scripts (macOS Ninja and Xcode verified). C++ standard moved to C++20, `std::filesystem` replaced `wjakob/filesystem`, Lua 5.4 only (LuaJIT dropped), libs upgraded (glfw 3.5, EASTL 3.27, loguru 2.x, sol2 3.x). Linux branch added in `EmberPlatform.h` (untested).
-- flextGL and Remotery are git submodules because they are too custom or are tools to be conan dependencies.
+- CMake + vcpkg build replaced premake5 and the Lua build scripts (macOS Ninja and Xcode verified). C++ standard moved to C++20, `std::filesystem` replaced `wjakob/filesystem`, Lua only (LuaJIT dropped; the version follows the vcpkg baseline, see `dependencies.md`), libs upgraded (glfw 3.5, EASTL 3.27, loguru 2.x, sol2 3.x). Linux branch added in `EmberPlatform.h` (untested).
+- flextGL and Remotery are git submodules because they are too custom or are tools, not vcpkg packages.
 
 ## Open
 ### Port from gameframework (see `gameframework-port.md`)

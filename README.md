@@ -1,5 +1,5 @@
 # ember
-Hobbiyst game programming experiments.
+Hobbyist game programming experiments.
 
 ## Build
 ember builds with CMake. Dependencies come from vcpkg (manifest mode, `vcpkg.json`). Presets in `CMakePresets.json` pick the generator for each platform.
@@ -26,14 +26,4 @@ ember builds with CMake. Dependencies come from vcpkg (manifest mode, `vcpkg.jso
 Currently, an OpenGL 4.1 Core Context is used, for instructions on how to setup ember to be used with a different OpenGL profile, [see](.ai/rules/opengl-loader.md)
 
 ## Uses
-- glfw (http://http://www.glfw.org/)
-- OpenGL (https://www.opengl.org/)
-- flextGL (https://github.com/ginkgo/flextGL)
-- loguru (https://github.com/emilk/loguru)
-- Remotery (https://github.com/Celtoys/Remotery)
-- EASTL (https://github.com/electronicarts/EASTL)
-- `std::filesystem`
-- string_id (https://github.com/foonathan/string_id)
-- sol2 (https://github.com/ThePhD/sol2)
-- Lua 5.5 (https://www.lua.org)
-- vcpkg (https://vcpkg.io)
+glfw, OpenGL, flextGL, loguru, Remotery, EASTL, `std::filesystem`, string_id, sol2 and Lua, with vcpkg for packages. Versions, sources and the rules for adding one are in [`.ai/rules/dependencies.md`](.ai/rules/dependencies.md). Agents: start at [`AGENTS.md`](AGENTS.md).

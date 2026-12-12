@@ -57,4 +57,4 @@ Example: `scripts/unix/run.sh` or `scripts\windows\run.bat`. The `.sh` scripts a
 There is no automated test suite today. `src/ember-test/main.cpp` is a manual demo that opens a window. Don't claim tests pass. **Upcoming:** a real unit test setup (UnitTest++ is on the TODO list of libs to research).
 
 ## Formatting
-`.editorconfig` (tabs, LF, trimmed whitespace) and `.clang-format` (Allman, tabs, padded parentheses, right-aligned pointers) define the style. CLion reads both. `clang-format` may not be installed, so check with `which clang-format`. Format only the files you change (`clang-format -i <file>`) and don't reformat the repo or `src/thirdparty/`. `.clang-format` has not been validated against the existing code, so review the diff of any formatted file. **Never format anything under `src/thirdparty/`.** It is guarded by `src/thirdparty/.clang-format` (`DisableFormat: true`), `.clang-format-ignore`, and `.editorconfig` (settings unset there), but an editor "reformat" command can still bypass these. See `code-style.md`.
+See `code-style.md` (style, `.clang-format`, `.editorconfig`) and the `style-changes` skill. Never format `src/thirdparty/`.

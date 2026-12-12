@@ -1,5 +1,7 @@
 # Build system and dependency evaluation (proposal, nothing here is built yet)
 
+> Historical: written before the CMake + vcpkg migration. Its C++14, Lua 5.1 and premake statements describe the old state. Current facts are in `.ai/rules/`.
+
 Written 2026-12-12. Versions were read from GitHub and the vcpkg `ports/` tree on that date. Nothing was built or timed: the machine had no `cmake`, `premake5`, `ninja` or `clang-format`. Everything marked *(upcoming)* is a plan.
 
 ## 1. Earlier review branches

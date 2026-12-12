@@ -2,12 +2,8 @@
 
 ember is a hobby game engine, a rewrite of an older engine (`gameframework`) with lessons learned. It is a learning project: simplicity and understanding matter more than features. For the `@author` tag in new file headers, copy the one in a neighbouring file.
 
-## Goals (full list in `roadmap.md`)
-- Desktop only, equally good on macOS, Windows and Linux.
-- Simplicity. Performance, with data-oriented design as priority 1.
-- Minimal, useful third-party libs: headers preferred, static libs at a stretch, no dynamic libs except OpenGL. Libs are hidden behind abstractions unless they are easy to understand.
-- C/C++ without exceptions, no deep object hierarchies in critical code, few classes.
-- Wanted later (not built yet): in-engine imgui editor, hot reload of assets and scripts, Lua scripting with the standard Lua lib, coroutines and a task-based threading system, a fuller 3D math lib (quaternions, raycasting), fast OpenGL rendering, component-based design.
+## Goals
+See `roadmap.md` (goals, wanted features and status live there). In short: simplicity first, data-oriented design, desktop only, few and hidden third-party libs, no exceptions.
 
 ## Status today
 Early stage. It builds with CMake (C++20) and opens a GLFW window with an OpenGL 4.1 core context, runs a list of "systems" each frame, and has a basic math lib and event types. `ember-test` is a demo `main.cpp`, not a test suite. `roadmap.md` tracks progress; read it before large work.
@@ -25,8 +21,8 @@ Early stage. It builds with CMake (C++20) and opens a GLFW window with an OpenGL
 | `src/ember-test/` | Demo console app (`main.cpp`) |
 | `src/flextGL/` | Generated OpenGL loader (see `opengl-loader.md`) |
 | `src/thirdparty/` | Git submodules (read-only): string_id, Remotery, flextGL (generator). Everything else comes from vcpkg |
-| `CMakeLists.txt`, `CMakePresets.json`, `vcpkg.json`, `cmake/` | The build (see `build-and-test.md`) |
-| `.ai/`, `AGENTS.md`, `CLAUDE.md` | Agent rules (this folder) |
+| `CMakeLists.txt`, `CMakePresets.json`, `vcpkg.json`, `cmake/`, `scripts/` | The build and helper scripts (see `build-and-test.md`) |
+| `.ai/`, `AGENTS.md`, `CLAUDE.md` | Agent rules (`CLAUDE.md` just imports `AGENTS.md`) |
 
 Generated and ignored, do not commit: `build/` (CMake output and the vcpkg install tree).
 
