@@ -1,4 +1,4 @@
-# Replaces the removed astyle config. Read by CLion and clang-format.
+# Read by CLion and clang-format.
 BasedOnStyle: LLVM
 Language: Cpp
 Standard: c++14

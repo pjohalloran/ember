@@ -1,6 +1,10 @@
 {
 	"version": 6,
-	"cmakeMinimumRequired": { "major": 3, "minor": 25, "patch": 0 },
+	"cmakeMinimumRequired": {
+		"major": 3,
+		"minor": 25,
+		"patch": 0
+	},
 	"configurePresets": [
 		{
 			"name": "base",
@@ -8,6 +12,23 @@
 			"description": "Shared settings. vcpkg is found through the VCPKG_ROOT environment variable.",
 			"cacheVariables": {
 				"CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake"
+			}
+		},
+		{
+			"name": "strict",
+			"hidden": true,
+			"description": "Any warning in ember's own code fails the build.",
+			"cacheVariables": {
+				"EMBER_WARNINGS_AS_ERRORS": "ON"
+			}
+		},
+		{
+			"name": "lean",
+			"hidden": true,
+			"description": "Profiler off and no math ToString(): the cheapest build.",
+			"cacheVariables": {
+				"EMBER_ENABLE_PROFILER": "OFF",
+				"EMBER_MATH_TO_STRING": "OFF"
 			}
 		},
 		{
@@ -21,7 +42,11 @@
 			"name": "macos-ninja",
 			"displayName": "macOS (Ninja, for CLion)",
 			"inherits": "ninja",
-			"condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Darwin" }
+			"condition": {
+				"type": "equals",
+				"lhs": "${hostSystemName}",
+				"rhs": "Darwin"
+			}
 		},
 		{
 			"name": "macos-xcode",
@@ -29,7 +54,11 @@
 			"inherits": "base",
 			"generator": "Xcode",
 			"binaryDir": "${sourceDir}/build/${presetName}",
-			"condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Darwin" }
+			"condition": {
+				"type": "equals",
+				"lhs": "${hostSystemName}",
+				"rhs": "Darwin"
+			}
 		},
 		{
 			"name": "windows-vs",
@@ -37,21 +66,137 @@
 			"inherits": "base",
 			"generator": "Visual Studio 17 2022",
 			"binaryDir": "${sourceDir}/build/${presetName}",
-			"condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" }
+			"condition": {
+				"type": "equals",
+				"lhs": "${hostSystemName}",
+				"rhs": "Windows"
+			}
 		},
 		{
 			"name": "linux-ninja",
 			"displayName": "Linux (Ninja, for CLion)",
 			"inherits": "ninja",
-			"condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Linux" }
+			"condition": {
+				"type": "equals",
+				"lhs": "${hostSystemName}",
+				"rhs": "Linux"
+			}
+		},
+		{
+			"name": "macos-ninja-strict",
+			"displayName": "macOS (Ninja, for CLion), strict",
+			"description": "Same as macos-ninja, with warnings as errors.",
+			"inherits": [
+				"macos-ninja",
+				"strict"
+			],
+			"condition": {
+				"type": "equals",
+				"lhs": "${hostSystemName}",
+				"rhs": "Darwin"
+			}
+		},
+		{
+			"name": "macos-ninja-lean",
+			"displayName": "macOS (Ninja, for CLion), lean",
+			"description": "Same as macos-ninja, with the profiler and math ToString() off.",
+			"inherits": [
+				"macos-ninja",
+				"lean"
+			],
+			"condition": {
+				"type": "equals",
+				"lhs": "${hostSystemName}",
+				"rhs": "Darwin"
+			}
+		},
+		{
+			"name": "linux-ninja-strict",
+			"displayName": "Linux (Ninja, for CLion), strict",
+			"description": "Same as linux-ninja, with warnings as errors.",
+			"inherits": [
+				"linux-ninja",
+				"strict"
+			],
+			"condition": {
+				"type": "equals",
+				"lhs": "${hostSystemName}",
+				"rhs": "Linux"
+			}
+		},
+		{
+			"name": "linux-ninja-lean",
+			"displayName": "Linux (Ninja, for CLion), lean",
+			"description": "Same as linux-ninja, with the profiler and math ToString() off.",
+			"inherits": [
+				"linux-ninja",
+				"lean"
+			],
+			"condition": {
+				"type": "equals",
+				"lhs": "${hostSystemName}",
+				"rhs": "Linux"
+			}
+		},
+		{
+			"name": "windows-vs-strict",
+			"displayName": "Windows (Visual Studio 2022), strict",
+			"description": "Same as windows-vs, with warnings as errors.",
+			"inherits": [
+				"windows-vs",
+				"strict"
+			],
+			"condition": {
+				"type": "equals",
+				"lhs": "${hostSystemName}",
+				"rhs": "Windows"
+			}
+		},
+		{
+			"name": "windows-vs-lean",
+			"displayName": "Windows (Visual Studio 2022), lean",
+			"description": "Same as windows-vs, with the profiler and math ToString() off.",
+			"inherits": [
+				"windows-vs",
+				"lean"
+			],
+			"condition": {
+				"type": "equals",
+				"lhs": "${hostSystemName}",
+				"rhs": "Windows"
+			}
 		}
 	],
 	"buildPresets": [
-		{ "name": "macos-ninja-debug", "configurePreset": "macos-ninja", "configuration": "Debug" },
-		{ "name": "macos-ninja-release", "configurePreset": "macos-ninja", "configuration": "Release" },
-		{ "name": "macos-xcode-debug", "configurePreset": "macos-xcode", "configuration": "Debug" },
-		{ "name": "windows-vs-debug", "configurePreset": "windows-vs", "configuration": "Debug" },
-		{ "name": "linux-ninja-debug", "configurePreset": "linux-ninja", "configuration": "Debug" },
-		{ "name": "linux-ninja-release", "configurePreset": "linux-ninja", "configuration": "Release" }
+		{
+			"name": "macos-ninja-debug",
+			"configurePreset": "macos-ninja",
+			"configuration": "Debug"
+		},
+		{
+			"name": "macos-ninja-release",
+			"configurePreset": "macos-ninja",
+			"configuration": "Release"
+		},
+		{
+			"name": "macos-xcode-debug",
+			"configurePreset": "macos-xcode",
+			"configuration": "Debug"
+		},
+		{
+			"name": "windows-vs-debug",
+			"configurePreset": "windows-vs",
+			"configuration": "Debug"
+		},
+		{
+			"name": "linux-ninja-debug",
+			"configurePreset": "linux-ninja",
+			"configuration": "Debug"
+		},
+		{
+			"name": "linux-ninja-release",
+			"configurePreset": "linux-ninja",
+			"configuration": "Release"
+		}
 	]
 }

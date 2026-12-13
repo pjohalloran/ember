@@ -12,6 +12,7 @@ ember is a hobby C++ game engine (desktop only). This file is the single entry p
 | [`build-and-test.md`](.ai/rules/build-and-test.md) | CMake + vcpkg build, presets, helper scripts, warnings, tests |
 | [`code-style.md`](.ai/rules/code-style.md) | C/C++ conventions and formatting |
 | [`dependencies.md`](.ai/rules/dependencies.md) | Third-party libs and the rules for adding or removing one |
+| [`defines.md`](.ai/rules/defines.md) | Every preprocessor define (ember's and third-party), where it is set, and the presets that toggle them |
 | [`opengl-loader.md`](.ai/rules/opengl-loader.md) | Regenerating the flextGL loader |
 | [`gameframework-port.md`](.ai/rules/gameframework-port.md) | Porting code from the old engine |
 | [`tooling.md`](.ai/rules/tooling.md) | Searching and editing code (CLion MCP tools first) |

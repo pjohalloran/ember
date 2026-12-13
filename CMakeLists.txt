@@ -21,7 +21,11 @@ set( CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin )
 set( CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib )
 
 # ----- Options -----------------------------------------------------------
-option( EMBER_ENABLE_PROFILER "Build with the Remotery profiler" ON )
+# These turn ember's own preprocessor defines on or off. They are documented, with
+# every other define, in .ai/rules/defines.md. Presets in CMakePresets.json combine them.
+option( EMBER_ENABLE_PROFILER "Record profiler samples with Remotery (off: the rmt_ calls compile to nothing)" ON )
+option( EMBER_MATH_TO_STRING "Give the math types a working ToString() for debugging" ON )
+option( EMBER_MATRIX_USE_CRAMER_INVERSE "Invert Matrix4 with Cramer's rule instead of Laplace expansion" OFF )
 
 # ----- Dependencies -------------------------------------------------------
 # From vcpkg (listed in vcpkg.json):

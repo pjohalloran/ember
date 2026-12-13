@@ -26,7 +26,7 @@ Overall: no Premake, LuaJIT, Conan or astyle references remain in code or build 
 9. `src/app/WindowSystem.cpp` has a commented-out fullscreen `glfwCreateWindow` line.
 
 ## Probably dead or broken
-10. `EMBER_ENABLE_PROFILER=OFF` does not build: `EmberPlatform.h` always includes `Remotery.h`, and the profiler code calls `rmt_*` unconditionally. Remove the option or guard the code (ties in with the Tracy plan).
+10. ~~`EMBER_ENABLE_PROFILER=OFF` does not build.~~ Fixed: Remotery is always built and the option sets `RMT_ENABLED=0/1`, so the `rmt_*` calls become no-ops (see `defines.md`; built and run with the `macos-ninja-lean` preset).
 11. `STRING_HASH_DATABASE_ON` branch in `core/EmberStringHash.{h,cpp}` (try/catch/throw), never defined. Goes away with string_id.
 12. `ScriptingSystem.cpp`: `new sol::state()` followed by a null check is dead (`new` throws). Failure paths use `printf` instead of `LOG_F`.
 13. `NULL` remains in `EmberApp.cpp` and `WindowSystem.cpp`. Use `nullptr`.

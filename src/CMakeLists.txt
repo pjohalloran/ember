@@ -16,8 +16,14 @@ target_link_libraries( ember PUBLIC
 )
 target_include_directories( ember PUBLIC ${LUA_INCLUDE_DIR} )
 
-if( EMBER_ENABLE_PROFILER )
-	target_link_libraries( ember PUBLIC Remotery )
+target_link_libraries( ember PUBLIC Remotery )
+
+# ember's own switches (see the options in the top-level CMakeLists.txt).
+if( EMBER_MATH_TO_STRING )
+	target_compile_definitions( ember PUBLIC EMBER_MATH_TO_STRING )
+endif()
+if( EMBER_MATRIX_USE_CRAMER_INVERSE )
+	target_compile_definitions( ember PUBLIC EMBER_MATRIX_USE_CRAMER_INVERSE )
 endif()
 
 # The engine code chooses its platform branch with these defines.

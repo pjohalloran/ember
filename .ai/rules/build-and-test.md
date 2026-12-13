@@ -20,6 +20,7 @@ cmake --build --preset macos-ninja-debug
 | `macos-xcode` | macOS, Xcode | Xcode | built (`BUILD SUCCEEDED`) |
 | `windows-vs` | Windows | Visual Studio 17 2022 | **untested** |
 | `linux-ninja` | Linux (Steam Machine, CLion) | Ninja Multi-Config | **untested** |
+| `<platform>-strict`, `<platform>-lean` | For `macos-ninja`, `linux-ninja` and `windows-vs` | as the base preset | Only the `macos-ninja` ones were built. `strict` makes warnings errors; `lean` turns the profiler and math `ToString()` off. See `defines.md` |
 
 Build presets are named `<preset>-debug` (and `-release` for the Ninja ones). Output goes to `build/<preset>/` (`bin/<Config>/ember-test`, `lib/<Config>/`). `build/` is ignored. `CMAKE_EXPORT_COMPILE_COMMANDS` is on, so clangd and VS Code work.
 

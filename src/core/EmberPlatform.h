@@ -27,8 +27,10 @@
 #		include <GLFW/glfw3.h>
 #		define GLFW_FUNC_PRE GLFWAPI
 
-#		define RMT_ENABLED 1
-#		define RMT_USE_OPENGL 1
+#		ifndef RMT_ENABLED
+#			define RMT_ENABLED 1
+#			define RMT_USE_OPENGL 1
+#		endif
 #		include "Remotery.h"
 
 #		define STRCPY char *strcpy_s( char *, size_t, const char * );
@@ -57,8 +59,10 @@
 #				include <GLFW/glfw3.h>
 #				define GLFW_FUNC_PRE GLFWAPI
 
-#				define RMT_ENABLED 1
-#				define RMT_USE_OPENGL 1
+#				ifndef RMT_ENABLED
+#					define RMT_ENABLED 1
+#					define RMT_USE_OPENGL 1
+#				endif
 #				include "Remotery.h"
 #			endif
 
@@ -71,8 +75,10 @@
 #			include <GLFW/glfw3.h>
 #			define GLFW_FUNC_PRE GLFWAPI
 
-#			define RMT_ENABLED 1
-#			define RMT_USE_OPENGL 1
+#			ifndef RMT_ENABLED
+#				define RMT_ENABLED 1
+#				define RMT_USE_OPENGL 1
+#			endif
 #			include "Remotery.h"
 
 #		elif TARGET_OS_IPHONE || TARGET_IPHONE_SIMULATOR
