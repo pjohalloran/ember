@@ -34,7 +34,7 @@ Thin wrappers around the commands above, in `scripts/unix/` (`.sh`, for macOS an
 | `run [preset] [debug\|release]` | Builds, then launches `ember-test` from the build folder |
 | `xcode` | macOS only (`scripts/unix/xcode.sh`): configures `macos-xcode` and opens the project |
 | `clean [--vcpkg-cache]` | Deletes only `build/`. With the flag it also offers to delete vcpkg's binary cache, after a y/N prompt |
-| `format` | `clang-format -i` on changed and new `.h/.hpp/.c/.cpp` files, skipping `src/thirdparty/` and `build/` |
+| `format` | `clang-format -i` on changed and new `.h/.hpp/.c/.cpp` files, skipping `build/` |
 
 Example: `scripts/unix/run.sh` or `scripts\windows\run.bat`. The `.sh` scripts are tested on macOS only (Ninja preset; `xcode.sh` and the `--vcpkg-cache` prompt were not exercised, and `format.sh` was only checked to fail cleanly without `clang-format`). **The `.bat` scripts and all Linux use are untested.**
 
@@ -65,4 +65,4 @@ Start `ember-test`, then connect the viewer to it. CPU zones, frame marks and th
 There is no automated test suite today. `src/ember-test/main.cpp` is a manual demo that opens a window. Don't claim tests pass. **Upcoming:** a real unit test setup (UnitTest++ is on the TODO list of libs to research).
 
 ## Formatting
-See `code-style.md` (style, `.clang-format`, `.editorconfig`) and the `style-changes` skill. Never format `src/thirdparty/`.
+See `code-style.md` (style, `.clang-format`, `.editorconfig`) and the `style-changes` skill.

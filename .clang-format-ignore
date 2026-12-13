@@ -1,2 +1,0 @@
-# Third-party code is never reformatted (clang-format 18+).
-src/thirdparty/*

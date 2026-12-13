@@ -14,7 +14,7 @@
 - Keep the markdown current as you go, in the same change: when you change the build, layout, dependencies, conventions or status, update the affected files (`.ai/rules/`, `roadmap.md`, `README.md`, `AGENTS.md`, skills). Update only where it makes sense, keep one home per fact (link, don't copy), and never describe planned work as done.
 
 ## Don't
-- Don't edit `src/thirdparty/` or `gameframework`.
+- Don't edit `gameframework`.
 - Don't add exceptions, RTTI, new third-party libs, or new build systems unasked.
 - Don't reformat files you are not otherwise changing (a formatter touches many lines).
 - Don't claim planned work (Windows and Linux builds, tests, gameframework port items) is done.

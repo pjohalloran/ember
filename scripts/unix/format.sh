@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Runs clang-format on the C/C++ files you changed (modified, staged or new).
-# Skips src/thirdparty/, and never touches anything else.
+# Skips build/, and never touches anything else.
 # Usage: scripts/unix/format.sh
 source "$(dirname "$0")/common.sh"
 
@@ -12,7 +12,7 @@ FILES="$( { git diff --name-only --diff-filter=ACMR HEAD; git ls-files --others 
 COUNT=0
 while IFS= read -r f; do
 	case "$f" in
-		src/thirdparty/*|build/*) continue ;;
+		build/*) continue ;;
 		*.h|*.hpp|*.c|*.cpp) ;;
 		*) continue ;;
 	esac

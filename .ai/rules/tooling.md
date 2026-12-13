@@ -5,14 +5,14 @@ Prefer the CLion MCP server (tools named `mcp__clion__*`) when it is connected. 
 ## Searching
 | Need | Prefer | Fallback |
 |---|---|---|
-| Find a class, function or other symbol | `search_symbol` | `rg -n "\bName\b" src --glob '!src/thirdparty/**'` |
+| Find a class, function or other symbol | `search_symbol` | `rg -n "\bName\b" src --glob '!build/**'` |
 | Find text | `search_text` | `rg -n` |
 | Find a pattern | `search_regex` | `rg -n` |
 | Find a file by name | `search_file` | `rg --files` / `find` |
 | See the tree | `list_directory_tree` | `ls`, `find` |
 | Read a file | `read_file` | built-in read tool |
 
-- Exclude `src/thirdparty/` from searches unless you are specifically looking at a library's API. Treat what you find there as read-only reference.
+- Exclude `build/` from searches (it holds generated files and the vcpkg install tree).
 - Symbol search understands C++ scopes better than text search, so use it to find definitions, overrides (`V*` methods) and users before changing a signature. Confirm with a text search, since macros and `.lua` build files are not symbols.
 
 ## Modifying

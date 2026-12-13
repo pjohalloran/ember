@@ -19,7 +19,6 @@ Early stage. It builds with CMake (C++20) and opens a GLFW window with an OpenGL
 | `src/scripting/` | `ScriptingSystem` (sol2 plus Lua 5.5) |
 | `src/math/` | Vector3/4, Point2/3, Matrix4, Plane, Frustum, BoundingSphere/Cube, Random |
 | `src/ember-test/` | Demo console app (`main.cpp`) |
-| `src/thirdparty/` | Only a `.clang-format` guard today. Libraries come from vcpkg (read-only if one is added) |
 | `CMakeLists.txt`, `CMakePresets.json`, `vcpkg.json`, `cmake/`, `scripts/` | The build and helper scripts (see `build-and-test.md`) |
 | `.ai/`, `AGENTS.md`, `CLAUDE.md` | Agent rules (`CLAUDE.md` just imports `AGENTS.md`) |
 

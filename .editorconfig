@@ -21,8 +21,3 @@ indent_size = 2
 
 [*.bat]
 end_of_line = crlf
-
-[src/thirdparty/**]
-indent_style = unset
-trim_trailing_whitespace = unset
-insert_final_newline = unset

@@ -3,7 +3,7 @@
 #   ember_enable_warnings( <target> )
 #
 # Call it only on ember's own targets, never on third-party code, so vcpkg
-# libraries and submodules stay quiet. Set -DEMBER_WARNINGS_AS_ERRORS=ON to make
+# libraries stay quiet. Set -DEMBER_WARNINGS_AS_ERRORS=ON to make
 # any warning fail the build (off by default).
 
 option( EMBER_WARNINGS_AS_ERRORS "Treat warnings in ember's own code as errors" OFF )
