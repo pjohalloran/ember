@@ -42,9 +42,7 @@ find_package( loguru CONFIG REQUIRED )
 find_package( sol2 CONFIG REQUIRED )
 find_package( Lua REQUIRED )
 if( EMBER_ENABLE_PROFILER )
-	if( EMBER_ENABLE_PROFILER )
 	find_package( Tracy CONFIG REQUIRED )
-endif()
 endif()
 
 # ----- Engine -------------------------------------------------------------

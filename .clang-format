@@ -1,7 +1,7 @@
 # Read by CLion and clang-format.
 BasedOnStyle: LLVM
 Language: Cpp
-Standard: c++14
+Standard: c++20
 ColumnLimit: 0
 UseTab: Always
 IndentWidth: 4

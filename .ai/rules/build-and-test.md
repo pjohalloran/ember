@@ -23,6 +23,16 @@ cmake --build --preset macos-ninja-debug
 
 Build presets are named `<preset>-debug` (and `-release` for the Ninja ones). Output goes to `build/<preset>/` (`bin/<Config>/ember-test`, `lib/<Config>/`). `build/` is ignored. `CMAKE_EXPORT_COMPILE_COMMANDS` is on, so clangd and VS Code work.
 
+### Opening in CLion
+CLion reads `CMakePresets.json` and makes one profile per preset (Settings > Build, Execution, Deployment > CMake). Enable `macos-ninja` (or `linux-ninja`).
+- CLion started from the Dock or Spotlight does **not** see `VCPKG_ROOT` from your shell profile, so the configure step fails to find vcpkg. Fix it one of two ways:
+  - Copy `CMakeUserPresets.json.example` to `CMakeUserPresets.json` (gitignored), set your vcpkg path, and enable the `macos-ninja-local` profile. Recommended.
+  - Or start CLion from a terminal where `VCPKG_ROOT` is set, or put `VCPKG_ROOT=<path>` in the profile's Environment field.
+- The first configure installs the vcpkg packages, so it takes a while. Check the CMake tool window for errors.
+- `.idea/` and CLion's default `cmake-build-*` folders are ignored; builds from presets go to `build/<preset>/`.
+- `.clang-tidy` (small bug-finding set, own sources only) is picked up by CLion automatically. Command line: `clang-tidy -p build/macos-ninja <file>`. It has **not been run yet**, so expect to tune noisy checks.
+- Not yet verified from a clean clone.
+
 ### Helper scripts
 Thin wrappers around the commands above, in `scripts/unix/` (`.sh`, for macOS and Linux) and `scripts/windows/` (`.bat`). Each starts from the repo root wherever it is run, and stops with a clear message on failure.
 

@@ -12,8 +12,9 @@
 .claude/settings.local.json
 .idea/
 
-# CMake build output
+# CMake build output (/cmake-build-* is CLion's default profile folders)
 /build/
+/cmake-build-*/
 
 # Local CMake presets (machine-specific paths such as VCPKG_ROOT)
 CMakeUserPresets.json

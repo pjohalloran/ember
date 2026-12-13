@@ -13,6 +13,7 @@ ember builds with CMake. Dependencies come from vcpkg (manifest mode, `vcpkg.jso
 ### macOS (https://brew.sh)
 - `brew install cmake ninja pkgconf`, and install Xcode from the App Store.
 - CLion or the terminal: `cmake --preset macos-ninja && cmake --build --preset macos-ninja-debug`, then run `build/macos-ninja/bin/Debug/ember-test`.
+- CLion started from the Dock does not see `VCPKG_ROOT`: copy `CMakeUserPresets.json.example` to `CMakeUserPresets.json` and set the path (details in [`.ai/rules/build-and-test.md`](.ai/rules/build-and-test.md#opening-in-clion)).
 - Xcode: `cmake --preset macos-xcode`, then open `build/macos-xcode/ember.xcodeproj`.
 
 ### Windows (not tested yet)

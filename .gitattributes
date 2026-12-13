@@ -1,0 +1,9 @@
+# Line endings: LF everywhere, CRLF for Windows batch files (matches .editorconfig).
+* text=auto eol=lf
+*.bat text eol=crlf
+*.sh text eol=lf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.ico binary

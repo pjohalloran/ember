@@ -1,0 +1,17 @@
+{
+  "$comment": "Copy to CMakeUserPresets.json (gitignored) and set VCPKG_ROOT to your vcpkg clone. CLion started from the Dock does not see VCPKG_ROOT from your shell profile, so this gives it the path. Add -local variants of the -lean and -strict presets the same way if you want them.",
+  "version": 6,
+  "cmakeMinimumRequired": { "major": 3, "minor": 25, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "macos-ninja-local",
+      "displayName": "macOS (Ninja, local VCPKG_ROOT)",
+      "inherits": "macos-ninja",
+      "environment": { "VCPKG_ROOT": "/Users/you/vcpkg" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "macos-ninja-local-debug", "configurePreset": "macos-ninja-local", "configuration": "Debug" },
+    { "name": "macos-ninja-local-release", "configurePreset": "macos-ninja-local", "configuration": "Release" }
+  ]
+}
