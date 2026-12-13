@@ -1,16 +1,10 @@
-# OpenGL loader (flextGL)
+# OpenGL loader (glad)
 
-ember uses flextGL (https://github.com/ginkgo/flextGL) to generate its OpenGL loader and extensions. It is an optional git submodule (`src/thirdparty/flextGL`, see `.gitmodules`). The generated files are checked in under `src/flextGL/` for an **OpenGL 4.1 Core** context, so a normal build does not need the generator.
+ember loads OpenGL with glad (https://github.com/Dav1dde/glad, the 0.1.x "glad1" generator), installed by vcpkg. There is nothing to generate or check in, and no script to run.
 
-Regenerate only to change the GL profile (for example a different version or extension set). The generated output goes to `src/flextGL/` (not read-only; the submodule under `src/thirdparty/` still is). Don't format the generated files. Do this only when asked.
-
-## Steps (macOS)
-1. Fetch the submodule: `git submodule update --init --recursive`.
-2. Change into the flextGL submodule: `cd src/thirdparty/flextGL`. (The original note said `tools\flextGL`, which is the old path in `.gitmodules`' section name; the current path is `src/thirdparty/flextGL`. Verify it exists.)
-3. Install python3 and glfw: `brew install python3 glfw`.
-4. Upgrade the pip tools: `pip3 install --upgrade pip setuptools wheel`.
-5. Install the wheezy template engine: `pip3 install wheezy.template`.
-6. From the flextGL directory run the generator, with the profile file you want (here GL 4.1 core):
-   `python3 flextGLgen.py -T glfw3 -D ../../flextGL/ profiles/gl41_core.txt`
-   (The original used `-D ../../src/flextGL/` from a `tools/flextGL` checkout; adjust the relative path so output lands in the repo's `src/flextGL/`.)
-7. Review the diff of `src/flextGL/` and rebuild.
+- `vcpkg.json` asks for `{ "name": "glad", "features": [ "gl-api-41" ] }`. vcpkg generates the loader for OpenGL 4.1 when CMake configures. Change the feature (for example `gl-api-33`) to change the version.
+- CMake: `find_package( glad CONFIG REQUIRED )` in the top-level `CMakeLists.txt`, and `glad::glad` is linked by the `ember` target in `src/CMakeLists.txt`.
+- Code: `#include <glad/glad.h>` (done in `core/EmberPlatform.h`, before the GLFW header). `RenderSystem::VInitialize` calls `gladLoadGLLoader( glfwGetProcAddress )` once the window's context is current.
+- The version and profile the window asks for are `EMBER_GL_VERSION_MAJOR`, `EMBER_GL_VERSION_MINOR` and `EMBER_GL_CORE_PROFILE` in `core/EmberPlatform.h`. Keep them in step with the vcpkg feature.
+- The vcpkg glad port generates the **compatibility** profile headers by default. The context ember creates is still 4.1 core, so legacy functions in the header would be null at run time; do not call them. A core-only header needs a custom triplet or overlay port with `GLAD_PROFILE` set to `core`.
+- macOS caps at OpenGL 4.1.

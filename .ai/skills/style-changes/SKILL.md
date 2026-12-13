@@ -16,7 +16,6 @@ git ls-files --others --exclude-standard
 ```
 Combine the lists and keep only files ending in `.h`, `.hpp`, `.c`, `.cpp`, `.mm`. Drop:
 - anything under `src/thirdparty/` (never format it),
-- `src/flextGL/` (generated),
 - files you did not change in this task (for example a pre-existing local edit by the maintainer). If unsure whether a changed file is yours, ask before formatting it.
 
 If nothing is left, report "no C/C++ changes to style" and stop.

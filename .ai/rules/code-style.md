@@ -51,7 +51,7 @@ Run the `style-changes` skill (`.ai/skills/style-changes/SKILL.md`) after any ch
 - Every file starts with a comment block: `@file`, `@author <name>` (copy it from a neighbouring file), `@date dd/mm/yyyy`, optionally a one-line description **[inferred]**.
 - Include order: standard and third-party `<...>` includes first, then project includes in quotes, rooted at `src/`: `#include "core/Ember.h"` **[inferred]**. Project headers include `core/Ember.h` (pulls in loguru, types, platform) rather than each piece.
 - Forward declare in headers where possible, and include in the `.cpp` **[inferred]** (see `EmberApp.h`).
-- **[mixed]** `using namespace ember::core;` inside the `ember` sub-namespaces is common (42 places) and `EmberStringHash.h` puts `using namespace foonathan::string_id::literals;` at global scope on purpose so `"x"_id` works everywhere. Never put new `using namespace` at global scope or in a header outside a namespace, other than that existing literal.
+- **[mixed]** `using namespace ember::core;` inside the `ember` sub-namespaces is common (42 places) and `EmberStringHash.h` puts `using namespace ember::core::literals;` at global scope on purpose so `"x"_id` works everywhere. Never put new `using namespace` at global scope or in a header outside a namespace, other than that existing literal.
 
 ## Classes
 - Layout: `private`, then `protected`, then `public` **[inferred]**. Data members first, then methods. Short accessors are defined inline in the class body (multi-line, Allman), usually marked `inline` and `const` **[inferred]**.
@@ -73,7 +73,7 @@ Run the `style-changes` skill (`.ai/skills/style-changes/SKILL.md`) after any ch
 - Logging uses loguru **[inferred]**: `LOG_F( INFO|WARNING|ERROR, "fmt %s", ... )`, and `DLOG_F` for debug-only. Format with printf-style strings.
 - Preconditions and bounds use loguru checks: `DCHECK_NOTNULL_F`, `DCHECK_GE_F`, `DCHECK_LT_F` (debug-only) **[inferred]**. Use `CHECK_*_F` only for conditions that must hold in release.
 - Each system logs `"<Name> initialized"`, warns on double initialise/shutdown, and returns `true` in that case **[inferred]**; follow that pattern for a new system.
-- **[mixed]** `core/EmberStringHash.cpp` has a `try`/`catch`/`throw` for a string_id hash collision (only when `STRING_HASH_DATABASE_ON` is defined). Also `Delete`/`DeleteArray` in `core/Ember.h` use the removed `throw()` specifier (use `noexcept` in new code). Don't copy either. When you touch these, replace them: `noexcept`, and a `DCHECK`/`LOG_F` instead of rethrow, but ask the maintainer first about the collision handling.
+- **[mixed]** `Delete`/`DeleteArray` in `core/Ember.h` use the removed `throw()` specifier (use `noexcept` in new code). Don't copy it; use `noexcept` in new code.
 
 ## Comments
 - Describe intent. Section dividers are `//` blocks (`// EmberApp` between `//` lines) **[inferred]**.

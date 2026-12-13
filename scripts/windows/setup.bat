@@ -18,9 +18,6 @@ if not exist "%VCPKG_DIR%\vcpkg.exe" (
 	call "%VCPKG_DIR%\bootstrap-vcpkg.bat" -disableMetrics || (echo error: vcpkg bootstrap failed & exit /b 1)
 )
 
-echo Initializing git submodules ^(string_id, Remotery, flextGL^)...
-git submodule update --init || (echo error: could not update the submodules & exit /b 1)
-
 echo.
 echo Setup done. Set VCPKG_ROOT for new terminals with:
 echo     setx VCPKG_ROOT "%VCPKG_DIR%"

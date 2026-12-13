@@ -7,7 +7,8 @@ ember builds with CMake. Dependencies come from vcpkg (manifest mode, `vcpkg.jso
 ### Tools
 - cmake 3.25 or newer (https://cmake.org) and a C++20 compiler.
 - vcpkg, as a full clone (not shallow): `git clone https://github.com/microsoft/vcpkg ~/vcpkg`, then run its `bootstrap-vcpkg.sh` (`bootstrap-vcpkg.bat` on Windows) and set `VCPKG_ROOT` to the folder.
-- Clone the repository with submodules (string_id, Remotery): `git clone --recursive git@github.com:pjohalloran/ember.git`, or run `git submodule update --init` after a normal clone.
+- Clone with a plain `git clone git@github.com:pjohalloran/ember.git`.
+- Optional, to look at profiler data: the Tracy viewer, which must match the client version (0.15.0 at the current vcpkg baseline). macOS: `brew install tracy`. Windows: the release zip from https://github.com/wolfpld/tracy/releases. Linux: your distro package or build it from source. Or build it with vcpkg: `vcpkg install tracy[gui-tools]`. None of these were tested. See [`.ai/rules/build-and-test.md`](.ai/rules/build-and-test.md#profiling).
 
 ### macOS (https://brew.sh)
 - `brew install cmake ninja pkgconf`, and install Xcode from the App Store.
@@ -26,4 +27,4 @@ ember builds with CMake. Dependencies come from vcpkg (manifest mode, `vcpkg.jso
 Currently, an OpenGL 4.1 Core Context is used, for instructions on how to setup ember to be used with a different OpenGL profile, [see](.ai/rules/opengl-loader.md)
 
 ## Uses
-glfw, OpenGL, flextGL, loguru, Remotery, EASTL, `std::filesystem`, string_id, sol2 and Lua, with vcpkg for packages. Versions, sources and the rules for adding one are in [`.ai/rules/dependencies.md`](.ai/rules/dependencies.md). Agents: start at [`AGENTS.md`](AGENTS.md).
+glfw, OpenGL (glad), loguru, Tracy, EASTL, `std::filesystem`, sol2 and Lua, with vcpkg for packages. Versions, sources and the rules for adding one are in [`.ai/rules/dependencies.md`](.ai/rules/dependencies.md). Agents: start at [`AGENTS.md`](AGENTS.md).

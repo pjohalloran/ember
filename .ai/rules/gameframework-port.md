@@ -5,7 +5,7 @@
 Modules there: `3rdParty, GLSLCompiler, Pool3d, TestApp, build, datastructures, eventmanager, exceptions, fileio, gamebase, graphics, gui, input, logging, logic, math, memory, physics, resourcecache, scripting, sound, timer, unittests, views`.
 
 ## Status
-Already brought over (see `roadmap.md`): premake scripts (since replaced by CMake), parts of gamebase, math. Decided not to bring: datastructures (EASTL replaces it). Candidates to rethink, from `roadmap.md`: eventmanager, scripting, resourcecache, graphics, shaders, physics, sound, memory, parts of fileio.
+Already brought over (see `roadmap.md`): parts of gamebase, math. Decided not to bring: datastructures (EASTL replaces it). Candidates to rethink, from `roadmap.md`: eventmanager, scripting, resourcecache, graphics, shaders, physics, sound, memory, parts of fileio.
 
 ## How to port
 1. Ask the maintainer which module is next, or follow `roadmap.md`.

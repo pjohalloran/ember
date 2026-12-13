@@ -15,6 +15,13 @@
 
 #	include "EmberTypes.h"
 
+// The OpenGL context WindowSystem asks for: 4.1 core (the highest macOS supports). The glad loader
+// is installed by vcpkg with the matching "gl-api-41" feature (see vcpkg.json). glad.h must come
+// before the GLFW header.
+#	define EMBER_GL_VERSION_MAJOR 4
+#	define EMBER_GL_VERSION_MINOR 1
+#	define EMBER_GL_CORE_PROFILE 1
+
 #	if _WINDOWS
 #		include <windows.h>
 #		include <windowsx.h>
@@ -22,16 +29,11 @@
 #		include <direct.h>
 #		include <crtdbg.h>
 
-#		include "flextGL/flextGL.h"
+#		include <glad/glad.h>
 
 #		include <GLFW/glfw3.h>
 #		define GLFW_FUNC_PRE GLFWAPI
 
-#		ifndef RMT_ENABLED
-#			define RMT_ENABLED 1
-#			define RMT_USE_OPENGL 1
-#		endif
-#		include "Remotery.h"
 
 #		define STRCPY char *strcpy_s( char *, size_t, const char * );
 
@@ -55,15 +57,10 @@
 
 #			ifdef __APPLE__
 #				include <TargetConditionals.h>
-#				include "flextGL/flextGL.h"
+#				include <glad/glad.h>
 #				include <GLFW/glfw3.h>
 #				define GLFW_FUNC_PRE GLFWAPI
 
-#				ifndef RMT_ENABLED
-#					define RMT_ENABLED 1
-#					define RMT_USE_OPENGL 1
-#				endif
-#				include "Remotery.h"
 #			endif
 
 #			include <assert.h>
@@ -71,15 +68,10 @@
 #		elif defined( __linux__ )
 
 #			include <assert.h>
-#			include "flextGL/flextGL.h"
+#			include <glad/glad.h>
 #			include <GLFW/glfw3.h>
 #			define GLFW_FUNC_PRE GLFWAPI
 
-#			ifndef RMT_ENABLED
-#				define RMT_ENABLED 1
-#				define RMT_USE_OPENGL 1
-#			endif
-#			include "Remotery.h"
 
 #		elif TARGET_OS_IPHONE || TARGET_IPHONE_SIMULATOR
 

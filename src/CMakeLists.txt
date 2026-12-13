@@ -11,14 +11,17 @@ target_link_libraries( ember PUBLIC
 	loguru::loguru
 	sol2::sol2
 	${LUA_LIBRARIES}
-	string_id
-	flextGL
+	glad::glad
 )
 target_include_directories( ember PUBLIC ${LUA_INCLUDE_DIR} )
 
-target_link_libraries( ember PUBLIC Remotery )
-
 # ember's own switches (see the options in the top-level CMakeLists.txt).
+if( EMBER_ENABLE_PROFILER )
+	target_compile_definitions( ember PUBLIC EMBER_ENABLE_PROFILER=1 )
+	target_link_libraries( ember PUBLIC Tracy::TracyClient )
+else()
+	target_compile_definitions( ember PUBLIC EMBER_ENABLE_PROFILER=0 )
+endif()
 if( EMBER_MATH_TO_STRING )
 	target_compile_definitions( ember PUBLIC EMBER_MATH_TO_STRING )
 endif()

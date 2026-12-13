@@ -19,9 +19,6 @@ if [ ! -x "$VCPKG_DIR/vcpkg" ]; then
 	"$VCPKG_DIR/bootstrap-vcpkg.sh" -disableMetrics || die "vcpkg bootstrap failed"
 fi
 
-echo "Initializing git submodules (string_id, Remotery, flextGL)..."
-git submodule update --init || die "could not update the submodules"
-
 echo
 echo "Setup done. Add this to your shell profile (~/.zshrc or ~/.bashrc):"
 echo "    export VCPKG_ROOT=\"$VCPKG_DIR\""

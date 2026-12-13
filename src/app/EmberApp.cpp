@@ -12,6 +12,7 @@
 #include "EmberApp.h"
 
 #include "core/EmberTimer.h"
+#include "core/EmberProfiler.h"
 
 #include "app/WindowSystem.h"
 #include "app/TimeSystem.h"
@@ -62,12 +63,9 @@ namespace ember
 							   _renderSystem( nullptr ),
 							   _scriptSystem( nullptr ),
 							   _eventSystem( nullptr ),
-							   _rng( nullptr ),
-							   _stringHashDB( nullptr )
+							   _rng( nullptr )
 		{
 			Application = this;
-
-			_stringHashDB = new ember::core::StringHashDatabase();
 
 			_rng = new Random();
 			_rng->Randomize();
@@ -148,6 +146,9 @@ namespace ember
 
 				VRender();
 
+				EMBER_PROFILE_GPU_COLLECT();
+				EMBER_PROFILE_FRAME_MARK();
+
 				F64 timeToSleep = targetFrameRateTime - Time()->TimeSinceFrameStart();
 
 				if ( timeToSleep > 0.0 )
@@ -182,7 +183,7 @@ namespace ember
 			EmberTimer timer;
 			timer.Start();
 
-			rmt_BeginCPUSample( VUpdate, 0 );
+			EMBER_PROFILE_BEGIN_CPU( VUpdate );
 
 			for ( U32 i = 0, size = static_cast<U32>( _systems.size() ); i < size; ++i )
 			{
@@ -192,7 +193,7 @@ namespace ember
 				}
 			}
 
-			rmt_EndCPUSample();
+			EMBER_PROFILE_END_CPU( VUpdate );
 
 			timer.Stop();
 
@@ -207,15 +208,12 @@ namespace ember
 			EmberTimer timer;
 			timer.Start();
 
-			rmt_BeginOpenGLSample( VRender );
-			rmt_BeginCPUSample( VRender, 0 );
+			EMBER_PROFILE_SCOPED_OPENGL( VRender );
+			EMBER_PROFILE_SCOPED_CPU( VRender );
 
 			_renderSystem->Clear();
 			_renderSystem->SwapBuffers();
 			_renderSystem->Draw();
-
-			rmt_EndCPUSample();
-			rmt_EndOpenGLSample();
 
 			timer.Stop();
 

@@ -6,6 +6,9 @@
 
 #include "ProfilerSystem.h"
 
+#include "core/Ember.h"
+#include "core/EmberProfiler.h"
+
 namespace ember
 {
 	namespace app
@@ -20,7 +23,7 @@ namespace ember
 				return true;
 			}
 
-			rmt_CreateGlobalInstance( &_remotery );
+			EMBER_PROFILE_CREATE();
 
 			LOG_F( INFO, "%s initialized", Name );
 			_initialized = true;
@@ -35,7 +38,7 @@ namespace ember
 				return true;
 			}
 
-			rmt_DestroyGlobalInstance( _remotery );
+			EMBER_PROFILE_DESTROY();
 
 			LOG_F( INFO, "%s shutdown", Name );
 			_initialized = false;

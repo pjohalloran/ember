@@ -6,24 +6,19 @@ Living list of what is done and what is open. Migrated from the former `notes/TO
 - Desktop only. Run equally well on macOS, Windows and Linux.
 - Simplicity.
 - Performance, with data-oriented design as priority 1.
-- Minimal, useful third-party libs. Libs come from vcpkg, with a few git submodules.
+- Minimal, useful third-party libs. Libs come from vcpkg.
 - Third-party header-only libs preferred, static libs at a stretch, no dynamic libs (except OpenGL).
 - Third-party libs hidden behind abstractions, called directly only when they are understandable.
 - C/C++ with no exceptions, no deep object hierarchies in critical parts, minimal classes.
 
 ## Done
-- Research premake5; initial premake configs; code styling script (since replaced by `.clang-format`/`.editorconfig`, see `build-and-test.md`).
-- Simple demo that opens a window and a GL context:
-  - clone and script the install of the initial third-party dependencies;
-  - premake scripts that generate Xcode and VS project files;
-  - minimal source brought over from gameframework;
-  - demo app that opens an empty GL window.
-- Initial third-party libs: glfw, opengl, loguru, EASTL, filesystem, flextGL, Remotery, string_id, lua, sol2.
-- Brought over from gameframework: premake scripts, gamebase (some), math.
+- Demo that opens a window and an OpenGL 4.1 core context (glfw, glad), with a minimal source base and math brought over from gameframework.
+- Libraries: glfw, glad, loguru, EASTL, `std::filesystem`, sol2, Lua, Tracy. All come from vcpkg (see `dependencies.md`).
+- CMake + vcpkg build with presets (macOS Ninja and Xcode verified), C++20. Linux branch added in `EmberPlatform.h` (untested).
+- Code style enforced with `.clang-format` and `.editorconfig` (see `build-and-test.md`).
+- Strings: `StringHash` (`core/EmberStringHash.h`), an in-repo 64 bit FNV-1a hash with the `"text"_id` literal.
+- Profiler: Tracy behind the `EMBER_PROFILE_*` macros in `core/EmberProfiler.h` (call sites never use profiler APIs directly). OpenGL GPU zones are off on macOS (Tracy disables them there) and untested on Windows and Linux.
 - Decided not to bring over from gameframework: datastructures.
-- Strings: string hash functionality added (`StringHash`, `core/EmberStringHash.h`).
-- CMake + vcpkg build replaced premake5 and the Lua build scripts (macOS Ninja and Xcode verified). C++ standard moved to C++20, `std::filesystem` replaced `wjakob/filesystem`, Lua only (LuaJIT dropped; the version follows the vcpkg baseline, see `dependencies.md`), libs upgraded (glfw 3.5, EASTL 3.27, loguru 2.x, sol2 3.x). Linux branch added in `EmberPlatform.h` (untested).
-- flextGL and Remotery are git submodules because they are too custom or are tools, not vcpkg packages.
 
 ## Open
 ### Port from gameframework (see `gameframework-port.md`)
@@ -57,12 +52,10 @@ bullet, openal (or SoLoud), imgui, convertutf, gliml, unittest++, libcurl, stb h
 ### Build and tooling
 - Verify the `windows-vs` and `linux-ninja` presets on real machines (*untested*).
 - Split the single `ember` library into modules once the `core`/`app` include cycle is removed (*upcoming*).
-- Replace Remotery with Tracy, and optionally flextGL with glad (*upcoming*). Remove string_id (planned): replace it with a small in-repo hash behind `StringHash`, and drop the `string_id` submodule and the `string_id` target in `cmake/ThirdParty.cmake`. Until then it is kept and its collision database stays off (*upcoming*). See `.ai/research/build-and-dependencies-evaluation.md`.
 - Make warnings errors by default (`EMBER_WARNINGS_AS_ERRORS`, for example in the debug presets, still overridable) once Linux (GCC) and Windows (MSVC) build without warnings (*upcoming*). Today it is off by default and only the macOS Clang build is known to be clean.
 - Real unit tests (*upcoming*).
 
 ### Known issues
-- `STRING_HASH_DATABASE_ON` is not defined by the CMake build (the old Premake build enabled it for Debug). It only adds collision logging with a `try/catch/throw` in `Hash()`; string_id's own string database is on regardless (see `defines.md`). Decision: leave it off, since string_id is to be removed (see the string_id item under Build and tooling).
 - `Random::ValueF32()` in `src/math/Random.cpp` adds `0.5f` to a value in 0 to 1, so it returns 0.5 to 1.5. That looks wrong and needs a decision on the intended range.
 
 ## Reference reading

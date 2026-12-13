@@ -1,7 +1,7 @@
 @echo off
 setlocal enabledelayedexpansion
 rem Runs clang-format on the C/C++ files you changed (modified, staged or new).
-rem Skips src\thirdparty\ and src\flextGL\ (generated), and never touches anything else.
+rem Skips src\thirdparty\, and never touches anything else.
 rem Usage: scripts\windows\format.bat
 rem NOTE: untested.
 call "%~dp0common.bat" || exit /b 1
@@ -13,7 +13,7 @@ for /f "delims=" %%f in ('git diff --name-only --diff-filter=ACMR HEAD ^& git ls
 	set "F=%%f"
 	set "KEEP=1"
 	if /i not "%%~xf"==".h" if /i not "%%~xf"==".hpp" if /i not "%%~xf"==".c" if /i not "%%~xf"==".cpp" set "KEEP=0"
-	echo %%f | findstr /b /i /c:"src/thirdparty/" /c:"src/flextGL/" /c:"build/" >nul && set "KEEP=0"
+	echo %%f | findstr /b /i /c:"src/thirdparty/" /c:"build/" >nul && set "KEEP=0"
 	if not exist "%%f" set "KEEP=0"
 	if "!KEEP!"=="1" (
 		echo formatting %%f

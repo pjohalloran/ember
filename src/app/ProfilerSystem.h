@@ -19,10 +19,9 @@ namespace ember
 		{
 			private:
 			static const char *Name;
-			Remotery *_remotery;
 
 			public:
-			ProfilerSystem( I32 initPriority, I32 updatePriority ) : AbstractSystem( initPriority, updatePriority ), _remotery( nullptr )
+			ProfilerSystem( I32 initPriority, I32 updatePriority ) : AbstractSystem( initPriority, updatePriority )
 			{
 			}
 			virtual ~ProfilerSystem()

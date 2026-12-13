@@ -62,8 +62,8 @@ namespace ember
 			glfwWindowHint( GLFW_REFRESH_RATE, mode->refreshRate );
 			glfwWindowHint( GLFW_DOUBLEBUFFER, GLFW_TRUE );
 			glfwWindowHint( GLFW_CLIENT_API, GLFW_OPENGL_API );
-			glfwWindowHint( GLFW_CONTEXT_VERSION_MAJOR, FLEXT_MAJOR_VERSION );
-			glfwWindowHint( GLFW_CONTEXT_VERSION_MINOR, FLEXT_MINOR_VERSION );
+			glfwWindowHint( GLFW_CONTEXT_VERSION_MAJOR, EMBER_GL_VERSION_MAJOR );
+			glfwWindowHint( GLFW_CONTEXT_VERSION_MINOR, EMBER_GL_VERSION_MINOR );
 
 			sol::table windowConfig = Application->Script()->GetConfig( Name );
 
@@ -71,7 +71,7 @@ namespace ember
 
 			glfwWindowHint( GLFW_OPENGL_DEBUG_CONTEXT, useDebug ? GLFW_TRUE : GLFW_FALSE );
 
-			if ( FLEXT_CORE_PROFILE == GL_TRUE )
+			if ( EMBER_GL_CORE_PROFILE )
 			{
 				glfwWindowHint( GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE );
 				glfwWindowHint( GLFW_OPENGL_FORWARD_COMPAT, GLFW_TRUE );
@@ -95,7 +95,8 @@ namespace ember
 
 			glfwMakeContextCurrent( _window );
 
-			LOG_F( INFO, "%s initialized (GLFW version = %s, OpenGL version = %s) ", Name, glfwGetVersionString(), glGetString( GL_VERSION ) );
+			// OpenGL functions are not loaded yet (RenderSystem does that with glad), so no gl* calls here.
+			LOG_F( INFO, "%s initialized (GLFW version = %s)", Name, glfwGetVersionString() );
 
 			_initialized = true;
 			return true;

@@ -11,7 +11,7 @@ Early stage. It builds with CMake (C++20) and opens a GLFW window with an OpenGL
 ## Repo layout
 | Path | What it is |
 |---|---|
-| `src/core/` | Basic types (`I32`, `F32`, ...), platform header, `StringHash` (string_id wrapper), `EmberVariant`, timer, EASTL allocator hooks (`ember_eastl_memory.cpp`) |
+| `src/core/` | Basic types (`I32`, `F32`, ...), platform header, `StringHash` (64 bit FNV-1a hash, `"text"_id` literal), `EmberVariant`, timer, EASTL allocator hooks (`ember_eastl_memory.cpp`) |
 | `src/app/` | `EmberApp` (owns and runs the systems), `AbstractSystem`, and the Window, Time, Render, Logging and Profiler systems |
 | `src/events/` | `Event` (id plus up to 8 `EmberVariant` args) and `EventSystem` (still a skeleton) |
 | `src/file/` | `FileSystem` (exe path, uses `std::filesystem`) |
@@ -19,8 +19,7 @@ Early stage. It builds with CMake (C++20) and opens a GLFW window with an OpenGL
 | `src/scripting/` | `ScriptingSystem` (sol2 plus Lua 5.5) |
 | `src/math/` | Vector3/4, Point2/3, Matrix4, Plane, Frustum, BoundingSphere/Cube, Random |
 | `src/ember-test/` | Demo console app (`main.cpp`) |
-| `src/flextGL/` | Generated OpenGL loader (see `opengl-loader.md`) |
-| `src/thirdparty/` | Git submodules (read-only): string_id, Remotery, flextGL (generator). Everything else comes from vcpkg |
+| `src/thirdparty/` | Only a `.clang-format` guard today. Libraries come from vcpkg (read-only if one is added) |
 | `CMakeLists.txt`, `CMakePresets.json`, `vcpkg.json`, `cmake/`, `scripts/` | The build and helper scripts (see `build-and-test.md`) |
 | `.ai/`, `AGENTS.md`, `CLAUDE.md` | Agent rules (`CLAUDE.md` just imports `AGENTS.md`) |
 

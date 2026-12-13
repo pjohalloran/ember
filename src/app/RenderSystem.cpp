@@ -7,6 +7,7 @@
 #include "RenderSystem.h"
 
 #include "core/EmberPlatform.h"
+#include "core/EmberProfiler.h"
 #include "app/WindowSystem.h"
 #include "app/EmberApp.h"
 
@@ -26,15 +27,17 @@ namespace ember
 
 			CHECK_WITH_INFO_F( Application != nullptr && Application->Window() != nullptr && Application->Window()->VInitialized(), "WindowSystem needs to be intialized before the %s", "%s", Name );
 
-			if ( flextInit( Application->Window()->GetWindow() ) != GL_TRUE )
+			// The GL context is made current by the WindowSystem; glad loads the GL functions through GLFW.
+			const int glVersion = gladLoadGLLoader( reinterpret_cast<GLADloadproc>( glfwGetProcAddress ) );
+			if ( glVersion == 0 )
 			{
-				LOG_F( ERROR, "Failed to init the FLEXT system with version %i.%i and core profile %i", FLEXT_MAJOR_VERSION, FLEXT_MINOR_VERSION, FLEXT_CORE_PROFILE );
+				LOG_F( ERROR, "Failed to load OpenGL with glad (wanted version %i.%i and core profile %i)", EMBER_GL_VERSION_MAJOR, EMBER_GL_VERSION_MINOR, EMBER_GL_CORE_PROFILE );
 				return false;
 			}
 
-			LOG_F( INFO, "Setup FLEXT system using version %i.%i and core profile %i", FLEXT_MAJOR_VERSION, FLEXT_MINOR_VERSION, FLEXT_CORE_PROFILE );
+			LOG_F( INFO, "Loaded OpenGL %i.%i with glad (wanted version %i.%i and core profile %i), driver version = %s", GLVersion.major, GLVersion.minor, EMBER_GL_VERSION_MAJOR, EMBER_GL_VERSION_MINOR, EMBER_GL_CORE_PROFILE, reinterpret_cast<const char *>( glGetString( GL_VERSION ) ) );
 
-			rmt_BindOpenGL();
+			EMBER_PROFILE_BIND_OPENGL();
 
 			LOG_F( INFO, "%s initialized", Name );
 			_initialized = true;
@@ -49,7 +52,7 @@ namespace ember
 				return true;
 			}
 
-			rmt_UnbindOpenGL();
+			EMBER_PROFILE_UNBIND_OPENGL();
 
 			LOG_F( INFO, "%s shutdown", Name );
 			_initialized = false;

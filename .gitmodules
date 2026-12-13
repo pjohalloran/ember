@@ -1,9 +1,0 @@
-[submodule "src/thirdparty/flextGL"]
-	path = src/thirdparty/flextGL
-	url = git@github.com:ginkgo/flextGL.git
-[submodule "src/thirdparty/Remotery"]
-	path = src/thirdparty/Remotery
-	url = git@github.com:Celtoys/Remotery.git
-[submodule "src/thirdparty/string_id"]
-	path = src/thirdparty/string_id
-	url = git@github.com:foonathan/string_id.git
