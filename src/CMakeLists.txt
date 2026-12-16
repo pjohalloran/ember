@@ -54,7 +54,7 @@ target_compile_definitions( ember PUBLIC
 	$<$<CONFIG:Release>:NDEBUG RELEASE>
 )
 
-# Sanitizers (ASan + UBSan) for ember's own code. PUBLIC, so ember-tests and ember-test get them
+# Sanitizers (ASan + UBSan) for ember's own code. PUBLIC, so ember-tests and ember-demo get them
 # through the link. Third-party libraries are not instrumented. Any UBSan finding stops the program.
 if( EMBER_SANITIZE )
 	if( MSVC )
@@ -75,4 +75,4 @@ add_subdirectory( input )
 add_subdirectory( math )
 add_subdirectory( scripting )
 
-add_subdirectory( ember-test )
+add_subdirectory( ember-demo )

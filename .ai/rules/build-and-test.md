@@ -22,7 +22,7 @@ cmake --build --preset macos-ninja-debug
 | `macos-ninja-sanitize`, `linux-ninja-sanitize` | macOS and Linux | as the base preset | AddressSanitizer and UndefinedBehaviorSanitizer on (`EMBER_SANITIZE`), Debug only (`<preset>-debug`). Passed on macOS (Apple Clang) and in CI on Linux (GCC) |
 | `<platform>-strict`, `<platform>-lean` | For `macos-ninja`, `linux-ninja` and `windows-vs` | as the base preset | Only the `macos-ninja` ones were built. `strict` makes warnings errors; `lean` turns the profiler and math `ToString()` off. See `defines.md` |
 
-Build presets are named `<preset>-debug` and `<preset>-release` (the Xcode one only has debug), also for the `-strict` and `-lean` variants, for example `linux-ninja-strict-debug`. Output goes to `build/<preset>/` (`bin/<Config>/ember-test`, `lib/<Config>/`). `build/` is ignored. `CMAKE_EXPORT_COMPILE_COMMANDS` is on, so clangd and VS Code work.
+Build presets are named `<preset>-debug` and `<preset>-release` (the Xcode one only has debug), also for the `-strict` and `-lean` variants, for example `linux-ninja-strict-debug`. Output goes to `build/<preset>/` (`bin/<Config>/ember-demo`, `lib/<Config>/`). `build/` is ignored. `CMAKE_EXPORT_COMPILE_COMMANDS` is on, so clangd and VS Code work.
 
 ### Opening in CLion
 CLion reads `CMakePresets.json` and makes one profile per preset (Settings > Build, Execution, Deployment > CMake). Enable `macos-ninja` (or `linux-ninja`).
@@ -37,9 +37,9 @@ CLion reads `CMakePresets.json` and makes one profile per preset (Settings > Bui
 ### Visual Studio (Windows) - untested
 Needs Visual Studio 2022 with "Desktop development with C++" and "C++ CMake tools for Windows", plus the "English language pack" component (vcpkg checks for it).
 - Open Folder: File > Open > Folder on the repository, then pick the `Windows (Visual Studio 2022)` configuration. Visual Studio reads `CMakePresets.json` and `CMakeUserPresets.json`.
-- Solution: `scripts\windows\vs.bat` (or `cmake --preset windows-vs`) and open `build\windows-vs\ember.sln`; set `ember-test` as the startup project.
+- Solution: `scripts\windows\vs.bat` (or `cmake --preset windows-vs`) and open `build\windows-vs\ember.sln`; set `ember-demo` as the startup project.
 - `VCPKG_ROOT` must be a user environment variable set before Visual Studio starts (`setx VCPKG_ROOT C:\Users\you\vcpkg`), or use `CMakeUserPresets.json` with the `windows-vs-local` preset. Visual Studio's bundled vcpkg is not a full git clone and does not work with ember's `builtin-baseline`.
-- vcpkg's default Windows triplet is dynamic (`x64-windows`, or `arm64-windows` on ARM): glfw becomes a DLL that vcpkg copies next to `ember-test.exe`. If the demo fails to start with a missing DLL, build through CMake (not by copying the exe) so that copy step runs.
+- vcpkg's default Windows triplet is dynamic (`x64-windows`, or `arm64-windows` on ARM): glfw becomes a DLL that vcpkg copies next to `ember-demo.exe`. If the demo fails to start with a missing DLL, build through CMake (not by copying the exe) so that copy step runs.
 - A Ninja preset for Windows (Open Folder with `cl.exe`) is **upcoming**, not added: it needs the architecture chosen per machine.
 
 ### Linux (terminal first) - mostly untested
@@ -56,7 +56,7 @@ Thin wrappers around the commands above, in `scripts/unix/` (`.sh`, for macOS an
 | `setup` | Checks `git`, `cmake` (3.25+), `ninja` (and `pkg-config` on macOS; on Linux a compiler, `curl zip unzip tar` and the glfw packages; on Windows Visual Studio 2022 through `vswhere`), clones and bootstraps vcpkg to `~/vcpkg` if missing and prints the `VCPKG_ROOT` line to add to your shell profile |
 | `configure [preset]` | `cmake --preset` (default `macos-ninja`, `linux-ninja` or `windows-vs` by OS) |
 | `build [preset] [debug\|release]` | Configures if needed, then builds (default Debug) |
-| `run [preset] [debug\|release]` | Builds, then launches `ember-test` from the build folder |
+| `run [preset] [debug\|release]` | Builds, then launches `ember-demo` from the build folder |
 | `xcode` | macOS only (`scripts/unix/xcode.sh`): configures `macos-xcode` and opens the project |
 | `vs` | Windows only (`scripts\windows\vs.bat`): configures `windows-vs` and opens `ember.sln` |
 | `clean [--vcpkg-cache]` | Deletes only `build/`. With the flag it also offers to delete vcpkg's binary cache, after a y/N prompt |
@@ -68,13 +68,13 @@ Example: `scripts/unix/run.sh` or `scripts\windows\run.bat`. The `.sh` scripts a
 ### Layout
 - `CMakeLists.txt` (top level), `CMakePresets.json`, `vcpkg.json` (pinned `builtin-baseline`, Lua follows the vcpkg baseline, currently 5.5.1; pin an older one with an `overrides` entry).
 - `cmake/EmberModule.cmake`: the `ember_sources( <folder> files... )` helper. Tracy comes from vcpkg (`find_package( Tracy )`) and is linked only with `EMBER_ENABLE_PROFILER` on.
-- `src/CMakeLists.txt` defines the single static library `ember` (C++20) and its links and platform defines (`TARGET_OS_MAC`, `_WINDOWS`). Each of `src/app`, `core`, `events`, `file`, `input`, `math`, `scripting` has a small `CMakeLists.txt` that lists its `.cpp` files. `src/ember-test/` builds the `ember-test` demo.
+- `src/CMakeLists.txt` defines the single static library `ember` (C++20) and its links and platform defines (`TARGET_OS_MAC`, `_WINDOWS`). Each of `src/app`, `core`, `events`, `file`, `input`, `math`, `scripting` has a small `CMakeLists.txt` that lists its `.cpp` files. `src/ember-demo/` builds the `ember-demo` demo.
 - `ember-tests` (see Tests) is defined in the top-level `CMakeLists.txt` when `EMBER_BUILD_TESTS` is on; each `src/<area>/CMakeLists.txt` adds its test files with `ember_tests()`.
 - **Add a source file:** add its name to that folder's `CMakeLists.txt` and re-run `cmake --preset`. Headers need nothing. Lists are explicit, not globbed.
 - It is one library because `core` and `app` include each other. Splitting it into several libraries is **upcoming** and needs that cycle removed first.
 
 ### Warnings
-`cmake/Warnings.cmake` defines `ember_enable_warnings( <target> )`, applied to `ember` and `ember-test` only (never third-party code). Clang/GCC get `-Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wcast-align -Wnull-dereference -Wdouble-promotion -Wformat=2 -Wimplicit-fallthrough`; MSVC gets `/W4 /utf-8 /MP`. With `-DEMBER_WARNINGS_AS_ERRORS=ON` GCC keeps `-Wnull-dereference` as a warning (`-Wno-error=null-dereference`) because it reports false positives when optimising. Pass `-DEMBER_WARNINGS_AS_ERRORS=ON` to fail on any warning (off by default). Only Clang on macOS has been checked in full, in Debug and Release. On Linux the math code was compiled (syntax only) with GCC 13 and Clang and is clean; MSVC `/W4` has **not** been run, so expect some first-build warnings on Windows. New code should build without warnings; use `static_cast`, `[[maybe_unused]]` or a commented-out parameter name rather than silencing a flag.
+`cmake/Warnings.cmake` defines `ember_enable_warnings( <target> )`, applied to `ember` and `ember-demo` only (never third-party code). Clang/GCC get `-Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wcast-align -Wnull-dereference -Wdouble-promotion -Wformat=2 -Wimplicit-fallthrough`; MSVC gets `/W4 /utf-8 /MP`. With `-DEMBER_WARNINGS_AS_ERRORS=ON` GCC keeps `-Wnull-dereference` as a warning (`-Wno-error=null-dereference`) because it reports false positives when optimising. Pass `-DEMBER_WARNINGS_AS_ERRORS=ON` to fail on any warning (off by default). Only Clang on macOS has been checked in full, in Debug and Release. On Linux the math code was compiled (syntax only) with GCC 13 and Clang and is clean; MSVC `/W4` has **not** been run, so expect some first-build warnings on Windows. New code should build without warnings; use `static_cast`, `[[maybe_unused]]` or a commented-out parameter name rather than silencing a flag.
 
 ### Agent notes
 - Check tools with `which` (`cmake`, `ninja`, `clang-format`) before running them, and report what you could not verify instead of guessing.
@@ -88,10 +88,10 @@ With `EMBER_ENABLE_PROFILER` on (the default) ember links the Tracy client (vcpk
 - Windows: the release zip from https://github.com/wolfpld/tracy/releases (pick the one matching the client version).
 - Linux: a distro package, or build it from source.
 - Any OS: `vcpkg install tracy[gui-tools]` builds the viewer from the vcpkg port.
-Start `ember-test`, then connect the viewer to it. CPU zones, frame marks and the viewer itself were **not run** here (the demo needs a display). OpenGL GPU zones are off on macOS (Tracy disables them there because Apple's OpenGL timestamps are unreliable); on Windows and Linux they are compiled in but **untested**.
+Start `ember-demo`, then connect the viewer to it. CPU zones, frame marks and the viewer itself were **not run** here (the demo needs a display). OpenGL GPU zones are off on macOS (Tracy disables them there because Apple's OpenGL timestamps are unreliable); on Windows and Linux they are compiled in but **untested**.
 
 ## Tests
-Unit tests use Catch2 v3 (vcpkg `catch2`, the `tests` feature of `vcpkg.json`) and CTest. They live next to the code they test, in `src/<area>/tests/` (for example `src/math/tests/Vector3Tests.cpp`), and build into one executable, `ember-tests`, and every Catch2 test case is registered with CTest as its own test (`catch_discover_tests`). `src/ember-test/main.cpp` is still the manual demo that opens a window; it is not a test.
+Unit tests use Catch2 v3 (vcpkg `catch2`, the `tests` feature of `vcpkg.json`) and CTest. They live next to the code they test, in `src/<area>/tests/` (for example `src/math/tests/Vector3Tests.cpp`), and build into one executable, `ember-tests`, and every Catch2 test case is registered with CTest as its own test (`catch_discover_tests`). `src/ember-demo/main.cpp` is still the manual demo that opens a window; it is not a test.
 - Run all: `ctest --preset macos-ninja-debug` (the test presets match the build presets, output on failure is on), or `scripts/unix/test.sh` / `scripts\windows\test.bat`. One test or group: `ctest --preset <p> -R Vector3`, or run `build/<preset>/bin/<Config>/ember-tests "[math]"` (Catch2 tags; `--list-tests` lists them).
 - CMake option `EMBER_BUILD_TESTS` (ON by default) builds them; turning it off skips Catch2 as well. The `lean` presets keep tests on, so tests must not call the math `ToString()` or the profiler.
 - Add a test: put a `*Tests.cpp` in that area's `tests/` folder, list it in the area's `CMakeLists.txt` with `ember_tests( <area> tests/XTests.cpp )` (helper in `cmake/EmberModule.cmake`; the `ember-tests` target itself is defined in the top-level `CMakeLists.txt`) and re-run `cmake --preset`. Test code is never part of the `ember` library. Tests never open a window or a GL context.

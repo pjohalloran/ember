@@ -12,16 +12,16 @@ ember builds with CMake. Dependencies come from vcpkg (manifest mode, `vcpkg.jso
 
 ### macOS (https://brew.sh)
 - `brew install cmake ninja pkgconf`, and install Xcode from the App Store.
-- CLion or the terminal: `cmake --preset macos-ninja && cmake --build --preset macos-ninja-debug`, then run `build/macos-ninja/bin/Debug/ember-test`.
+- CLion or the terminal: `cmake --preset macos-ninja && cmake --build --preset macos-ninja-debug`, then run `build/macos-ninja/bin/Debug/ember-demo`.
 - CLion started from the Dock does not see `VCPKG_ROOT`: copy `CMakeUserPresets.json.example` to `CMakeUserPresets.json` and set the path (details in [`.ai/rules/build-and-test.md`](.ai/rules/build-and-test.md#opening-in-clion)).
 - Xcode: `cmake --preset macos-xcode`, then open `build/macos-xcode/ember.xcodeproj`.
 
 ### Windows with Visual Studio (not tested yet)
 - Install Visual Studio 2022 (the free Community edition is fine, https://visualstudio.microsoft.com/) with the "Desktop development with C++" workload. Tick "C++ CMake tools for Windows" too, and add the "English language pack" (vcpkg needs it). Install Git for Windows. On an ARM PC (for example Windows 11 ARM in a VM on an Apple Silicon Mac) the same steps work and everything builds for ARM64.
 - Open a terminal in the repository and run `scripts\windows\setup.bat`. It checks the tools and clones vcpkg to `%USERPROFILE%\vcpkg`. Then run the `setx VCPKG_ROOT ...` line it prints, and open a new terminal (and restart Visual Studio, it only reads variables at start-up).
-- Visual Studio, option 1: `scripts\windows\vs.bat` configures and opens `build\windows-vs\ember.sln`. Choose `ember-test` as the startup project and press F5.
+- Visual Studio, option 1: `scripts\windows\vs.bat` configures and opens `build\windows-vs\ember.sln`. Choose `ember-demo` as the startup project and press F5.
 - Visual Studio, option 2 (Open Folder): File > Open > Folder, pick the repository, then choose the `Windows (Visual Studio 2022)` configuration in the toolbar. The first configure installs the vcpkg packages, which takes a while; watch the Output window.
-- Terminal only: `scripts\windows\run.bat` builds and runs the demo, or `cmake --preset windows-vs`, `cmake --build --preset windows-vs-debug`, then `build\windows-vs\bin\Debug\ember-test.exe`.
+- Terminal only: `scripts\windows\run.bat` builds and runs the demo, or `cmake --preset windows-vs`, `cmake --build --preset windows-vs-debug`, then `build\windows-vs\bin\Debug\ember-demo.exe`.
 - If Visual Studio does not find vcpkg, copy `CMakeUserPresets.json.example` to `CMakeUserPresets.json`, keep the `windows-vs-local` preset and set the path. Visual Studio's own bundled vcpkg does not work: ember needs a full git clone.
 - The demo needs OpenGL 4.1. A virtual machine's graphics driver may not offer it (Parallels and VMware Fusion are the likelier ones). The build itself does not need it.
 
@@ -31,7 +31,7 @@ ember builds with CMake. Dependencies come from vcpkg (manifest mode, `vcpkg.jso
 - glfw needs the X11 and Wayland development packages. Debian and Ubuntu:
   `sudo apt install build-essential cmake ninja-build git curl zip unzip tar pkg-config libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libxext-dev libgl-dev libxkbcommon-dev libwayland-dev wayland-protocols extra-cmake-modules autoconf autoconf-archive automake libtool`
   `scripts/unix/setup.sh` checks all of this and prints the Debian, Fedora and Arch package lines when something is missing. It also clones vcpkg to `~/vcpkg`; add the `export VCPKG_ROOT=...` line it prints to your shell profile.
-- Build and run: `scripts/unix/run.sh`, or `cmake --preset linux-ninja && cmake --build --preset linux-ninja-debug` and then `build/linux-ninja/bin/Debug/ember-test`. The demo opens a window, so it needs a desktop session (X11 or Wayland) with working OpenGL 4.1 (Mesa is enough).
+- Build and run: `scripts/unix/run.sh`, or `cmake --preset linux-ninja && cmake --build --preset linux-ninja-debug` and then `build/linux-ninja/bin/Debug/ember-demo`. The demo opens a window, so it needs a desktop session (X11 or Wayland) with working OpenGL 4.1 (Mesa is enough).
 - No IDE is required. CLion, VS Code (CMake Tools extension) and others open `CMakePresets.json` as it is and offer the `linux-ninja` presets. If the IDE does not see `VCPKG_ROOT`, copy `CMakeUserPresets.json.example` to `CMakeUserPresets.json` and use the `linux-ninja-local` preset.
 - Works on a Steam Machine (SteamOS is Arch based; install the Arch packages in a distrobox or after unlocking the root file system).
 

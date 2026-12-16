@@ -1,6 +1,6 @@
 # Builds ember on Linux, Windows (MSVC) and macOS with the presets in CMakePresets.json.
 # Windows is pinned to windows-2022 because the windows-vs preset needs Visual Studio 2022 (windows-latest now ships only VS 2026).
-# After building, every job runs the unit tests (tests/, Catch2) with ctest. ember-test is an interactive demo, not a test.
+# After building, every job runs the unit tests (tests/, Catch2) with ctest. ember-demo is an interactive demo, not a test.
 name: CI
 
 on:

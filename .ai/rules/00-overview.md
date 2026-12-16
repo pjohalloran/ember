@@ -6,7 +6,7 @@ ember is a hobby game engine, a rewrite of an older engine (`gameframework`) wit
 See `roadmap.md` (goals, wanted features and status live there). In short: simplicity first, data-oriented design, desktop only, few and hidden third-party libs, no exceptions.
 
 ## Status today
-Early stage. It builds with CMake (C++20) and opens a GLFW window with an OpenGL 4.1 core context, runs a list of "systems" each frame, and has a basic math lib and event types. `ember-test` is a demo `main.cpp`; the unit tests are in `src/<area>/tests/`. `roadmap.md` tracks progress; read it before large work.
+Early stage. It builds with CMake (C++20) and opens a GLFW window with an OpenGL 4.1 core context, runs a list of "systems" each frame, and has a basic math lib and event types. `ember-demo` is a demo `main.cpp`; the unit tests are in `src/<area>/tests/`. `roadmap.md` tracks progress; read it before large work.
 
 ## Repo layout
 | Path | What it is |
@@ -18,7 +18,7 @@ Early stage. It builds with CMake (C++20) and opens a GLFW window with an OpenGL
 | `src/input/` | `InputSystem` and listener interfaces for keyboard, mouse and gamepad |
 | `src/scripting/` | `ScriptingSystem` (sol2 plus Lua 5.5) |
 | `src/math/` | Vector3/4, Point2/3, Matrix4, Plane, Frustum, BoundingSphere/Cube, Random |
-| `src/ember-test/` | Demo console app (`main.cpp`) |
+| `src/ember-demo/` | Demo console app (`main.cpp`) |
 | `CMakeLists.txt`, `CMakePresets.json`, `vcpkg.json`, `cmake/`, `scripts/` | The build and helper scripts (see `build-and-test.md`) |
 | `.ai/`, `AGENTS.md`, `CLAUDE.md` | Agent rules (`CLAUDE.md` just imports `AGENTS.md`) |
 
