@@ -34,7 +34,7 @@ if [ "$(uname -s)" = "Linux" ]; then
 	if [ -n "$MISSING" ]; then
 		echo "Missing development packages (pkg-config modules:$MISSING)." >&2
 		echo "Debian and Ubuntu:" >&2
-		echo "    sudo apt install libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libxext-dev libgl-dev libxkbcommon-dev libwayland-dev wayland-protocols extra-cmake-modules" >&2
+		echo "    sudo apt install libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libxext-dev libgl-dev libxkbcommon-dev libwayland-dev wayland-protocols extra-cmake-modules autoconf autoconf-archive automake libtool" >&2
 		echo "Fedora:" >&2
 		echo "    sudo dnf install libX11-devel libXrandr-devel libXinerama-devel libXcursor-devel libXi-devel libXext-devel mesa-libGL-devel libxkbcommon-devel wayland-devel wayland-protocols-devel extra-cmake-modules" >&2
 		echo "Arch:" >&2

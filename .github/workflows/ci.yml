@@ -1,4 +1,5 @@
 # Builds ember on Linux, Windows (MSVC) and macOS with the presets in CMakePresets.json.
+# Windows is pinned to windows-2022 because the windows-vs preset needs Visual Studio 2022 (windows-latest now ships only VS 2026).
 # There are no automated tests yet (ember-test is an interactive demo), so CI only configures and builds.
 name: CI
 
@@ -22,8 +23,8 @@ jobs:
         include:
           - { name: Linux,   os: ubuntu-latest,  preset: linux-ninja, config: debug }
           - { name: Linux,   os: ubuntu-latest,  preset: linux-ninja, config: release }
-          - { name: Windows, os: windows-latest, preset: windows-vs,  config: debug }
-          - { name: Windows, os: windows-latest, preset: windows-vs,  config: release }
+          - { name: Windows, os: windows-2022,   preset: windows-vs,  config: debug }
+          - { name: Windows, os: windows-2022,   preset: windows-vs,  config: release }
           - { name: macOS,   os: macos-latest,   preset: macos-ninja, config: debug }
           - { name: macOS,   os: macos-latest,   preset: macos-ninja, config: release }
 
@@ -54,7 +55,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ninja-build pkg-config curl zip unzip tar \
             libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libxext-dev \
-            libgl-dev libxkbcommon-dev libwayland-dev wayland-protocols extra-cmake-modules
+            libgl-dev libxkbcommon-dev libwayland-dev wayland-protocols extra-cmake-modules \
+            autoconf autoconf-archive automake libtool
 
       - name: Install macOS packages
         if: runner.os == 'macOS'
