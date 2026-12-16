@@ -13,3 +13,11 @@ Already brought over (see `roadmap.md`): parts of gamebase, math. Decided not to
 3. Keep the data-oriented goal in mind. Prefer plain structs and arrays.
 4. Put code in the matching `src/<area>/` folder and namespace. Add a header comment with file name, author (copied from a neighbouring file) and a date.
 5. Update `roadmap.md`.
+
+## Porting the unit tests
+gameframework's tests are CxxTest suites in `src/unittests/` (17 `*TestSuite.h` files, about 244 `test*` methods, and `testdata/`). ember uses Catch2 (see `build-and-test.md`). Per suite:
+- Math (Vector3, Vector4, Point, Point3, Matrix4, Frustrum, Circle): port to `src/math/tests/<Type>Tests.cpp`, one `TEST_CASE` per old `test*` method or group, tagged `[math]`. Keep the numbers and expected values, drop the class boilerplate, and use `F32`.
+- DynamicArray, LinkedList, Queue, Stack: not ported (datastructures are replaced by EASTL).
+- GameLog, GameOptions, GameException, GameMain, SystemCheck: only when the ember equivalent exists (no exceptions in ember).
+- StackAllocator: when the memory system is ported.
+Read the old test, check what it asserts against ember's current behaviour, and report any real mismatch instead of loosening the test. Done so far (53 test cases): StringHash, EmberVariant, FileSystem, Vector3, Vector4, Point2, Point3, Matrix4 (Laplace inverse, not the Cramer option), Plane, Random. Not yet: Circle (no ember type yet), Frustum (needs `Init`, bounding types), and the fine-grained per-operator cases of the old suites, which were merged into fewer test cases.

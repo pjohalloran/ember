@@ -6,3 +6,9 @@ ember_sources( core
 	EmberVariant.cpp
 	ember_eastl_memory.cpp
 )
+
+ember_tests( core
+	tests/CoreTypesTests.cpp
+	tests/EmberVariantTests.cpp
+	tests/StringHashTests.cpp
+)

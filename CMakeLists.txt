@@ -12,6 +12,13 @@ if( NOT EMBER_ENABLE_PROFILER )
 	set( VCPKG_MANIFEST_NO_DEFAULT_FEATURES ON )
 endif()
 
+# Unit tests: the "tests" vcpkg feature (Catch2) is added here, so it is installed even when the
+# default features are off (see above).
+option( EMBER_BUILD_TESTS "Build the unit tests in tests/ (needs Catch2 from vcpkg) and register them with CTest" ON )
+if( EMBER_BUILD_TESTS )
+	list( APPEND VCPKG_MANIFEST_FEATURES tests )
+endif()
+
 project( ember
 	VERSION 0.1.0
 	LANGUAGES C CXX
@@ -48,4 +55,20 @@ endif()
 # ----- Engine -------------------------------------------------------------
 include( cmake/EmberModule.cmake )
 include( cmake/Warnings.cmake )
+# ----- Tests: the target is defined before src/ so each folder can add its tests/ files ----
+# (see ember_tests() in cmake/EmberModule.cmake); Catch2 test cases are registered after.
+if( EMBER_BUILD_TESTS )
+	find_package( Catch2 3 CONFIG REQUIRED )
+	enable_testing()
+	add_executable( ember-tests )
+	target_link_libraries( ember-tests PRIVATE ember Catch2::Catch2WithMain )
+endif()
+
 add_subdirectory( src )
+
+if( EMBER_BUILD_TESTS )
+	ember_enable_warnings( ember-tests )
+	include( Catch )
+	# One CTest entry per Catch2 test case, so IDEs and ctest show them individually.
+	catch_discover_tests( ember-tests DISCOVERY_MODE PRE_TEST )
+endif()

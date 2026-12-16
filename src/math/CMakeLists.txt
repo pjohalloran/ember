@@ -9,3 +9,11 @@ ember_sources( math
 	Vector3.cpp
 	Vector4.cpp
 )
+
+ember_tests( math
+	tests/Matrix4Tests.cpp
+	tests/PlaneAndRandomTests.cpp
+	tests/PointTests.cpp
+	tests/Vector3Tests.cpp
+	tests/Vector4Tests.cpp
+)

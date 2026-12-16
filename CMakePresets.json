@@ -265,5 +265,216 @@
 			"configurePreset": "macos-ninja-lean",
 			"configuration": "Release"
 		}
+	],
+	"testPresets": [
+		{
+			"name": "macos-ninja-debug",
+			"configurePreset": "macos-ninja",
+			"configuration": "Debug",
+			"output": {
+				"outputOnFailure": true
+			},
+			"execution": {
+				"noTestsAction": "error"
+			}
+		},
+		{
+			"name": "macos-ninja-release",
+			"configurePreset": "macos-ninja",
+			"configuration": "Release",
+			"output": {
+				"outputOnFailure": true
+			},
+			"execution": {
+				"noTestsAction": "error"
+			}
+		},
+		{
+			"name": "macos-xcode-debug",
+			"configurePreset": "macos-xcode",
+			"configuration": "Debug",
+			"output": {
+				"outputOnFailure": true
+			},
+			"execution": {
+				"noTestsAction": "error"
+			}
+		},
+		{
+			"name": "windows-vs-debug",
+			"configurePreset": "windows-vs",
+			"configuration": "Debug",
+			"output": {
+				"outputOnFailure": true
+			},
+			"execution": {
+				"noTestsAction": "error"
+			}
+		},
+		{
+			"name": "linux-ninja-debug",
+			"configurePreset": "linux-ninja",
+			"configuration": "Debug",
+			"output": {
+				"outputOnFailure": true
+			},
+			"execution": {
+				"noTestsAction": "error"
+			}
+		},
+		{
+			"name": "linux-ninja-release",
+			"configurePreset": "linux-ninja",
+			"configuration": "Release",
+			"output": {
+				"outputOnFailure": true
+			},
+			"execution": {
+				"noTestsAction": "error"
+			}
+		},
+		{
+			"name": "windows-vs-release",
+			"configurePreset": "windows-vs",
+			"configuration": "Release",
+			"output": {
+				"outputOnFailure": true
+			},
+			"execution": {
+				"noTestsAction": "error"
+			}
+		},
+		{
+			"name": "linux-ninja-strict-debug",
+			"configurePreset": "linux-ninja-strict",
+			"configuration": "Debug",
+			"output": {
+				"outputOnFailure": true
+			},
+			"execution": {
+				"noTestsAction": "error"
+			}
+		},
+		{
+			"name": "linux-ninja-strict-release",
+			"configurePreset": "linux-ninja-strict",
+			"configuration": "Release",
+			"output": {
+				"outputOnFailure": true
+			},
+			"execution": {
+				"noTestsAction": "error"
+			}
+		},
+		{
+			"name": "linux-ninja-lean-debug",
+			"configurePreset": "linux-ninja-lean",
+			"configuration": "Debug",
+			"output": {
+				"outputOnFailure": true
+			},
+			"execution": {
+				"noTestsAction": "error"
+			}
+		},
+		{
+			"name": "linux-ninja-lean-release",
+			"configurePreset": "linux-ninja-lean",
+			"configuration": "Release",
+			"output": {
+				"outputOnFailure": true
+			},
+			"execution": {
+				"noTestsAction": "error"
+			}
+		},
+		{
+			"name": "windows-vs-strict-debug",
+			"configurePreset": "windows-vs-strict",
+			"configuration": "Debug",
+			"output": {
+				"outputOnFailure": true
+			},
+			"execution": {
+				"noTestsAction": "error"
+			}
+		},
+		{
+			"name": "windows-vs-strict-release",
+			"configurePreset": "windows-vs-strict",
+			"configuration": "Release",
+			"output": {
+				"outputOnFailure": true
+			},
+			"execution": {
+				"noTestsAction": "error"
+			}
+		},
+		{
+			"name": "windows-vs-lean-debug",
+			"configurePreset": "windows-vs-lean",
+			"configuration": "Debug",
+			"output": {
+				"outputOnFailure": true
+			},
+			"execution": {
+				"noTestsAction": "error"
+			}
+		},
+		{
+			"name": "windows-vs-lean-release",
+			"configurePreset": "windows-vs-lean",
+			"configuration": "Release",
+			"output": {
+				"outputOnFailure": true
+			},
+			"execution": {
+				"noTestsAction": "error"
+			}
+		},
+		{
+			"name": "macos-ninja-strict-debug",
+			"configurePreset": "macos-ninja-strict",
+			"configuration": "Debug",
+			"output": {
+				"outputOnFailure": true
+			},
+			"execution": {
+				"noTestsAction": "error"
+			}
+		},
+		{
+			"name": "macos-ninja-strict-release",
+			"configurePreset": "macos-ninja-strict",
+			"configuration": "Release",
+			"output": {
+				"outputOnFailure": true
+			},
+			"execution": {
+				"noTestsAction": "error"
+			}
+		},
+		{
+			"name": "macos-ninja-lean-debug",
+			"configurePreset": "macos-ninja-lean",
+			"configuration": "Debug",
+			"output": {
+				"outputOnFailure": true
+			},
+			"execution": {
+				"noTestsAction": "error"
+			}
+		},
+		{
+			"name": "macos-ninja-lean-release",
+			"configurePreset": "macos-ninja-lean",
+			"configuration": "Release",
+			"output": {
+				"outputOnFailure": true
+			},
+			"execution": {
+				"noTestsAction": "error"
+			}
+		}
 	]
 }

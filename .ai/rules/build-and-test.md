@@ -59,6 +59,7 @@ Thin wrappers around the commands above, in `scripts/unix/` (`.sh`, for macOS an
 | `xcode` | macOS only (`scripts/unix/xcode.sh`): configures `macos-xcode` and opens the project |
 | `vs` | Windows only (`scripts\windows\vs.bat`): configures `windows-vs` and opens `ember.sln` |
 | `clean [--vcpkg-cache]` | Deletes only `build/`. With the flag it also offers to delete vcpkg's binary cache, after a y/N prompt |
+| `test [preset] [debug\|release] [ctest args]` | Builds, then runs the unit tests with `ctest` (extra arguments go to `ctest`, for example `-R Vector3`) |
 | `format` | `clang-format -i` on changed and new `.h/.hpp/.c/.cpp` files, skipping `build/` |
 
 Example: `scripts/unix/run.sh` or `scripts\windows\run.bat`. The `.sh` scripts are tested on macOS only (Ninja preset; `xcode.sh` and the `--vcpkg-cache` prompt were not exercised, and `format.sh` was only checked to fail cleanly without `clang-format`). **The `.bat` scripts and all Linux use are untested.**
@@ -67,6 +68,7 @@ Example: `scripts/unix/run.sh` or `scripts\windows\run.bat`. The `.sh` scripts a
 - `CMakeLists.txt` (top level), `CMakePresets.json`, `vcpkg.json` (pinned `builtin-baseline`, Lua follows the vcpkg baseline, currently 5.5.1; pin an older one with an `overrides` entry).
 - `cmake/EmberModule.cmake`: the `ember_sources( <folder> files... )` helper. Tracy comes from vcpkg (`find_package( Tracy )`) and is linked only with `EMBER_ENABLE_PROFILER` on.
 - `src/CMakeLists.txt` defines the single static library `ember` (C++20) and its links and platform defines (`TARGET_OS_MAC`, `_WINDOWS`). Each of `src/app`, `core`, `events`, `file`, `input`, `math`, `scripting` has a small `CMakeLists.txt` that lists its `.cpp` files. `src/ember-test/` builds the `ember-test` demo.
+- `ember-tests` (see Tests) is defined in the top-level `CMakeLists.txt` when `EMBER_BUILD_TESTS` is on; each `src/<area>/CMakeLists.txt` adds its test files with `ember_tests()`.
 - **Add a source file:** add its name to that folder's `CMakeLists.txt` and re-run `cmake --preset`. Headers need nothing. Lists are explicit, not globbed.
 - It is one library because `core` and `app` include each other. Splitting it into several libraries is **upcoming** and needs that cycle removed first.
 
@@ -87,7 +89,13 @@ With `EMBER_ENABLE_PROFILER` on (the default) ember links the Tracy client (vcpk
 Start `ember-test`, then connect the viewer to it. CPU zones, frame marks and the viewer itself were **not run** here (the demo needs a display). OpenGL GPU zones are off on macOS (Tracy disables them there because Apple's OpenGL timestamps are unreliable); on Windows and Linux they are compiled in but **untested**.
 
 ## Tests
-There is no automated test suite today. `src/ember-test/main.cpp` is a manual demo that opens a window. Don't claim tests pass. **Upcoming:** a real unit test setup (UnitTest++ is on the TODO list of libs to research).
+Unit tests use Catch2 v3 (vcpkg `catch2`, the `tests` feature of `vcpkg.json`) and CTest. They live next to the code they test, in `src/<area>/tests/` (for example `src/math/tests/Vector3Tests.cpp`), and build into one executable, `ember-tests`, and every Catch2 test case is registered with CTest as its own test (`catch_discover_tests`). `src/ember-test/main.cpp` is still the manual demo that opens a window; it is not a test.
+- Run all: `ctest --preset macos-ninja-debug` (the test presets match the build presets, output on failure is on), or `scripts/unix/test.sh` / `scripts\windows\test.bat`. One test or group: `ctest --preset <p> -R Vector3`, or run `build/<preset>/bin/<Config>/ember-tests "[math]"` (Catch2 tags; `--list-tests` lists them).
+- CMake option `EMBER_BUILD_TESTS` (ON by default) builds them; turning it off skips Catch2 as well. The `lean` presets keep tests on, so tests must not call the math `ToString()` or the profiler.
+- Add a test: put a `*Tests.cpp` in that area's `tests/` folder, list it in the area's `CMakeLists.txt` with `ember_tests( <area> tests/XTests.cpp )` (helper in `cmake/EmberModule.cmake`; the `ember-tests` target itself is defined in the top-level `CMakeLists.txt`) and re-run `cmake --preset`. Test code is never part of the `ember` library. Tests never open a window or a GL context.
+- IDEs: CLion lists the tests from CTest and Catch2 (macOS verified only by running `ctest`, the CLion UI itself was **not** checked). Visual Studio Test Explorer reads CTest through the preset (**untested**). Xcode builds `ember-tests` as a normal target, but its Test navigator does not list Catch2 cases (run the target, or use `ctest`).
+- CI (`.github/workflows/ci.yml`) runs `ctest` after the build in every job and uploads the JUnit XML. Verified locally on macOS (Debug and Release); Linux and Windows are **untested** until CI runs them.
+- Porting from gameframework's CxxTest suites: see `gameframework-port.md`.
 
 ## Formatting
 See `code-style.md` (style, `.clang-format`, `.editorconfig`) and the `style-changes` skill.

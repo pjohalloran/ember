@@ -6,7 +6,7 @@ ember is a hobby game engine, a rewrite of an older engine (`gameframework`) wit
 See `roadmap.md` (goals, wanted features and status live there). In short: simplicity first, data-oriented design, desktop only, few and hidden third-party libs, no exceptions.
 
 ## Status today
-Early stage. It builds with CMake (C++20) and opens a GLFW window with an OpenGL 4.1 core context, runs a list of "systems" each frame, and has a basic math lib and event types. `ember-test` is a demo `main.cpp`, not a test suite. `roadmap.md` tracks progress; read it before large work.
+Early stage. It builds with CMake (C++20) and opens a GLFW window with an OpenGL 4.1 core context, runs a list of "systems" each frame, and has a basic math lib and event types. `ember-test` is a demo `main.cpp`; unit tests (Catch2) live in each area's `tests/` folder, for example `src/math/tests/` (see `build-and-test.md`). `roadmap.md` tracks progress; read it before large work.
 
 ## Repo layout
 | Path | What it is |

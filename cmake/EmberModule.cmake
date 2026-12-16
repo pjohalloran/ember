@@ -11,3 +11,18 @@ function( ember_sources folder )
 	endforeach()
 	source_group( ${folder} FILES ${ARGN} )
 endfunction()
+
+# ember_tests( <folder> <file>... )
+#
+# Adds the listed Catch2 test files of one folder (usually <folder>/tests/*.cpp) to the single
+# "ember-tests" executable defined in the top-level CMakeLists.txt. Does nothing when
+# EMBER_BUILD_TESTS is off, so each folder can call it unconditionally.
+function( ember_tests folder )
+	if( NOT EMBER_BUILD_TESTS )
+		return()
+	endif()
+	foreach( file IN LISTS ARGN )
+		target_sources( ember-tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/${file} )
+	endforeach()
+	source_group( ${folder}/tests FILES ${ARGN} )
+endfunction()

@@ -1,6 +1,6 @@
 # Builds ember on Linux, Windows (MSVC) and macOS with the presets in CMakePresets.json.
 # Windows is pinned to windows-2022 because the windows-vs preset needs Visual Studio 2022 (windows-latest now ships only VS 2026).
-# There are no automated tests yet (ember-test is an interactive demo), so CI only configures and builds.
+# After building, every job runs the unit tests (tests/, Catch2) with ctest. ember-test is an interactive demo, not a test.
 name: CI
 
 on:
@@ -78,3 +78,15 @@ jobs:
 
       - name: Build
         run: cmake --build --preset ${{ matrix.preset }}-${{ matrix.config }}
+
+      - name: Test
+        run: ctest --preset ${{ matrix.preset }}-${{ matrix.config }} --output-on-failure --output-junit ctest-results.xml
+
+      # JUnit XML of the run (kept even when tests fail) so failures can be read without the full log.
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results-${{ matrix.name }}-${{ matrix.config }}
+          path: build/${{ matrix.preset }}/ctest-results.xml
+          if-no-files-found: ignore
