@@ -31,4 +31,4 @@ If neither is available, say so in your report and do not hand-format.
 - Do not stage or commit. Leave the edits in the working tree unless asked.
 
 ## 4. Report
-List the files formatted, and any file skipped and why.
+List the files formatted, and any file skipped and why. Then run the `run-unit-tests` skill (see `AGENTS.md`).

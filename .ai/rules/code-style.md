@@ -10,7 +10,7 @@ Each rule is tagged with where it comes from:
 Match the file you are editing. Don't reformat code you aren't changing.
 
 ## After every change
-Run the `style-changes` skill (`.ai/skills/style-changes/SKILL.md`) after any change that touches C/C++ files. It formats only your changed files.
+Run the `style-changes` skill (`.ai/skills/style-changes/SKILL.md`) after any change that touches C/C++ files. It formats only your changed files. Then run the `run-unit-tests` skill: both happen, in that order, at the end of every ask that changes code.
 
 ## Language and platform
 - C++20 **[build]** (`CMAKE_CXX_STANDARD 20` in the top-level `CMakeLists.txt`). Don't use C++23 or later features. Prefer the simple subset: no coroutines, concepts or ranges unless asked. Use `std::filesystem` with the `std::error_code` overloads (no throwing overloads).

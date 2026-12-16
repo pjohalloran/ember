@@ -13,12 +13,12 @@ Living list of what is done and what is open. Migrated from the former `notes/TO
 
 ## Done
 - Demo that opens a window and an OpenGL 4.1 core context (glfw, glad), with a minimal source base and math brought over from gameframework.
-- Libraries: glfw, glad, loguru, EASTL, `std::filesystem`, sol2, Lua, Tracy. All come from vcpkg (see `dependencies.md`).
-- CMake + vcpkg build with presets (macOS Ninja and Xcode verified), C++20. Linux branch added in `EmberPlatform.h` (untested).
+- Libraries: see `dependencies.md` (all from vcpkg).
+- CMake + vcpkg build with presets (macOS Ninja and Xcode verified), C++20. Linux branch added in `EmberPlatform.h` (built and tested in CI, not run by hand).
 - Code style enforced with `.clang-format` and `.editorconfig` (see `build-and-test.md`).
 - Strings: `StringHash` (`core/EmberStringHash.h`), an in-repo 64 bit FNV-1a hash with the `"text"_id` literal.
 - Profiler: Tracy behind the `EMBER_PROFILE_*` macros in `core/EmberProfiler.h` (call sites never use profiler APIs directly). OpenGL GPU zones are off on macOS (Tracy disables them there) and untested on Windows and Linux.
-- Unit test setup: Catch2 + CTest, test files in `src/<area>/tests/`, CI runs `ctest` on every job (verified on macOS only; Linux and Windows run for the first time in CI). 78 test cases so far: basic types, `StringHash`, `EmberVariant`, `EmberTimer`, `Event`, `FileSystem`, `Random`, `Frustrum`/`BoundingSphere`, `Vector3`/`Vector4`, `Point2`/`Point3`, `Matrix4`, `Plane`, `Random`.
+- Unit tests: Catch2 + CTest, files in `src/<area>/tests/` (see `build-and-test.md`). Covers math, `StringHash`, `EmberVariant`, `EmberTimer`, `Event`, `FileSystem` and `Random`. CI runs them on Linux, Windows and macOS (green as of the Frustrum commit), plus a sanitizer job and a Cramer-inverse job on Linux.
 - Decided not to bring over from gameframework: datastructures.
 
 ## Open
@@ -51,7 +51,7 @@ bullet, openal (or SoLoud), imgui, convertutf, gliml, unittest++, libcurl, stb h
 - Component-based system.
 
 ### Build and tooling
-- Verify the `windows-vs` and `linux-ninja` presets on real machines (*untested*).
+- Verify the `windows-vs` and `linux-ninja` presets on real machines (CI builds and tests them, but nobody has run them by hand: *untested* locally).
 - Split the single `ember` library into modules once the `core`/`app` include cycle is removed (*upcoming*).
 - Make warnings errors by default (`EMBER_WARNINGS_AS_ERRORS`, for example in the debug presets, still overridable) once Linux (GCC) and Windows (MSVC) build without warnings (*upcoming*). Today it is off by default and only the macOS Clang build is known to be clean.
 - `Event`, `EmberTimer` and the `RandomXxx` helpers now have overloads that take the time or a `Random` (the old ones use the global `Application`), which is how the tests run without an app.

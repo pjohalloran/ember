@@ -26,4 +26,4 @@ awk 'BEGIN{n=0} /^---$/{n++; next} n==1{print}' .ai/skills/<name>/SKILL.md | yq 
 awk 'BEGIN{n=0} /^---$/{n++; next} n==1{print}' .ai/skills/<name>/SKILL.md | yq '.name, .description'
 ```
 - Both `name` and `description` must be present and `name` must equal the folder name.
-- If `yq` is not installed, say so; don't skip validation silently (`brew install yq`).
+- If `yq` is not installed, say so; don't skip validation silently (`brew install yq`). Claude Code can also check a skills folder with `claude plugin validate .ai/skills`.
