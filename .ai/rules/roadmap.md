@@ -18,7 +18,7 @@ Living list of what is done and what is open. Migrated from the former `notes/TO
 - Code style enforced with `.clang-format` and `.editorconfig` (see `build-and-test.md`).
 - Strings: `StringHash` (`core/EmberStringHash.h`), an in-repo 64 bit FNV-1a hash with the `"text"_id` literal.
 - Profiler: Tracy behind the `EMBER_PROFILE_*` macros in `core/EmberProfiler.h` (call sites never use profiler APIs directly). OpenGL GPU zones are off on macOS (Tracy disables them there) and untested on Windows and Linux.
-- Unit test setup: Catch2 + CTest, test files in `src/<area>/tests/`, CI runs `ctest` on every job (verified on macOS only; Linux and Windows run for the first time in CI). 68 test cases so far: basic types, `StringHash`, `EmberVariant`, `EmberTimer`, `Event`, `FileSystem`, `Random`, `Vector3`/`Vector4`, `Point2`/`Point3`, `Matrix4`, `Plane`, `Random`.
+- Unit test setup: Catch2 + CTest, test files in `src/<area>/tests/`, CI runs `ctest` on every job (verified on macOS only; Linux and Windows run for the first time in CI). 78 test cases so far: basic types, `StringHash`, `EmberVariant`, `EmberTimer`, `Event`, `FileSystem`, `Random`, `Frustrum`/`BoundingSphere`, `Vector3`/`Vector4`, `Point2`/`Point3`, `Matrix4`, `Plane`, `Random`.
 - Decided not to bring over from gameframework: datastructures.
 
 ## Open
@@ -54,7 +54,7 @@ bullet, openal (or SoLoud), imgui, convertutf, gliml, unittest++, libcurl, stb h
 - Verify the `windows-vs` and `linux-ninja` presets on real machines (*untested*).
 - Split the single `ember` library into modules once the `core`/`app` include cycle is removed (*upcoming*).
 - Make warnings errors by default (`EMBER_WARNINGS_AS_ERRORS`, for example in the debug presets, still overridable) once Linux (GCC) and Windows (MSVC) build without warnings (*upcoming*). Today it is off by default and only the macOS Clang build is known to be clean.
-- Port the remaining math tests (Frustum, bounding types, Matrix4 Cramer variant). `Event`, `EmberTimer` and the `RandomXxx` helpers now have overloads that take the time or a `Random` (the old ones use the global `Application`), which is how the tests run without an app. Later: sanitizer (ASan/UBSan) CI job.
+- `Event`, `EmberTimer` and the `RandomXxx` helpers now have overloads that take the time or a `Random` (the old ones use the global `Application`), which is how the tests run without an app. Later: sanitizer (ASan/UBSan) CI job.
 
 ### Web (browser) support: undecided
 A browser build (Emscripten, WebGL2) is being considered but is **not decided or started**; ember stays desktop only for now. Agents must tell PJ, in their reply, whenever a decision or change has web implications, and offer the web-friendly option. Things that matter for a web build:

@@ -27,6 +27,8 @@ jobs:
           - { name: Windows, os: windows-2022,   preset: windows-vs,  config: release }
           - { name: macOS,   os: macos-latest,   preset: macos-ninja, config: debug }
           - { name: macOS,   os: macos-latest,   preset: macos-ninja, config: release }
+          # The optional Cramer's rule Matrix4 inverse (EMBER_MATRIX_USE_CRAMER_INVERSE), run through the same tests.
+          - { name: Linux Cramer, os: ubuntu-latest, preset: linux-ninja, config: debug, configure_args: "-DEMBER_MATRIX_USE_CRAMER_INVERSE=ON" }
 
     env:
       VCPKG_ROOT: ${{ github.workspace }}/vcpkg
@@ -74,7 +76,7 @@ jobs:
         run: mkdir -p "$VCPKG_DEFAULT_BINARY_CACHE"
 
       - name: Configure
-        run: cmake --preset ${{ matrix.preset }}
+        run: cmake --preset ${{ matrix.preset }} ${{ matrix.configure_args }}
 
       - name: Build
         run: cmake --build --preset ${{ matrix.preset }}-${{ matrix.config }}

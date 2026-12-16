@@ -11,6 +11,7 @@ ember_sources( math
 )
 
 ember_tests( math
+	tests/FrustumTests.cpp
 	tests/Matrix4Tests.cpp
 	tests/PlaneAndRandomTests.cpp
 	tests/PointTests.cpp

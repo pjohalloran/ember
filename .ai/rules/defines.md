@@ -9,7 +9,7 @@ The ember switches below are CMake options (see `CMakeLists.txt`). Pass them as 
 |---|---|---|---|
 | `EMBER_ENABLE_PROFILER` (option; also a `0`/`1` define on `ember`, and, through `Tracy::TracyClient`, `TRACY_ENABLE`) | `CMakeLists.txt`, `src/CMakeLists.txt` | On: `Tracy::TracyClient` is linked, and the `EMBER_PROFILE_*` macros (`core/EmberProfiler.h`) record samples. Off: the macros expand to nothing and Tracy is neither linked nor included | ON; OFF in the `lean` presets |
 | `EMBER_MATH_TO_STRING` | `CMakeLists.txt`, `src/CMakeLists.txt` | The math types (`Vector3`, `Vector4`, `Point2`, `Point3`, `Matrix4`, `Plane`) get a working `ToString()` (returns `std::string`) and pull in `<sstream>`. Off: it returns an empty string | ON; OFF in `lean` |
-| `EMBER_MATRIX_USE_CRAMER_INVERSE` | `CMakeLists.txt`, `src/CMakeLists.txt` | `Matrix4` inverse uses Cramer's rule (an Intel 1999 paper) instead of Laplace expansion. It compiles with the option on, but I haven't tested that it gives the same results | OFF |
+| `EMBER_MATRIX_USE_CRAMER_INVERSE` | `CMakeLists.txt`, `src/CMakeLists.txt` | `Matrix4` inverse uses Cramer's rule (an Intel 1999 paper) instead of Laplace expansion. The unit tests pass with the option on (macOS, checked; also a CI job). A zero determinant now returns `false`, like the default inverse | OFF |
 | `EMBER_BUILD_TESTS` | `CMakeLists.txt` | Builds the unit tests in `src/<area>/tests/`, adds the `tests` vcpkg feature (Catch2) and calls `enable_testing()`. Not a preprocessor define | ON (also in `lean` and `strict`) |
 | `EMBER_WARNINGS_AS_ERRORS` | `cmake/Warnings.cmake` | Compiler warnings in ember's own code fail the build (see `build-and-test.md`). Not a define, a compile flag | OFF; ON in the `strict` presets |
 

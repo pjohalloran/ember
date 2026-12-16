@@ -282,6 +282,12 @@ namespace ember
 			/* calculate determinant */
 			det = t[0] * outMatrix[0] + t[1] * outMatrix[1] + t[2] * outMatrix[2] + t[3] * outMatrix[3];
 
+			/* a zero determinant has no inverse (the Laplace version above says the same) */
+			if ( Compare( det, 0.0f ) )
+			{
+				return false;
+			}
+
 			/* calculate matrix inverse */
 			det = 1 / det;
 

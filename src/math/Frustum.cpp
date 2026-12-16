@@ -11,15 +11,19 @@ namespace ember
 	namespace math
 	{
 
-		Frustrum::Frustrum() : _fov( static_cast<F32>( PI / 4.0 ) ), _aspect( 1.0f ), _near( 1.0f ), _far( 1000.0f )
+		Frustrum::Frustrum() : _fov( 45.0f ), _aspect( 1.0f ), _near( 1.0f ), _far( 1000.0f )
 		{
+			// Build the planes now, so a default Frustrum is usable without calling Init().
+			Init( _fov, _aspect, _near, _far );
 		}
 
 		bool Frustrum::Inside( const Point3 &pt ) const
 		{
+			// The planes face outwards, so a point inside the frustum has a negative distance to each
+			// one (a point on a plane counts as inside).
 			for ( I32 i = 0; i < NumPlanes; ++i )
 			{
-				if ( !_planes[i].Inside( pt ) )
+				if ( _planes[i].Distance( pt ) > 0.0f )
 				{
 					return false;
 				}
@@ -43,12 +47,13 @@ namespace ember
 
 		void Frustrum::Init( const F32 fov, const F32 aspect, const F32 nearClip, const F32 farClip )
 		{
-			_fov = F32( DegreesToRadians( static_cast<F64>( fov ) ) );
+			_fov = fov;
 			_aspect = aspect;
 			_near = nearClip;
 			_far = farClip;
 
-			F32 tanFovOver2 = F32( std::tan( _fov / 2.0f ) );
+			const F32 fovRadians = F32( DegreesToRadians( static_cast<F64>( _fov ) ) );
+			F32 tanFovOver2 = F32( std::tan( fovRadians / 2.0f ) );
 			F32 nearFov2 = _near * tanFovOver2;
 			F32 farFov2 = _far * tanFovOver2;
 

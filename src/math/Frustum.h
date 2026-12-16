@@ -34,7 +34,7 @@ namespace ember
 			Plane _planes[NumPlanes];
 			Point3 _nearClipPoints[4];
 			Point3 _farClipPoints[4];
-			F32 _fov;
+			F32 _fov; // vertical field of view in degrees (the same unit Init() and SetFOV() take)
 			F32 _aspect;
 			F32 _near;
 			F32 _far;
