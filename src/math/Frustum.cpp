@@ -48,7 +48,7 @@ namespace ember
 			_near = nearClip;
 			_far = farClip;
 
-			F32 tanFovOver2 = F32( tan( _fov / 2.0f ) );
+			F32 tanFovOver2 = F32( std::tan( _fov / 2.0f ) );
 			F32 nearFov2 = _near * tanFovOver2;
 			F32 farFov2 = _far * tanFovOver2;
 

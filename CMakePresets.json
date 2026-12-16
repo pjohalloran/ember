@@ -70,17 +70,19 @@
 				"type": "equals",
 				"lhs": "${hostSystemName}",
 				"rhs": "Windows"
-			}
+			},
+			"description": "Visual Studio 2022 generator (x64 on an x64 PC, ARM64 on an ARM PC). Open the folder in Visual Studio, or run cmake --preset windows-vs and open build/windows-vs/ember.sln."
 		},
 		{
 			"name": "linux-ninja",
-			"displayName": "Linux (Ninja, for CLion)",
+			"displayName": "Linux (Ninja)",
 			"inherits": "ninja",
 			"condition": {
 				"type": "equals",
 				"lhs": "${hostSystemName}",
 				"rhs": "Linux"
-			}
+			},
+			"description": "Ninja Multi-Config with the system GCC or Clang. Needs the X11 and Wayland dev packages, see README.md."
 		},
 		{
 			"name": "macos-ninja-strict",
@@ -112,7 +114,7 @@
 		},
 		{
 			"name": "linux-ninja-strict",
-			"displayName": "Linux (Ninja, for CLion), strict",
+			"displayName": "Linux (Ninja), strict",
 			"description": "Same as linux-ninja, with warnings as errors.",
 			"inherits": [
 				"linux-ninja",
@@ -126,7 +128,7 @@
 		},
 		{
 			"name": "linux-ninja-lean",
-			"displayName": "Linux (Ninja, for CLion), lean",
+			"displayName": "Linux (Ninja), lean",
 			"description": "Same as linux-ninja, with the profiler and math ToString() off.",
 			"inherits": [
 				"linux-ninja",
@@ -196,6 +198,71 @@
 		{
 			"name": "linux-ninja-release",
 			"configurePreset": "linux-ninja",
+			"configuration": "Release"
+		},
+		{
+			"name": "windows-vs-release",
+			"configurePreset": "windows-vs",
+			"configuration": "Release"
+		},
+		{
+			"name": "linux-ninja-strict-debug",
+			"configurePreset": "linux-ninja-strict",
+			"configuration": "Debug"
+		},
+		{
+			"name": "linux-ninja-strict-release",
+			"configurePreset": "linux-ninja-strict",
+			"configuration": "Release"
+		},
+		{
+			"name": "linux-ninja-lean-debug",
+			"configurePreset": "linux-ninja-lean",
+			"configuration": "Debug"
+		},
+		{
+			"name": "linux-ninja-lean-release",
+			"configurePreset": "linux-ninja-lean",
+			"configuration": "Release"
+		},
+		{
+			"name": "windows-vs-strict-debug",
+			"configurePreset": "windows-vs-strict",
+			"configuration": "Debug"
+		},
+		{
+			"name": "windows-vs-strict-release",
+			"configurePreset": "windows-vs-strict",
+			"configuration": "Release"
+		},
+		{
+			"name": "windows-vs-lean-debug",
+			"configurePreset": "windows-vs-lean",
+			"configuration": "Debug"
+		},
+		{
+			"name": "windows-vs-lean-release",
+			"configurePreset": "windows-vs-lean",
+			"configuration": "Release"
+		},
+		{
+			"name": "macos-ninja-strict-debug",
+			"configurePreset": "macos-ninja-strict",
+			"configuration": "Debug"
+		},
+		{
+			"name": "macos-ninja-strict-release",
+			"configurePreset": "macos-ninja-strict",
+			"configuration": "Release"
+		},
+		{
+			"name": "macos-ninja-lean-debug",
+			"configurePreset": "macos-ninja-lean",
+			"configuration": "Debug"
+		},
+		{
+			"name": "macos-ninja-lean-release",
+			"configurePreset": "macos-ninja-lean",
 			"configuration": "Release"
 		}
 	]

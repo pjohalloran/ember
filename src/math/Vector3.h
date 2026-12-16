@@ -239,7 +239,7 @@ namespace ember
 				 */
 			inline F32 Magnitude() const
 			{
-				return static_cast<F32>( sqrt( static_cast<F32>( MagnitudeSqr() ) ) );
+				return static_cast<F32>( std::sqrt( static_cast<F32>( MagnitudeSqr() ) ) );
 			};
 
 			inline Vector3 &Normalize()
@@ -354,7 +354,7 @@ namespace ember
 		inline F32 AngleBetween( const Vector3 &u, const Vector3 &v )
 		{
 			F64 dot = static_cast<F64>( u.Dot( v ) );
-			return static_cast<F32>( RadiansToDegrees( acos( dot ) ) );
+			return static_cast<F32>( RadiansToDegrees( std::acos( dot ) ) );
 		};
 
 		/*

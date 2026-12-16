@@ -10,7 +10,9 @@ option( EMBER_WARNINGS_AS_ERRORS "Treat warnings in ember's own code as errors" 
 
 function( ember_enable_warnings target )
 	if( MSVC )
-		target_compile_options( ${target} PRIVATE /W4 )
+		# /W4 is the MSVC counterpart of -Wall -Wextra. /utf-8 reads sources as UTF-8 (like
+		# Clang and GCC do). /MP builds several files at once (ignored by Ninja).
+		target_compile_options( ${target} PRIVATE /W4 /utf-8 /MP )
 		if( EMBER_WARNINGS_AS_ERRORS )
 			target_compile_options( ${target} PRIVATE /WX )
 		endif()
@@ -34,6 +36,11 @@ function( ember_enable_warnings target )
 		# noise here), -Wswitch-enum and -Wuseless-cast (typedef sizes differ per platform).
 		if( EMBER_WARNINGS_AS_ERRORS )
 			target_compile_options( ${target} PRIVATE -Werror )
+			if( CMAKE_CXX_COMPILER_ID STREQUAL "GNU" )
+				# GCC reports -Wnull-dereference on code it cannot prove safe once it optimises
+				# (Release). Keep it as a warning there so strict builds stay usable.
+				target_compile_options( ${target} PRIVATE -Wno-error=null-dereference )
+			endif()
 		endif()
 	endif()
 endfunction()

@@ -292,7 +292,7 @@ namespace ember
 				 */
 			inline F32 Magnitude() const
 			{
-				return ( static_cast<F32>( sqrt( static_cast<F32>( MagnitudeSqr() ) ) ) );
+				return ( static_cast<F32>( std::sqrt( static_cast<F32>( MagnitudeSqr() ) ) ) );
 			};
 
 			inline Vector4 &Normalize()

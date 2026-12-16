@@ -30,7 +30,7 @@ namespace ember
 
 		U32 Random::Value()
 		{
-			return _rand();
+			return static_cast<U32>( _rand() );
 		}
 
 		F32 Random::ValueF32()

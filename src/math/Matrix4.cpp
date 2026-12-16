@@ -375,8 +375,8 @@ namespace ember
 			}
 
 			const F32 radians = F32( DegreesToRadians( static_cast<F64>( angle ) ) );
-			const F32 sinAngle = F32( sin( radians ) );
-			const F32 cosAngle = F32( cos( radians ) );
+			const F32 sinAngle = F32( std::sin( radians ) );
+			const F32 cosAngle = F32( std::cos( radians ) );
 
 			rotationVec.Normalize();
 
@@ -413,8 +413,8 @@ namespace ember
 		Matrix4 &BuildRotationXMatrix4( const F32 angle, Matrix4 &outMatrix )
 		{
 			const F32 radians = F32( DegreesToRadians( static_cast<F64>( angle ) ) );
-			const F32 sinAngle = F32( sin( radians ) );
-			const F32 cosAngle = F32( cos( radians ) );
+			const F32 sinAngle = F32( std::sin( radians ) );
+			const F32 cosAngle = F32( std::cos( radians ) );
 
 			outMatrix.LoadIdentity();
 
@@ -429,8 +429,8 @@ namespace ember
 		Matrix4 &BuildRotationYMatrix4( const F32 angle, Matrix4 &outMatrix )
 		{
 			const F32 radians = F32( DegreesToRadians( static_cast<F64>( angle ) ) );
-			const F32 sinAngle = F32( sin( radians ) );
-			const F32 cosAngle = F32( cos( radians ) );
+			const F32 sinAngle = F32( std::sin( radians ) );
+			const F32 cosAngle = F32( std::cos( radians ) );
 
 			outMatrix.LoadIdentity();
 
@@ -445,8 +445,8 @@ namespace ember
 		Matrix4 &BuildRotationZMatrix4( const F32 angle, Matrix4 &outMatrix )
 		{
 			const F32 radians = F32( DegreesToRadians( static_cast<F64>( angle ) ) );
-			const F32 sinAngle = F32( sin( radians ) );
-			const F32 cosAngle = F32( cos( radians ) );
+			const F32 sinAngle = F32( std::sin( radians ) );
+			const F32 cosAngle = F32( std::cos( radians ) );
 
 			outMatrix.LoadIdentity();
 

@@ -4,7 +4,7 @@
 # Usage: scripts/unix/format.sh
 source "$(dirname "$0")/common.sh"
 
-need clang-format "macOS: brew install clang-format."
+need clang-format "macOS: brew install clang-format. Debian and Ubuntu: sudo apt install clang-format."
 
 # Changed and untracked files, one per line.
 FILES="$( { git diff --name-only --diff-filter=ACMR HEAD; git ls-files --others --exclude-standard; } | sort -u )"

@@ -6,7 +6,7 @@ ember builds with CMake. Dependencies come from vcpkg (manifest mode, `vcpkg.jso
 
 ### Tools
 - cmake 3.25 or newer (https://cmake.org) and a C++20 compiler.
-- vcpkg, as a full clone (not shallow): `git clone https://github.com/microsoft/vcpkg ~/vcpkg`, then run its `bootstrap-vcpkg.sh` (`bootstrap-vcpkg.bat` on Windows) and set `VCPKG_ROOT` to the folder.
+- vcpkg, as a full clone (not shallow): `git clone https://github.com/microsoft/vcpkg ~/vcpkg`, then run its `bootstrap-vcpkg.sh` (`bootstrap-vcpkg.bat` on Windows) and set `VCPKG_ROOT` to the folder. The setup scripts (`scripts/unix/setup.sh`, `scripts\windows\setup.bat`) do this for you.
 - Clone with a plain `git clone git@github.com:pjohalloran/ember.git`.
 - Optional, to look at profiler data: the Tracy viewer, which must match the client version (0.15.0 at the current vcpkg baseline). macOS: `brew install tracy`. Windows: the release zip from https://github.com/wolfpld/tracy/releases. Linux: your distro package or build it from source. Or build it with vcpkg: `vcpkg install tracy[gui-tools]`. None of these were tested. See [`.ai/rules/build-and-test.md`](.ai/rules/build-and-test.md#profiling).
 
@@ -16,13 +16,24 @@ ember builds with CMake. Dependencies come from vcpkg (manifest mode, `vcpkg.jso
 - CLion started from the Dock does not see `VCPKG_ROOT`: copy `CMakeUserPresets.json.example` to `CMakeUserPresets.json` and set the path (details in [`.ai/rules/build-and-test.md`](.ai/rules/build-and-test.md#opening-in-clion)).
 - Xcode: `cmake --preset macos-xcode`, then open `build/macos-xcode/ember.xcodeproj`.
 
-### Windows (not tested yet)
-- Install Visual Studio 2022 (https://visualstudio.microsoft.com/) with the C++ workload.
-- `cmake --preset windows-vs`, then open the solution in `build/windows-vs/`.
+### Windows with Visual Studio (not tested yet)
+- Install Visual Studio 2022 (the free Community edition is fine, https://visualstudio.microsoft.com/) with the "Desktop development with C++" workload. Tick "C++ CMake tools for Windows" too, and add the "English language pack" (vcpkg needs it). Install Git for Windows. On an ARM PC (for example Windows 11 ARM in a VM on an Apple Silicon Mac) the same steps work and everything builds for ARM64.
+- Open a terminal in the repository and run `scripts\windows\setup.bat`. It checks the tools and clones vcpkg to `%USERPROFILE%\vcpkg`. Then run the `setx VCPKG_ROOT ...` line it prints, and open a new terminal (and restart Visual Studio, it only reads variables at start-up).
+- Visual Studio, option 1: `scripts\windows\vs.bat` configures and opens `build\windows-vs\ember.sln`. Choose `ember-test` as the startup project and press F5.
+- Visual Studio, option 2 (Open Folder): File > Open > Folder, pick the repository, then choose the `Windows (Visual Studio 2022)` configuration in the toolbar. The first configure installs the vcpkg packages, which takes a while; watch the Output window.
+- Terminal only: `scripts\windows\run.bat` builds and runs the demo, or `cmake --preset windows-vs`, `cmake --build --preset windows-vs-debug`, then `build\windows-vs\bin\Debug\ember-test.exe`.
+- If Visual Studio does not find vcpkg, copy `CMakeUserPresets.json.example` to `CMakeUserPresets.json`, keep the `windows-vs-local` preset and set the path. Visual Studio's own bundled vcpkg does not work: ember needs a full git clone.
+- The demo needs OpenGL 4.1. A virtual machine's graphics driver may not offer it (Parallels and VMware Fusion are the likelier ones). The build itself does not need it.
 
-### Linux, for example a Steam Machine (not tested yet)
-- Install a compiler, `cmake`, `ninja` and the X11 or Wayland development packages glfw needs (see the vcpkg output for the exact packages).
-- `cmake --preset linux-ninja && cmake --build --preset linux-ninja-debug`. CLion can open the folder and use the same preset.
+### Linux, terminal first (not tested yet)
+- Tested only as far as a sandbox could take it: the setup script and the presets were run, the math code was compiled with GCC 13 and Clang, but the full vcpkg build was not possible there.
+- You need CMake 3.25 or newer (Ubuntu 22.04's apt cmake is older: use `pip install cmake` or `snap install cmake --classic`), Ninja, git, curl, zip, unzip, tar, pkg-config and GCC 11+ or Clang 14+.
+- glfw needs the X11 and Wayland development packages. Debian and Ubuntu:
+  `sudo apt install build-essential cmake ninja-build git curl zip unzip tar pkg-config libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libxext-dev libgl-dev libxkbcommon-dev libwayland-dev wayland-protocols extra-cmake-modules`
+  `scripts/unix/setup.sh` checks all of this and prints the Debian, Fedora and Arch package lines when something is missing. It also clones vcpkg to `~/vcpkg`; add the `export VCPKG_ROOT=...` line it prints to your shell profile.
+- Build and run: `scripts/unix/run.sh`, or `cmake --preset linux-ninja && cmake --build --preset linux-ninja-debug` and then `build/linux-ninja/bin/Debug/ember-test`. The demo opens a window, so it needs a desktop session (X11 or Wayland) with working OpenGL 4.1 (Mesa is enough).
+- No IDE is required. CLion, VS Code (CMake Tools extension) and others open `CMakePresets.json` as it is and offer the `linux-ninja` presets. If the IDE does not see `VCPKG_ROOT`, copy `CMakeUserPresets.json.example` to `CMakeUserPresets.json` and use the `linux-ninja-local` preset.
+- Works on a Steam Machine (SteamOS is Arch based; install the Arch packages in a distrobox or after unlocking the root file system).
 
 ## OpenGL Context
 Currently, an OpenGL 4.1 Core Context is used, for instructions on how to setup ember to be used with a different OpenGL profile, [see](.ai/rules/opengl-loader.md)

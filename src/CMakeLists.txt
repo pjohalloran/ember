@@ -38,7 +38,9 @@ if( APPLE )
 	find_library( OPENGL OpenGL REQUIRED )
 	target_link_libraries( ember PUBLIC ${COCOA} ${IOKIT} ${COREVIDEO} ${OPENGL} )
 elseif( WIN32 )
-	target_compile_definitions( ember PUBLIC _WINDOWS NOMINMAX )
+	# NOMINMAX: windows.h must not define min and max macros. _CRT_SECURE_NO_WARNINGS: no
+	# "unsafe function" warnings (C4996) for standard C functions.
+	target_compile_definitions( ember PUBLIC _WINDOWS NOMINMAX _CRT_SECURE_NO_WARNINGS )
 	target_link_libraries( ember PUBLIC opengl32 )
 elseif( UNIX )
 	# Linux: glfw uses X11 or Wayland, and OpenGL comes from Mesa or the GPU driver.

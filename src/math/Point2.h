@@ -166,7 +166,7 @@ namespace ember
 				 */
 			inline F32 Distance( const Point2 &pt ) const
 			{
-				return static_cast<F32>( sqrt( static_cast<F32>( DistanceSqr( pt ) ) ) );
+				return static_cast<F32>( std::sqrt( static_cast<F32>( DistanceSqr( pt ) ) ) );
 			};
 
 			inline std::string ToString() const

@@ -5,7 +5,10 @@ rem NOTE: untested.
 call "%~dp0common.bat" || exit /b 1
 
 where git >nul 2>nul || (echo error: git is not installed. Install Git for Windows. & exit /b 1)
-where cmake >nul 2>nul || (echo error: cmake is not installed. Install it from https://cmake.org or with Visual Studio. & exit /b 1)
+if not defined VSDIR (echo error: Visual Studio 2022 with the "Desktop development with C++" workload was not found. Install it from https://visualstudio.microsoft.com/ & exit /b 1)
+echo Found Visual Studio at %VSDIR%
+where cmake >nul 2>nul || (echo error: cmake was not found. Tick "C++ CMake tools for Windows" in the Visual Studio installer, or install it from https://cmake.org & exit /b 1)
+echo note: vcpkg needs the "English language pack" component of Visual Studio. If a vcpkg build fails with a message about it, add it in the Visual Studio installer ^(Language packs tab^).
 
 set "VCPKG_DIR=%VCPKG_ROOT%"
 if "%VCPKG_DIR%"=="" set "VCPKG_DIR=%USERPROFILE%\vcpkg"

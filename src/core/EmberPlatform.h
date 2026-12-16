@@ -22,7 +22,7 @@
 #	define EMBER_GL_VERSION_MINOR 1
 #	define EMBER_GL_CORE_PROFILE 1
 
-#	if _WINDOWS
+#	if defined( _WINDOWS ) || defined( _WIN32 )
 #		include <windows.h>
 #		include <windowsx.h>
 #		include <mmsystem.h>

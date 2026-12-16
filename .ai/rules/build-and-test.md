@@ -5,7 +5,7 @@ Only document or run what exists. Mark anything not yet verified or not present 
 ## Build (CMake + vcpkg)
 One build system: CMake, with dependencies from vcpkg in manifest mode.
 
-Tools: `cmake` (3.25 or newer), a generator (`ninja`, Xcode or Visual Studio 2022), `pkgconf` on macOS (a vcpkg host tool), and a vcpkg checkout (a full clone, not shallow) with `VCPKG_ROOT` pointing at it. The presets read `VCPKG_ROOT`, and vcpkg installs the packages in `vcpkg.json` during `cmake --preset`.
+Tools: `cmake` (3.25 or newer), a generator (`ninja`, Xcode or Visual Studio 2022), a C++20 compiler (Apple Clang, MSVC from Visual Studio 2022, GCC 11+ or Clang 14+ on Linux), `pkgconf` on macOS and `pkg-config` on Linux (vcpkg host tools), on Linux also `curl zip unzip tar` and the glfw system packages (see Linux below), and a vcpkg checkout (a full clone, not shallow) with `VCPKG_ROOT` pointing at it. The presets read `VCPKG_ROOT`, and vcpkg installs the packages in `vcpkg.json` during `cmake --preset`.
 
 ```bash
 export VCPKG_ROOT=~/vcpkg      # a full clone of https://github.com/microsoft/vcpkg
@@ -17,11 +17,11 @@ cmake --build --preset macos-ninja-debug
 |---|---|---|---|
 | `macos-ninja` | macOS, CLion | Ninja Multi-Config | built and run by the maintainer |
 | `macos-xcode` | macOS, Xcode | Xcode | built (`BUILD SUCCEEDED`) |
-| `windows-vs` | Windows | Visual Studio 17 2022 | **untested** |
-| `linux-ninja` | Linux (Steam Machine, CLion) | Ninja Multi-Config | **untested** |
+| `windows-vs` | Windows | Visual Studio 17 2022 (host architecture: x64, or ARM64 on an ARM PC) | **untested** |
+| `linux-ninja` | Linux (terminal first; any IDE that reads presets) | Ninja Multi-Config | **untested** (see "Linux" for what was run) |
 | `<platform>-strict`, `<platform>-lean` | For `macos-ninja`, `linux-ninja` and `windows-vs` | as the base preset | Only the `macos-ninja` ones were built. `strict` makes warnings errors; `lean` turns the profiler and math `ToString()` off. See `defines.md` |
 
-Build presets are named `<preset>-debug` (and `-release` for the Ninja ones). Output goes to `build/<preset>/` (`bin/<Config>/ember-test`, `lib/<Config>/`). `build/` is ignored. `CMAKE_EXPORT_COMPILE_COMMANDS` is on, so clangd and VS Code work.
+Build presets are named `<preset>-debug` and `<preset>-release` (the Xcode one only has debug), also for the `-strict` and `-lean` variants, for example `linux-ninja-strict-debug`. Output goes to `build/<preset>/` (`bin/<Config>/ember-test`, `lib/<Config>/`). `build/` is ignored. `CMAKE_EXPORT_COMPILE_COMMANDS` is on, so clangd and VS Code work.
 
 ### Opening in CLion
 CLion reads `CMakePresets.json` and makes one profile per preset (Settings > Build, Execution, Deployment > CMake). Enable `macos-ninja` (or `linux-ninja`).
@@ -33,16 +33,31 @@ CLion reads `CMakePresets.json` and makes one profile per preset (Settings > Bui
 - `.clang-tidy` (small bug-finding set, own sources only) is picked up by CLion automatically. Command line: `clang-tidy -p build/macos-ninja <file>`. It has **not been run yet**, so expect to tune noisy checks.
 - Not yet verified from a clean clone.
 
+### Visual Studio (Windows) - untested
+Needs Visual Studio 2022 with "Desktop development with C++" and "C++ CMake tools for Windows", plus the "English language pack" component (vcpkg checks for it).
+- Open Folder: File > Open > Folder on the repository, then pick the `Windows (Visual Studio 2022)` configuration. Visual Studio reads `CMakePresets.json` and `CMakeUserPresets.json`.
+- Solution: `scripts\windows\vs.bat` (or `cmake --preset windows-vs`) and open `build\windows-vs\ember.sln`; set `ember-test` as the startup project.
+- `VCPKG_ROOT` must be a user environment variable set before Visual Studio starts (`setx VCPKG_ROOT C:\Users\you\vcpkg`), or use `CMakeUserPresets.json` with the `windows-vs-local` preset. Visual Studio's bundled vcpkg is not a full git clone and does not work with ember's `builtin-baseline`.
+- vcpkg's default Windows triplet is dynamic (`x64-windows`, or `arm64-windows` on ARM): glfw becomes a DLL that vcpkg copies next to `ember-test.exe`. If the demo fails to start with a missing DLL, build through CMake (not by copying the exe) so that copy step runs.
+- A Ninja preset for Windows (Open Folder with `cl.exe`) is **upcoming**, not added: it needs the architecture chosen per machine.
+
+### Linux (terminal first) - mostly untested
+- Packages for glfw (X11 and Wayland) and OpenGL, Debian and Ubuntu names: `libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libxext-dev libgl-dev libxkbcommon-dev libwayland-dev wayland-protocols extra-cmake-modules`; plus `build-essential ninja-build pkg-config curl zip unzip tar git`. `scripts/unix/setup.sh` checks them through `pkg-config` and prints Fedora and Arch equivalents. This list is the set that was installed when checking; the exact minimum for the glfw port was not determined.
+- Ubuntu 22.04's `cmake` is 3.22: too old. `setup.sh` checks the version.
+- Any IDE that reads CMake presets (CLion, VS Code with CMake Tools, Qt Creator) can open the repository and use `linux-ninja`. Use `CMakeUserPresets.json.example` for `VCPKG_ROOT` when the IDE does not inherit your shell.
+- What was run (Ubuntu 24.04 x86_64 sandbox, CMake 3.28, GCC 13.3, Clang): `setup.sh`, listing every preset, and a syntax-only compile with the strict warning flags of the files that do not need EASTL or loguru (four of the eight `math/*.cpp` files (Frustum, Matrix4, Plane, Random) plus the math headers they pull in; the other four include EASTL). The vcpkg install was blocked there (downloads from github.com refused), so there was no full configure, link or run. Fixes found that way: `std::sqrt`/`std::sin`/... instead of the global ones (the global `sqrt( float )` is double only with libstdc++) and a `U32` cast in `Random::Value()` (`std::mt19937::result_type` is 64-bit on Linux).
+
 ### Helper scripts
 Thin wrappers around the commands above, in `scripts/unix/` (`.sh`, for macOS and Linux) and `scripts/windows/` (`.bat`). Each starts from the repo root wherever it is run, and stops with a clear message on failure.
 
 | Script | What it does |
 |---|---|
-| `setup` | Checks `git`, `cmake`, `ninja` (and `pkg-config` on macOS), clones and bootstraps vcpkg to `~/vcpkg` if missing and prints the `VCPKG_ROOT` line to add to your shell profile |
+| `setup` | Checks `git`, `cmake` (3.25+), `ninja` (and `pkg-config` on macOS; on Linux a compiler, `curl zip unzip tar` and the glfw packages; on Windows Visual Studio 2022 through `vswhere`), clones and bootstraps vcpkg to `~/vcpkg` if missing and prints the `VCPKG_ROOT` line to add to your shell profile |
 | `configure [preset]` | `cmake --preset` (default `macos-ninja`, `linux-ninja` or `windows-vs` by OS) |
 | `build [preset] [debug\|release]` | Configures if needed, then builds (default Debug) |
 | `run [preset] [debug\|release]` | Builds, then launches `ember-test` from the build folder |
 | `xcode` | macOS only (`scripts/unix/xcode.sh`): configures `macos-xcode` and opens the project |
+| `vs` | Windows only (`scripts\windows\vs.bat`): configures `windows-vs` and opens `ember.sln` |
 | `clean [--vcpkg-cache]` | Deletes only `build/`. With the flag it also offers to delete vcpkg's binary cache, after a y/N prompt |
 | `format` | `clang-format -i` on changed and new `.h/.hpp/.c/.cpp` files, skipping `build/` |
 
@@ -56,7 +71,7 @@ Example: `scripts/unix/run.sh` or `scripts\windows\run.bat`. The `.sh` scripts a
 - It is one library because `core` and `app` include each other. Splitting it into several libraries is **upcoming** and needs that cycle removed first.
 
 ### Warnings
-`cmake/Warnings.cmake` defines `ember_enable_warnings( <target> )`, applied to `ember` and `ember-test` only (never third-party code). Clang/GCC get `-Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wcast-align -Wnull-dereference -Wdouble-promotion -Wformat=2 -Wimplicit-fallthrough`; MSVC gets `/W4`. Pass `-DEMBER_WARNINGS_AS_ERRORS=ON` to fail on any warning (off by default). Only Clang on macOS has been checked, in Debug and Release. New code should build without warnings; use `static_cast`, `[[maybe_unused]]` or a commented-out parameter name rather than silencing a flag.
+`cmake/Warnings.cmake` defines `ember_enable_warnings( <target> )`, applied to `ember` and `ember-test` only (never third-party code). Clang/GCC get `-Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wcast-align -Wnull-dereference -Wdouble-promotion -Wformat=2 -Wimplicit-fallthrough`; MSVC gets `/W4 /utf-8 /MP`. With `-DEMBER_WARNINGS_AS_ERRORS=ON` GCC keeps `-Wnull-dereference` as a warning (`-Wno-error=null-dereference`) because it reports false positives when optimising. Pass `-DEMBER_WARNINGS_AS_ERRORS=ON` to fail on any warning (off by default). Only Clang on macOS has been checked in full, in Debug and Release. On Linux the math code was compiled (syntax only) with GCC 13 and Clang and is clean; MSVC `/W4` has **not** been run, so expect some first-build warnings on Windows. New code should build without warnings; use `static_cast`, `[[maybe_unused]]` or a commented-out parameter name rather than silencing a flag.
 
 ### Agent notes
 - Check tools with `which` (`cmake`, `ninja`, `clang-format`) before running them, and report what you could not verify instead of guessing.

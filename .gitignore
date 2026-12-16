@@ -18,3 +18,8 @@
 
 # Local CMake presets (machine-specific paths such as VCPKG_ROOT)
 CMakeUserPresets.json
+
+# Visual Studio (Open Folder) and clangd local files
+.vs/
+/out/
+.cache/
