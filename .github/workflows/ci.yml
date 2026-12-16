@@ -1,0 +1,96 @@
+# Builds ember on Linux, Windows (MSVC) and macOS with the presets in CMakePresets.json.
+# Windows is pinned to windows-2022 because the windows-vs preset needs Visual Studio 2022 (windows-latest now ships only VS 2026).
+# After building, every job runs the unit tests (tests/, Catch2) with ctest. ember-demo is an interactive demo, not a test.
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: ${{ matrix.name }} ${{ matrix.config }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Linux,   os: ubuntu-latest,  preset: linux-ninja, config: debug }
+          - { name: Linux,   os: ubuntu-latest,  preset: linux-ninja, config: release }
+          - { name: Windows, os: windows-2022,   preset: windows-vs,  config: debug }
+          - { name: Windows, os: windows-2022,   preset: windows-vs,  config: release }
+          - { name: macOS,   os: macos-latest,   preset: macos-ninja, config: debug }
+          - { name: macOS,   os: macos-latest,   preset: macos-ninja, config: release }
+          # AddressSanitizer and UndefinedBehaviorSanitizer (EMBER_SANITIZE) with GCC; a finding fails the tests.
+          - { name: Linux Sanitize, os: ubuntu-latest, preset: linux-ninja-sanitize, config: debug }
+          # The optional Cramer's rule Matrix4 inverse (EMBER_MATRIX_USE_CRAMER_INVERSE), run through the same tests.
+          - { name: Linux Cramer, os: ubuntu-latest, preset: linux-ninja, config: debug, configure_args: "-DEMBER_MATRIX_USE_CRAMER_INVERSE=ON" }
+
+    env:
+      VCPKG_ROOT: ${{ github.workspace }}/vcpkg
+      VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}/.vcpkg-cache
+
+    steps:
+      - uses: actions/checkout@v7
+
+      # The presets read VCPKG_ROOT, and ember's builtin-baseline needs a full (not shallow) vcpkg clone.
+      - name: Clone vcpkg
+        shell: bash
+        run: git clone https://github.com/microsoft/vcpkg.git "$VCPKG_ROOT"
+
+      - name: Bootstrap vcpkg
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            "$VCPKG_ROOT/bootstrap-vcpkg.bat" -disableMetrics
+          else
+            "$VCPKG_ROOT/bootstrap-vcpkg.sh" -disableMetrics
+          fi
+
+      - name: Install Linux packages
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build pkg-config curl zip unzip tar \
+            libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libxext-dev \
+            libgl-dev libxkbcommon-dev libwayland-dev wayland-protocols extra-cmake-modules \
+            autoconf autoconf-archive automake libtool
+
+      - name: Install macOS packages
+        if: runner.os == 'macOS'
+        run: brew install ninja pkgconf
+
+      - name: Cache vcpkg binary packages
+        uses: actions/cache@v6
+        with:
+          path: ${{ env.VCPKG_DEFAULT_BINARY_CACHE }}
+          key: vcpkg-${{ matrix.os }}-${{ hashFiles('vcpkg.json') }}
+          restore-keys: vcpkg-${{ matrix.os }}-
+
+      - name: Create vcpkg cache folder
+        shell: bash
+        run: mkdir -p "$VCPKG_DEFAULT_BINARY_CACHE"
+
+      - name: Configure
+        run: cmake --preset ${{ matrix.preset }} ${{ matrix.configure_args }}
+
+      - name: Build
+        run: cmake --build --preset ${{ matrix.preset }}-${{ matrix.config }}
+
+      - name: Test
+        run: ctest --preset ${{ matrix.preset }}-${{ matrix.config }} --output-on-failure --output-junit ctest-results.xml
+
+      # JUnit XML of the run (kept even when tests fail) so failures can be read without the full log.
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results-${{ matrix.name }}-${{ matrix.config }}
+          path: build/${{ matrix.preset }}/ctest-results.xml
+          if-no-files-found: ignore

@@ -9,42 +9,44 @@
 
 #include "app/AbstractSystem.h"
 
-#include <filesystem/path.h>
+#include <filesystem>
 
 namespace ember
 {
-    using namespace ember::app;
-    
+	using namespace ember::app;
+
 	namespace file
 	{
 		class FileSystem : public AbstractSystem
 		{
 			private:
-			
-				static const char *Name;
-				
-				filesystem::path _exePath;
-				
+			static const char *Name;
+
+			std::filesystem::path _exePath;
+
 			public:
-            
-				FileSystem( I32 initPriority, I32 updatePriority ) : AbstractSystem( initPriority, updatePriority ), _exePath() { };
-            
-				virtual ~FileSystem() { }
-				
-				virtual bool VInitialize( int argc, char **argv );
-				
-				virtual bool VShutdown();
-				
-				virtual void VUpdate() { }
-				
-				virtual const char *VGetSystemName();
-				
-				filesystem::path GetExePath() const
-				{
-					return _exePath;
-				};
+			FileSystem( I32 initPriority, I32 updatePriority ) : AbstractSystem( initPriority, updatePriority ), _exePath() {};
+
+			virtual ~FileSystem()
+			{
+			}
+
+			virtual bool VInitialize( int argc, char **argv );
+
+			virtual bool VShutdown();
+
+			virtual void VUpdate()
+			{
+			}
+
+			virtual const char *VGetSystemName();
+
+			std::filesystem::path GetExePath() const
+			{
+				return _exePath;
+			};
 		};
-	}
-}
+	} // namespace file
+} // namespace ember
 
 #endif

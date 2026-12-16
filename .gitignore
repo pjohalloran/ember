@@ -1,15 +1,25 @@
-/include
-/lib
-/obj
-/bin
-*.suo
-*.sdf
-*.sln
 /log
 *.log
 *.a
 *.orig
 
-thirdparty_build_flags.lua
-projects/incremental_build
-projects/generated_project
+
+*.DS_Store
+
+# Agent tool folders are local only; the real rules and skills live in .ai/
+.claude/skills
+.agents/
+.claude/settings.local.json
+.idea/
+
+# CMake build output (/cmake-build-* is CLion's default profile folders)
+/build/
+/cmake-build-*/
+
+# Local CMake presets (machine-specific paths such as VCPKG_ROOT)
+CMakeUserPresets.json
+
+# Visual Studio (Open Folder) and clangd local files
+.vs/
+/out/
+.cache/

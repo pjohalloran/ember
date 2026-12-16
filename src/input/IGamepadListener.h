@@ -14,20 +14,21 @@ namespace ember
 	namespace input
 	{
 		using namespace ember::core;
-		
+
 		class IGamepadListener : public IInputListener
 		{
 			public:
-			
-				virtual ~IGamepadListener() { }
-				
-				virtual void VOnConnect( I32 gamepadId ) = 0;
-				
-				virtual void VOnDisconnect( I32 gamepadId ) = 0;
-				
-				// TODO Add more events here.
+			virtual ~IGamepadListener()
+			{
+			}
+
+			virtual void VOnConnect( I32 gamepadId ) = 0;
+
+			virtual void VOnDisconnect( I32 gamepadId ) = 0;
+
+			// TODO Add more events here.
 		};
-	}
-}
+	} // namespace input
+} // namespace ember
 
 #endif

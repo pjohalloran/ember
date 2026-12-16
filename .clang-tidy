@@ -1,0 +1,19 @@
+# Read by CLion, clang-tidy on the command line and Visual Studio's clang-tidy integration.
+# Kept small on purpose: bug-finding and modernize checks, no naming or style checks
+# (code-style.md and .clang-format own style). Tune as noise shows up.
+Checks: >
+  -*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-exception-escape,
+  clang-analyzer-*,
+  performance-*,
+  modernize-use-nullptr,
+  modernize-use-override,
+  modernize-use-emplace,
+  modernize-loop-convert,
+  misc-redundant-expression,
+  misc-unused-using-decls
+WarningsAsErrors: ''
+# Only report problems in ember's own sources, never vcpkg headers.
+HeaderFilterRegex: '.*/ember/src/.*'

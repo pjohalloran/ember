@@ -14,20 +14,21 @@ namespace ember
 	namespace input
 	{
 		using namespace ember::core;
-		
+
 		class IKeyboardListener : public IInputListener
 		{
 			public:
-			
-				virtual ~IKeyboardListener() { }
-				
-				virtual void VOnKeyPress( I32 key ) = 0;
-				
-				virtual void VOnKeyRelease( I32 key ) = 0;
-				
-				virtual void VOnCharacterInput( U32 codePoint ) = 0;
+			virtual ~IKeyboardListener()
+			{
+			}
+
+			virtual void VOnKeyPress( I32 key ) = 0;
+
+			virtual void VOnKeyRelease( I32 key ) = 0;
+
+			virtual void VOnCharacterInput( U32 codePoint ) = 0;
 		};
-	}
-}
+	} // namespace input
+} // namespace ember
 
 #endif

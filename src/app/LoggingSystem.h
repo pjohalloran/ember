@@ -16,22 +16,25 @@ namespace ember
 		class LoggingSystem : public AbstractSystem
 		{
 			private:
-			
-				static const char *Name;
-				
+			static const char *Name;
+
 			public:
-				LoggingSystem( I32 initPriority, I32 updatePriority ) : AbstractSystem( initPriority, updatePriority ) { };
-				virtual ~LoggingSystem() { }
-				
-				virtual bool VInitialize( int argc, char **argv );
-				
-				virtual bool VShutdown();
-				
-				virtual void VUpdate() { }
-				
-				virtual const char *VGetSystemName();
+			LoggingSystem( I32 initPriority, I32 updatePriority ) : AbstractSystem( initPriority, updatePriority ) {};
+			virtual ~LoggingSystem()
+			{
+			}
+
+			virtual bool VInitialize( int argc, char **argv );
+
+			virtual bool VShutdown();
+
+			virtual void VUpdate()
+			{
+			}
+
+			virtual const char *VGetSystemName();
 		};
-	}
-}
+	} // namespace app
+} // namespace ember
 
 #endif

@@ -16,28 +16,31 @@ namespace ember
 		class RenderSystem : public AbstractSystem
 		{
 			private:
-			
-				static const char *Name;
-				
+			static const char *Name;
+
 			public:
-				RenderSystem( I32 initPriority, I32 updatePriority ) : AbstractSystem( initPriority, updatePriority ) { };
-				virtual ~RenderSystem() { }
-				
-				virtual bool VInitialize( int argc, char **argv );
-				
-				virtual bool VShutdown();
-				
-				virtual void VUpdate() { }
-				
-				virtual const char *VGetSystemName();
-				
-				void Clear();
-				
-				void SwapBuffers();
-				
-				void Draw();
+			RenderSystem( I32 initPriority, I32 updatePriority ) : AbstractSystem( initPriority, updatePriority ) {};
+			virtual ~RenderSystem()
+			{
+			}
+
+			virtual bool VInitialize( int argc, char **argv );
+
+			virtual bool VShutdown();
+
+			virtual void VUpdate()
+			{
+			}
+
+			virtual const char *VGetSystemName();
+
+			void Clear();
+
+			void SwapBuffers();
+
+			void Draw();
 		};
-	}
-}
+	} // namespace app
+} // namespace ember
 
 #endif
