@@ -18,7 +18,7 @@ Living list of what is done and what is open. Migrated from the former `notes/TO
 - Code style enforced with `.clang-format` and `.editorconfig` (see `build-and-test.md`).
 - Strings: `StringHash` (`core/EmberStringHash.h`), an in-repo 64 bit FNV-1a hash with the `"text"_id` literal.
 - Profiler: Tracy behind the `EMBER_PROFILE_*` macros in `core/EmberProfiler.h` (call sites never use profiler APIs directly). OpenGL GPU zones are off on macOS (Tracy disables them there) and untested on Windows and Linux.
-- Unit test setup: Catch2 + CTest, test files in `src/<area>/tests/`, CI runs `ctest` on every job (verified on macOS only; Linux and Windows run for the first time in CI). 53 test cases so far: basic types, `StringHash`, `EmberVariant`, `FileSystem`, `Vector3`/`Vector4`, `Point2`/`Point3`, `Matrix4`, `Plane`, `Random`.
+- Unit test setup: Catch2 + CTest, test files in `src/<area>/tests/`, CI runs `ctest` on every job (verified on macOS only; Linux and Windows run for the first time in CI). 57 test cases so far: basic types, `StringHash`, `EmberVariant`, `FileSystem`, `Vector3`/`Vector4`, `Point2`/`Point3`, `Matrix4`, `Plane`, `Random`.
 - Decided not to bring over from gameframework: datastructures.
 
 ## Open
@@ -65,7 +65,7 @@ A browser build (Emscripten, WebGL2) is being considered but is **not decided or
 - The vcpkg toolchain in the `base` preset (a web preset needs the Emscripten toolchain).
 
 ### Known issues
-- Found by the new tests (each has a test marked `[!shouldfail]` or a comment in `src/*/tests/`): `CalculateNormal()` in `Point3.cpp` returns the negative of the counterclockwise normal its doc promises; `Lerp( Vector3 ... )` and `Point3Lerp()` are declared but never defined (link error if called); `RandomVector3()` needs the global `Application` pointer so it crashes without an app; `BuildOrthographic()` maps `zMin` to -1 and `zMax` to +1, the opposite depth direction to OpenGL's `glOrtho` (intent unknown); `Matrix4()` default is all zeros, not the identity (probably fine, but a trap).
+- Still open from the new tests: `RandomVector3()` needs the global `Application` pointer so it crashes without an app; `BuildOrthographic()` maps `zMin` to -1 and `zMax` to +1, the opposite depth direction to OpenGL's `glOrtho` (intent unknown); `Matrix4()` default is all zeros, not the identity (probably fine, but a trap).
 - `Random::ValueF32()` in `src/math/Random.cpp` adds `0.5f` to a value in 0 to 1, so it returns 0.5 to 1.5. That looks wrong and needs a decision on the intended range.
 
 ## Reference reading

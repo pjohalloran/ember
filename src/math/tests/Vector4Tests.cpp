@@ -8,6 +8,7 @@
 
 #include <catch2/catch_test_macros.hpp>
 
+#include "math/EmberMathUtils.h"
 #include "math/Vector3.h"
 #include "math/Vector4.h"
 
@@ -85,4 +86,27 @@ TEST_CASE( "Vector4 converts from Vector3", "[math][vector4]" )
 	REQUIRE( v.X() == 1.0f );
 	REQUIRE( v.Y() == 2.0f );
 	REQUIRE( v.Z() == 3.0f );
+}
+
+TEST_CASE( "Vector4 Lerp interpolates linearly and clamps the value to 0..1", "[math][vector4]" )
+{
+	Vector4 out;
+	Lerp( Vector4( 0.0f ), Vector4( 10.0f, 20.0f, 30.0f, 40.0f ), 0.5f, out );
+	REQUIRE( out == Vector4( 5.0f, 10.0f, 15.0f, 20.0f ) );
+	Lerp( Vector4( 0.0f ), Vector4( 10.0f ), 2.0f, out );
+	REQUIRE( out == Vector4( 10.0f ) );
+	Lerp( Vector4( 0.0f ), Vector4( 10.0f ), -1.0f, out );
+	REQUIRE( out == Vector4( 0.0f ) );
+}
+
+TEST_CASE( "Clamp01 returns the clamped value", "[math]" )
+{
+	F32 below = -0.5f;
+	REQUIRE( Clamp01( below ) == 0.0f );
+	F32 inside = 0.25f;
+	REQUIRE( Clamp01( inside ) == 0.25f );
+	F32 above = 3.0f;
+	REQUIRE( Clamp01( above ) == 1.0f );
+	F64 d = 0.75;
+	REQUIRE( Clamp01( d ) == 0.75 );
 }

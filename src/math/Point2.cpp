@@ -18,7 +18,7 @@ namespace ember
 
 		const Point2 Origin2( 0.0f, 0.0f );
 
-		Point2 &Lerp( const Point2 &a, const Point2 &b, F32 value, Point2 &outPt )
+		Point2 &Point2Lerp( const Point2 &a, const Point2 &b, F32 value, Point2 &outPt )
 		{
 			value = Clamp01( value );
 			outPt.Set( Interpolate( value, a.X(), b.X() ),

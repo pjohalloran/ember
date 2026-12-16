@@ -73,7 +73,7 @@ namespace ember
 			return *this;
 		}
 
-		Point3 &Lerp( const Point3 &a, const Point3 &b, F32 value, Point3 &outPt )
+		Point3 &Point3Lerp( const Point3 &a, const Point3 &b, F32 value, Point3 &outPt )
 		{
 			value = Clamp01( value );
 			outPt.Set( Interpolate( value, a.X(), b.X() ),
@@ -89,7 +89,8 @@ namespace ember
 			// See Mathematics for Computer Graphics, 2nd Edition by John Vince,
 			// Chapter 6, Vectors, pg. 47 for details on how to calculate the
 			// normal for a surface.
-			u = ptThree - ptTwo;
+			// Counterclockwise points give a normal pointing at the viewer: (p2 - p1) x (p3 - p1).
+			u = ptTwo - ptOne;
 			v = ptThree - ptOne;
 			u.Cross( v, normalOut );
 

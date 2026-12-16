@@ -75,7 +75,7 @@ namespace ember
 			return *this;
 		};
 
-		Vector3 &Vector3Lerp( const Vector3 &a, const Vector3 &b, F32 lerpValue, Vector3 &outVec )
+		Vector3 &Lerp( const Vector3 &a, const Vector3 &b, F32 lerpValue, Vector3 &outVec )
 		{
 			lerpValue = Clamp01( lerpValue );
 			outVec.Set( Interpolate( lerpValue, a.X(), b.X() ),

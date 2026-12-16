@@ -78,7 +78,6 @@ TEST_CASE( "Point3 and Vector3 arithmetic", "[math][point3]" )
 	REQUIRE( -a == Point3( -1.0f, -2.0f, -3.0f ) );
 }
 
-// Point3Lerp is declared in Point3.h but has no definition (link error), so it is not tested.
 TEST_CASE( "Point3 distance", "[math][point3]" )
 {
 	const Point3 a( 0.0f, 0.0f, 0.0f );
@@ -87,10 +86,22 @@ TEST_CASE( "Point3 distance", "[math][point3]" )
 	REQUIRE( Compare( a.Distance( b ), 7.0f ) );
 }
 
-// Known issue: CalculateNormal computes (p3 - p2) x (p3 - p1), which is the negative of the
-// counterclockwise normal its doc comment promises (Plane's three point constructor gets it right).
-// Remove [!shouldfail] once it is fixed.
-TEST_CASE( "CalculateNormal gives the counterclockwise normal", "[math][point3][!shouldfail]" )
+TEST_CASE( "Point2Lerp and Point3Lerp interpolate linearly", "[math][point2][point3]" )
+{
+	Point2 mid2;
+	Point2Lerp( Point2( 0.0f, 0.0f ), Point2( 2.0f, 4.0f ), 0.5f, mid2 );
+	REQUIRE( mid2 == Point2( 1.0f, 2.0f ) );
+
+	Point3 mid3;
+	Point3Lerp( Point3( 0.0f, 0.0f, 0.0f ), Point3( 2.0f, 3.0f, 6.0f ), 0.5f, mid3 );
+	REQUIRE( mid3 == Point3( 1.0f, 1.5f, 3.0f ) );
+	Point3Lerp( Point3( 0.0f ), Point3( 2.0f, 3.0f, 6.0f ), 0.0f, mid3 );
+	REQUIRE( mid3 == Point3( 0.0f ) );
+	Point3Lerp( Point3( 0.0f ), Point3( 2.0f, 3.0f, 6.0f ), 1.0f, mid3 );
+	REQUIRE( mid3 == Point3( 2.0f, 3.0f, 6.0f ) );
+}
+
+TEST_CASE( "CalculateNormal gives the counterclockwise normal", "[math][point3]" )
 {
 	Vector3 n;
 	CalculateNormal( Point3( 0.0f, 0.0f, 0.0f ), Point3( 1.0f, 0.0f, 0.0f ), Point3( 0.0f, 1.0f, 0.0f ), n );

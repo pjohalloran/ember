@@ -70,14 +70,18 @@ namespace ember
 			return clamp;
 		};
 
+		// Clamps value to 0..1 in place and returns the clamped value. (It used to return the bool
+		// from Clamp(), so every Lerp() got 0 or 1 as its interpolation value.)
 		inline F32 Clamp01( F32 &value )
 		{
-			return Clamp<F32>( value, 0.0f, 1.0f );
+			Clamp<F32>( value, 0.0f, 1.0f );
+			return value;
 		};
 
 		inline F64 Clamp01( F64 &value )
 		{
-			return Clamp<F64>( value, 0.0, 1.0 );
+			Clamp<F64>( value, 0.0, 1.0 );
+			return value;
 		};
 
 		template <typename T>

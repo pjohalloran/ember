@@ -116,7 +116,13 @@ TEST_CASE( "Vector3 AngleBetween is in degrees", "[math][vector3]" )
 	REQUIRE( Compare( AngleBetween( Vector3( 1.0f, 0.0f, 0.0f ), Vector3( 1.0f, 0.0f, 0.0f ) ), 0.0f, 0.001f ) );
 }
 
-// Lerp( Vector3 ... ) is declared in Vector3.h but has no definition (link error), so it is not tested.
+TEST_CASE( "Vector3 Lerp interpolates linearly", "[math][vector3]" )
+{
+	Vector3 out;
+	Lerp( Vector3( 0.0f ), Vector3( 10.0f, 20.0f, 30.0f ), 0.5f, out );
+	REQUIRE( out == Vector3( 5.0f, 10.0f, 15.0f ) );
+}
+
 TEST_CASE( "Vector3 global axis vectors", "[math][vector3]" )
 {
 	REQUIRE( XAxis == Vector3( 1.0f, 0.0f, 0.0f ) );
