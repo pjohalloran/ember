@@ -20,8 +20,9 @@ namespace ember
 		typedef unsigned short U16;
 		typedef int I32;
 		typedef unsigned int U32;
-		typedef long I64;
-		typedef unsigned long U64;
+		// long long, not long: long is only 32 bit on Windows (MSVC), which truncated StringHash there.
+		typedef long long I64;
+		typedef unsigned long long U64;
 		typedef float F32;
 		typedef double F64;
 

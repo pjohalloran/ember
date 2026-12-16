@@ -43,7 +43,7 @@ Run the `style-changes` skill (`.ai/skills/style-changes/SKILL.md`) after any ch
 
 ## Types
 - Use ember's typedefs from `core/EmberTypes.h`: `I8 U8 I16 U16 I32 U32 I64 U64 F32 F64` **[inferred]**. Use `int` and `char **` only where a standard signature needs them (`main`, `argc`, `argv`).
-- **[mixed]** `I64` and `U64` are typedef'd as `long` / `unsigned long`, which is 32 bit on Windows. Don't rely on their width on Windows, and don't change them without asking.
+- `I64` and `U64` are `long long` / `unsigned long long`, 64 bit on every platform (they were `long`, which is 32 bit on Windows and truncated `StringHash` there). Print them with `%lld` / `%llu`. Don't change them without asking.
 - Use `nullptr` in new code **[inferred]**; the code has a few older `NULL` uses (`EmberApp.cpp`, `Ember.h`). Prefer `bool` over `int` flags.
 
 ## Headers and includes

@@ -16,6 +16,8 @@ TEST_CASE( "ember types have the expected sizes", "[core]" )
 {
 	REQUIRE( sizeof( I32 ) == 4 );
 	REQUIRE( sizeof( U32 ) == 4 );
+	REQUIRE( sizeof( I64 ) == 8 ); // 8 on every platform, including Windows where long is 32 bit
+	REQUIRE( sizeof( U64 ) == 8 );
 	REQUIRE( sizeof( F32 ) == 4 );
 	REQUIRE( sizeof( F64 ) == 8 );
 }

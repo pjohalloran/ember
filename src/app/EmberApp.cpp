@@ -133,7 +133,7 @@ namespace ember
 		void EmberApp::Sleep( F64 seconds )
 		{
 			std::this_thread::sleep_for( std::chrono::duration<F64>( seconds ) );
-			DLOG_F( INFO, "App Sleep for %f s on frame %lu", seconds, Time()->FrameCount() );
+			DLOG_F( INFO, "App Sleep for %f s on frame %llu", seconds, Time()->FrameCount() );
 		}
 
 		void EmberApp::Run()
@@ -199,7 +199,7 @@ namespace ember
 
 			if ( timer.Duration() > 0.0 )
 			{
-				DLOG_F( INFO, "App Update took %f s on frame %lu", timer.Duration(), Time()->FrameCount() );
+				DLOG_F( INFO, "App Update took %f s on frame %llu", timer.Duration(), Time()->FrameCount() );
 			}
 		}
 
@@ -219,7 +219,7 @@ namespace ember
 
 			if ( timer.Duration() > 0.0 )
 			{
-				DLOG_F( INFO, "App Render took %f s on frame %lu", timer.Duration(), Time()->FrameCount() );
+				DLOG_F( INFO, "App Render took %f s on frame %llu", timer.Duration(), Time()->FrameCount() );
 			}
 		}
 	} // namespace app
