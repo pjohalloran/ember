@@ -32,6 +32,14 @@
 			}
 		},
 		{
+			"name": "sanitize",
+			"hidden": true,
+			"description": "AddressSanitizer and UndefinedBehaviorSanitizer on (Clang or GCC).",
+			"cacheVariables": {
+				"EMBER_SANITIZE": "ON"
+			}
+		},
+		{
 			"name": "ninja",
 			"hidden": true,
 			"inherits": "base",
@@ -167,6 +175,34 @@
 				"lhs": "${hostSystemName}",
 				"rhs": "Windows"
 			}
+		},
+		{
+			"name": "macos-ninja-sanitize",
+			"displayName": "macOS (Ninja, for CLion), sanitizers",
+			"description": "Same as macos-ninja, with AddressSanitizer and UndefinedBehaviorSanitizer. Debug is the one to use.",
+			"inherits": [
+				"macos-ninja",
+				"sanitize"
+			],
+			"condition": {
+				"type": "equals",
+				"lhs": "${hostSystemName}",
+				"rhs": "Darwin"
+			}
+		},
+		{
+			"name": "linux-ninja-sanitize",
+			"displayName": "Linux (Ninja), sanitizers",
+			"description": "Same as linux-ninja, with AddressSanitizer and UndefinedBehaviorSanitizer. Debug is the one to use.",
+			"inherits": [
+				"linux-ninja",
+				"sanitize"
+			],
+			"condition": {
+				"type": "equals",
+				"lhs": "${hostSystemName}",
+				"rhs": "Linux"
+			}
 		}
 	],
 	"buildPresets": [
@@ -264,6 +300,16 @@
 			"name": "macos-ninja-lean-release",
 			"configurePreset": "macos-ninja-lean",
 			"configuration": "Release"
+		},
+		{
+			"name": "macos-ninja-sanitize-debug",
+			"configurePreset": "macos-ninja-sanitize",
+			"configuration": "Debug"
+		},
+		{
+			"name": "linux-ninja-sanitize-debug",
+			"configurePreset": "linux-ninja-sanitize",
+			"configuration": "Debug"
 		}
 	],
 	"testPresets": [
@@ -469,6 +515,28 @@
 			"name": "macos-ninja-lean-release",
 			"configurePreset": "macos-ninja-lean",
 			"configuration": "Release",
+			"output": {
+				"outputOnFailure": true
+			},
+			"execution": {
+				"noTestsAction": "error"
+			}
+		},
+		{
+			"name": "macos-ninja-sanitize-debug",
+			"configurePreset": "macos-ninja-sanitize",
+			"configuration": "Debug",
+			"output": {
+				"outputOnFailure": true
+			},
+			"execution": {
+				"noTestsAction": "error"
+			}
+		},
+		{
+			"name": "linux-ninja-sanitize-debug",
+			"configurePreset": "linux-ninja-sanitize",
+			"configuration": "Debug",
 			"output": {
 				"outputOnFailure": true
 			},

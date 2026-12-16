@@ -19,6 +19,7 @@ cmake --build --preset macos-ninja-debug
 | `macos-xcode` | macOS, Xcode | Xcode | built (`BUILD SUCCEEDED`) |
 | `windows-vs` | Windows | Visual Studio 17 2022 (host architecture: x64, or ARM64 on an ARM PC) | **untested** |
 | `linux-ninja` | Linux (terminal first; any IDE that reads presets) | Ninja Multi-Config | **untested** (see "Linux" for what was run) |
+| `macos-ninja-sanitize`, `linux-ninja-sanitize` | macOS and Linux | as the base preset | AddressSanitizer and UndefinedBehaviorSanitizer on (`EMBER_SANITIZE`), Debug only (`<preset>-debug`). `macos-ninja-sanitize` built and all tests passed on macOS (Apple Clang); Linux is **untested** until CI runs it (GCC) |
 | `<platform>-strict`, `<platform>-lean` | For `macos-ninja`, `linux-ninja` and `windows-vs` | as the base preset | Only the `macos-ninja` ones were built. `strict` makes warnings errors; `lean` turns the profiler and math `ToString()` off. See `defines.md` |
 
 Build presets are named `<preset>-debug` and `<preset>-release` (the Xcode one only has debug), also for the `-strict` and `-lean` variants, for example `linux-ninja-strict-debug`. Output goes to `build/<preset>/` (`bin/<Config>/ember-test`, `lib/<Config>/`). `build/` is ignored. `CMAKE_EXPORT_COMPILE_COMMANDS` is on, so clangd and VS Code work.
@@ -94,7 +95,7 @@ Unit tests use Catch2 v3 (vcpkg `catch2`, the `tests` feature of `vcpkg.json`) a
 - CMake option `EMBER_BUILD_TESTS` (ON by default) builds them; turning it off skips Catch2 as well. The `lean` presets keep tests on, so tests must not call the math `ToString()` or the profiler.
 - Add a test: put a `*Tests.cpp` in that area's `tests/` folder, list it in the area's `CMakeLists.txt` with `ember_tests( <area> tests/XTests.cpp )` (helper in `cmake/EmberModule.cmake`; the `ember-tests` target itself is defined in the top-level `CMakeLists.txt`) and re-run `cmake --preset`. Test code is never part of the `ember` library. Tests never open a window or a GL context.
 - IDEs: CLion lists the tests from CTest and Catch2 (macOS verified only by running `ctest`, the CLion UI itself was **not** checked). Visual Studio Test Explorer reads CTest through the preset (**untested**). Xcode builds `ember-tests` as a normal target, but its Test navigator does not list Catch2 cases (run the target, or use `ctest`).
-- CI (`.github/workflows/ci.yml`) runs `ctest` after the build in every job and uploads the JUnit XML. One extra Linux job ("Linux Cramer") configures with `-DEMBER_MATRIX_USE_CRAMER_INVERSE=ON` so the optional `Matrix4` inverse runs through the same tests. Verified locally on macOS (Debug and Release); Linux and Windows are **untested** until CI runs them.
+- CI (`.github/workflows/ci.yml`) runs `ctest` after the build in every job and uploads the JUnit XML. One extra Linux job ("Linux Sanitize") builds `linux-ninja-sanitize` and runs the tests under ASan and UBSan (a finding fails the test; leak detection is on by default on Linux, so a leak reported there may need a look). One more ("Linux Cramer") configures with `-DEMBER_MATRIX_USE_CRAMER_INVERSE=ON` so the optional `Matrix4` inverse runs through the same tests. Verified locally on macOS (Debug and Release); Linux and Windows are **untested** until CI runs them.
 - Porting from gameframework's CxxTest suites: see `gameframework-port.md`.
 
 ## Formatting

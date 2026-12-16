@@ -54,7 +54,7 @@ bullet, openal (or SoLoud), imgui, convertutf, gliml, unittest++, libcurl, stb h
 - Verify the `windows-vs` and `linux-ninja` presets on real machines (*untested*).
 - Split the single `ember` library into modules once the `core`/`app` include cycle is removed (*upcoming*).
 - Make warnings errors by default (`EMBER_WARNINGS_AS_ERRORS`, for example in the debug presets, still overridable) once Linux (GCC) and Windows (MSVC) build without warnings (*upcoming*). Today it is off by default and only the macOS Clang build is known to be clean.
-- `Event`, `EmberTimer` and the `RandomXxx` helpers now have overloads that take the time or a `Random` (the old ones use the global `Application`), which is how the tests run without an app. Later: sanitizer (ASan/UBSan) CI job.
+- `Event`, `EmberTimer` and the `RandomXxx` helpers now have overloads that take the time or a `Random` (the old ones use the global `Application`), which is how the tests run without an app.
 
 ### Web (browser) support: undecided
 A browser build (Emscripten, WebGL2) is being considered but is **not decided or started**; ember stays desktop only for now. Agents must tell PJ, in their reply, whenever a decision or change has web implications, and offer the web-friendly option. Things that matter for a web build:

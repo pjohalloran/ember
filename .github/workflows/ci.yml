@@ -27,6 +27,8 @@ jobs:
           - { name: Windows, os: windows-2022,   preset: windows-vs,  config: release }
           - { name: macOS,   os: macos-latest,   preset: macos-ninja, config: debug }
           - { name: macOS,   os: macos-latest,   preset: macos-ninja, config: release }
+          # AddressSanitizer and UndefinedBehaviorSanitizer (EMBER_SANITIZE) with GCC; a finding fails the tests.
+          - { name: Linux Sanitize, os: ubuntu-latest, preset: linux-ninja-sanitize, config: debug }
           # The optional Cramer's rule Matrix4 inverse (EMBER_MATRIX_USE_CRAMER_INVERSE), run through the same tests.
           - { name: Linux Cramer, os: ubuntu-latest, preset: linux-ninja, config: debug, configure_args: "-DEMBER_MATRIX_USE_CRAMER_INVERSE=ON" }
 

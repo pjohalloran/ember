@@ -54,6 +54,16 @@ target_compile_definitions( ember PUBLIC
 	$<$<CONFIG:Release>:NDEBUG RELEASE>
 )
 
+# Sanitizers (ASan + UBSan) for ember's own code. PUBLIC, so ember-tests and ember-test get them
+# through the link. Third-party libraries are not instrumented. Any UBSan finding stops the program.
+if( EMBER_SANITIZE )
+	if( MSVC )
+		message( FATAL_ERROR "EMBER_SANITIZE is only supported with Clang and GCC" )
+	endif()
+	target_compile_options( ember PUBLIC -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer )
+	target_link_options( ember PUBLIC -fsanitize=address,undefined )
+endif()
+
 # Warnings apply to ember's own code only.
 ember_enable_warnings( ember )
 

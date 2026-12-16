@@ -11,6 +11,7 @@ The ember switches below are CMake options (see `CMakeLists.txt`). Pass them as 
 | `EMBER_MATH_TO_STRING` | `CMakeLists.txt`, `src/CMakeLists.txt` | The math types (`Vector3`, `Vector4`, `Point2`, `Point3`, `Matrix4`, `Plane`) get a working `ToString()` (returns `std::string`) and pull in `<sstream>`. Off: it returns an empty string | ON; OFF in `lean` |
 | `EMBER_MATRIX_USE_CRAMER_INVERSE` | `CMakeLists.txt`, `src/CMakeLists.txt` | `Matrix4` inverse uses Cramer's rule (an Intel 1999 paper) instead of Laplace expansion. The unit tests pass with the option on (macOS, checked; also a CI job). A zero determinant now returns `false`, like the default inverse | OFF |
 | `EMBER_BUILD_TESTS` | `CMakeLists.txt` | Builds the unit tests in `src/<area>/tests/`, adds the `tests` vcpkg feature (Catch2) and calls `enable_testing()`. Not a preprocessor define | ON (also in `lean` and `strict`) |
+| `EMBER_SANITIZE` | `CMakeLists.txt`, `src/CMakeLists.txt` | Compiles and links ember (and so the tests and demo) with `-fsanitize=address,undefined` (and stops on any UBSan finding). Clang or GCC only, an error with MSVC. Third-party libraries are not instrumented. Not a preprocessor define | OFF; ON in the `sanitize` presets |
 | `EMBER_WARNINGS_AS_ERRORS` | `cmake/Warnings.cmake` | Compiler warnings in ember's own code fail the build (see `build-and-test.md`). Not a define, a compile flag | OFF; ON in the `strict` presets |
 
 ## ember's own defines (not options)
@@ -49,6 +50,7 @@ The ember switches below are CMake options (see `CMakeLists.txt`). Pass them as 
 | `macos-ninja`, `macos-xcode`, `linux-ninja`, `windows-vs` | The defaults above |
 | `<platform>-strict` | `EMBER_WARNINGS_AS_ERRORS=ON` |
 | `<platform>-lean` | `EMBER_ENABLE_PROFILER=OFF` and `EMBER_MATH_TO_STRING=OFF` |
+| `macos-ninja-sanitize`, `linux-ninja-sanitize` | `EMBER_SANITIZE=ON` |
 
 Strict and lean exist for `macos-ninja`, `linux-ninja` and `windows-vs`. Only the `macos-ninja` ones were built.
 
