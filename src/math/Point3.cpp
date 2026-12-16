@@ -104,12 +104,17 @@ namespace ember
 			return normalOut;
 		};
 
+		Point3 &RandomPoint3( const Point3 &min, const Point3 &max, Point3 &pt, Random &rng )
+		{
+			pt.SetX( rng.Range( min.X(), max.X() ) );
+			pt.SetY( rng.Range( min.Y(), max.Y() ) );
+			pt.SetZ( rng.Range( min.Z(), max.Z() ) );
+			return pt;
+		}
+
 		Point3 &RandomPoint3( const Point3 &min, const Point3 &max, Point3 &pt )
 		{
-			pt.SetX( Application->RNG()->Range( min.X(), max.X() ) );
-			pt.SetY( Application->RNG()->Range( min.Y(), max.Y() ) );
-			pt.SetZ( Application->RNG()->Range( min.Z(), max.Z() ) );
-			return pt;
+			return RandomPoint3( min, max, pt, *Application->RNG() );
 		}
 	} // namespace math
 } // namespace ember

@@ -26,11 +26,16 @@ namespace ember
 			return outPt;
 		}
 
+		Point2 &RandomPoint2( const Point2 &min, const Point2 &max, Point2 &pt, Random &rng )
+		{
+			pt.SetX( rng.Range( min.X(), max.X() ) );
+			pt.SetY( rng.Range( min.Y(), max.Y() ) );
+			return pt;
+		}
+
 		Point2 &RandomPoint2( const Point2 &min, const Point2 &max, Point2 &pt )
 		{
-			pt.SetX( Application->RNG()->Range( min.X(), max.X() ) );
-			pt.SetY( Application->RNG()->Range( min.Y(), max.Y() ) );
-			return pt;
+			return RandomPoint2( min, max, pt, *Application->RNG() );
 		}
 	} // namespace math
 } // namespace ember

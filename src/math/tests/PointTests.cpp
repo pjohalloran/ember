@@ -10,6 +10,7 @@
 
 #include "math/Point2.h"
 #include "math/Point3.h"
+#include "math/Random.h"
 #include "math/Vector3.h"
 
 using namespace ember::core;
@@ -106,4 +107,22 @@ TEST_CASE( "CalculateNormal gives the counterclockwise normal", "[math][point3]"
 	Vector3 n;
 	CalculateNormal( Point3( 0.0f, 0.0f, 0.0f ), Point3( 1.0f, 0.0f, 0.0f ), Point3( 0.0f, 1.0f, 0.0f ), n );
 	REQUIRE( n.Normalized() == Vector3( 0.0f, 0.0f, 1.0f ) );
+}
+
+TEST_CASE( "RandomPoint2 and RandomPoint3 stay inside their bounds", "[math][point2][point3][random]" )
+{
+	Random rng( 11 );
+	for ( int i = 0; i < 100; ++i )
+	{
+		Point2 p2;
+		RandomPoint2( Point2( -1.0f, 0.0f ), Point2( 1.0f, 5.0f ), p2, rng );
+		REQUIRE( ( p2.X() >= -1.0f && p2.X() <= 1.0f ) );
+		REQUIRE( ( p2.Y() >= 0.0f && p2.Y() <= 5.0f ) );
+
+		Point3 p3;
+		RandomPoint3( Point3( -1.0f ), Point3( 1.0f ), p3, rng );
+		REQUIRE( ( p3.X() >= -1.0f && p3.X() <= 1.0f ) );
+		REQUIRE( ( p3.Y() >= -1.0f && p3.Y() <= 1.0f ) );
+		REQUIRE( ( p3.Z() >= -1.0f && p3.Z() <= 1.0f ) );
+	}
 }

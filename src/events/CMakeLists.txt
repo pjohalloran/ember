@@ -3,3 +3,7 @@ ember_sources( events
 	Event.cpp
 	EventSystem.cpp
 )
+
+ember_tests( events
+	tests/EventTests.cpp
+)

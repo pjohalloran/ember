@@ -25,7 +25,11 @@ namespace ember
 			EmberVariant Data[MaxArgs];
 			F64 Timestamp;
 
+			// Timestamp is the time since the app started (read from the TimeSystem).
 			Event( StringHash id, U32 argCount );
+
+			// With an explicit timestamp, so no running EmberApp is needed (for tests).
+			Event( StringHash id, U32 argCount, F64 timestamp );
 
 			Event( const Event &rhs );
 

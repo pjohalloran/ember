@@ -9,6 +9,7 @@ ember_sources( core
 
 ember_tests( core
 	tests/CoreTypesTests.cpp
+	tests/EmberTimerTests.cpp
 	tests/EmberVariantTests.cpp
 	tests/StringHashTests.cpp
 )

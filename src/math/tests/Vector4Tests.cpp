@@ -9,6 +9,7 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include "math/EmberMathUtils.h"
+#include "math/Random.h"
 #include "math/Vector3.h"
 #include "math/Vector4.h"
 
@@ -109,4 +110,20 @@ TEST_CASE( "Clamp01 returns the clamped value", "[math]" )
 	REQUIRE( Clamp01( above ) == 1.0f );
 	F64 d = 0.75;
 	REQUIRE( Clamp01( d ) == 0.75 );
+}
+
+TEST_CASE( "RandomVector4 stays inside its bounds", "[math][vector4][random]" )
+{
+	const Vector4 lo( 0.0f, 0.0f, 0.0f, 0.0f );
+	const Vector4 hi( 1.0f, 2.0f, 3.0f, 4.0f );
+	Random rng( 3 );
+	for ( int i = 0; i < 100; ++i )
+	{
+		Vector4 out;
+		RandomVector4( lo, hi, out, rng );
+		REQUIRE( ( out.X() >= lo.X() && out.X() <= hi.X() ) );
+		REQUIRE( ( out.Y() >= lo.Y() && out.Y() <= hi.Y() ) );
+		REQUIRE( ( out.Z() >= lo.Z() && out.Z() <= hi.Z() ) );
+		REQUIRE( ( out.W() >= lo.W() && out.W() <= hi.W() ) );
+	}
 }

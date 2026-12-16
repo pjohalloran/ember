@@ -55,6 +55,36 @@ TEST_CASE( "Random integer and float ranges stay in bounds", "[math][random]" )
 	}
 }
 
+TEST_CASE( "Random with the same seed gives the same sequence", "[math][random]" )
+{
+	Random a( 42 );
+	Random b( 42 );
+	for ( int i = 0; i < 50; ++i )
+	{
+		REQUIRE( a.Value() == b.Value() );
+		REQUIRE( a.Range( 0u, 1000u ) == b.Range( 0u, 1000u ) );
+		REQUIRE( a.Range( 0.0f, 1.0f ) == b.Range( 0.0f, 1.0f ) );
+	}
+}
+
+TEST_CASE( "Random Range draws from one engine, so quick calls do not repeat", "[math][random]" )
+{
+	// Used to build a new clock seeded engine per call, so calls in the same tick matched.
+	Random rng( 1 );
+	int same = 0;
+	U32 last = rng.Range( 0u, 1000000u );
+	for ( int i = 0; i < 1000; ++i )
+	{
+		const U32 next = rng.Range( 0u, 1000000u );
+		if ( next == last )
+		{
+			++same;
+		}
+		last = next;
+	}
+	REQUIRE( same < 5 );
+}
+
 // Known issue (roadmap.md): ValueF32() adds 0.5f, so it returns 0.5 to 1.5. When the intended range is
 // decided and fixed, remove [!shouldfail] (Catch2 then fails this test while the bug is still there).
 TEST_CASE( "Random ValueF32 is in 0 to 1", "[math][random][!shouldfail]" )

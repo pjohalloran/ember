@@ -46,9 +46,15 @@ namespace ember
 				_start = _end = -1.0;
 			}
 
+			// Start and Stop read the time from the app's TimeSystem.
 			void Start();
 
 			void Stop();
+
+			// With an explicit time in seconds, so no running EmberApp is needed (for tests).
+			void Start( F64 now );
+
+			void Stop( F64 now );
 		};
 	} // namespace core
 } // namespace ember

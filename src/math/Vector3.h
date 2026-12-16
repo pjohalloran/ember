@@ -17,6 +17,8 @@ namespace ember
 {
 	namespace math
 	{
+		class Random;
+
 		using namespace ember::core;
 
 		class Point3;
@@ -394,6 +396,11 @@ namespace ember
 		 *                  in.
 		 */
 		Vector3 &RandomVector3( const Vector3 &min, const Vector3 &max, Vector3 &outVec );
+
+		/*
+		 * As above, but draws the numbers from the given Random (for repeatable results, for example in tests).
+		 */
+		Vector3 &RandomVector3( const Vector3 &min, const Vector3 &max, Vector3 &outVec, Random &rng );
 	} // namespace math
 } // namespace ember
 #endif

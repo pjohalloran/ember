@@ -17,23 +17,33 @@ namespace ember
 	{
 		void EmberTimer::Start()
 		{
+			Start( Application->Time()->GetCurrentTime() );
+		}
+
+		void EmberTimer::Stop()
+		{
+			Stop( Application->Time()->GetCurrentTime() );
+		}
+
+		void EmberTimer::Start( F64 now )
+		{
 			if ( _running )
 			{
 				return;
 			}
 
-			_start = Application->Time()->GetCurrentTime();
+			_start = now;
 			_running = true;
 		}
 
-		void EmberTimer::Stop()
+		void EmberTimer::Stop( F64 now )
 		{
 			if ( !_running )
 			{
 				return;
 			}
 
-			_end = Application->Time()->GetCurrentTime();
+			_end = now;
 			_running = false;
 		}
 	} // namespace core

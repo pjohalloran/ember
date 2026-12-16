@@ -9,6 +9,7 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include "math/Point3.h"
+#include "math/Random.h"
 #include "math/Vector3.h"
 #include "math/Vector4.h"
 
@@ -130,4 +131,22 @@ TEST_CASE( "Vector3 global axis vectors", "[math][vector3]" )
 	REQUIRE( ZAxis == Vector3( 0.0f, 0.0f, 1.0f ) );
 }
 
-// RandomVector3 reads the global Application pointer for its RNG, so it cannot be tested without an EmberApp.
+
+TEST_CASE( "RandomVector3 stays inside its bounds and repeats for the same seed", "[math][vector3][random]" )
+{
+	const Vector3 lo( -1.0f, -2.0f, -3.0f );
+	const Vector3 hi( 1.0f, 2.0f, 3.0f );
+	Random rng( 7 );
+	Random same( 7 );
+	for ( int i = 0; i < 100; ++i )
+	{
+		Vector3 out;
+		Vector3 again;
+		RandomVector3( lo, hi, out, rng );
+		RandomVector3( lo, hi, again, same );
+		REQUIRE( ( out.X() >= lo.X() && out.X() <= hi.X() ) );
+		REQUIRE( ( out.Y() >= lo.Y() && out.Y() <= hi.Y() ) );
+		REQUIRE( ( out.Z() >= lo.Z() && out.Z() <= hi.Z() ) );
+		REQUIRE( out == again );
+	}
+}

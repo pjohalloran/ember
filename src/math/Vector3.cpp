@@ -84,12 +84,17 @@ namespace ember
 			return outVec;
 		}
 
+		Vector3 &RandomVector3( const Vector3 &min, const Vector3 &max, Vector3 &outVec, Random &rng )
+		{
+			outVec.SetX( rng.Range( min.X(), max.X() ) );
+			outVec.SetY( rng.Range( min.Y(), max.Y() ) );
+			outVec.SetZ( rng.Range( min.Z(), max.Z() ) );
+			return outVec;
+		}
+
 		Vector3 &RandomVector3( const Vector3 &min, const Vector3 &max, Vector3 &outVec )
 		{
-			outVec.SetX( Application->RNG()->Range( min.X(), max.X() ) );
-			outVec.SetY( Application->RNG()->Range( min.Y(), max.Y() ) );
-			outVec.SetZ( Application->RNG()->Range( min.Z(), max.Z() ) );
-			return outVec;
+			return RandomVector3( min, max, outVec, *Application->RNG() );
 		}
 	} // namespace math
 } // namespace ember

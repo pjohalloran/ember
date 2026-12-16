@@ -16,7 +16,11 @@ namespace ember
 		using namespace ember::core;
 		using namespace ember::app;
 
-		Event::Event( StringHash id, U32 argCount ) : Id( id ), ArgCount( argCount ), Timestamp( 0.0 )
+		Event::Event( StringHash id, U32 argCount ) : Event( id, argCount, Application->Time()->TimeSinceAppStart() )
+		{
+		}
+
+		Event::Event( StringHash id, U32 argCount, F64 timestamp ) : Id( id ), ArgCount( argCount ), Timestamp( timestamp )
 		{
 			DCHECK_LE_F( argCount, MaxArgs, "An event can only have maximum %i args", MaxArgs );
 
@@ -24,8 +28,6 @@ namespace ember
 			{
 				Data[i].Clear();
 			}
-
-			Timestamp = Application->Time()->TimeSinceAppStart();
 		}
 
 		Event::Event( const Event &rhs ) : Id( rhs.Id ), ArgCount( rhs.ArgCount ), Timestamp( rhs.Timestamp )
