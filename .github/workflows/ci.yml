@@ -33,7 +33,7 @@ jobs:
       VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}/.vcpkg-cache
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # The presets read VCPKG_ROOT, and ember's builtin-baseline needs a full (not shallow) vcpkg clone.
       - name: Clone vcpkg
@@ -63,7 +63,7 @@ jobs:
         run: brew install ninja pkgconf
 
       - name: Cache vcpkg binary packages
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ${{ env.VCPKG_DEFAULT_BINARY_CACHE }}
           key: vcpkg-${{ matrix.os }}-${{ hashFiles('vcpkg.json') }}
