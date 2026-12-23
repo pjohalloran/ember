@@ -12,29 +12,33 @@
 namespace ember
 {
 	using namespace ember::core;
-	
+
 	namespace app
 	{
 		class ProfilerSystem : public AbstractSystem
 		{
 			private:
-			
-				static const char *Name;
-				Remotery *_remotery;
-				
+			static const char *Name;
+
 			public:
-				ProfilerSystem( I32 initPriority, I32 updatePriority ) : AbstractSystem( initPriority, updatePriority ), _remotery( nullptr ) { }
-				virtual ~ProfilerSystem() { }
-				
-				virtual bool VInitialize( int argc, char **argv );
-				
-				virtual bool VShutdown();
-				
-				virtual void VUpdate() {}
-				
-				virtual const char *VGetSystemName();
+			ProfilerSystem( I32 initPriority, I32 updatePriority ) : AbstractSystem( initPriority, updatePriority )
+			{
+			}
+			virtual ~ProfilerSystem()
+			{
+			}
+
+			virtual bool VInitialize( int argc, char **argv );
+
+			virtual bool VShutdown();
+
+			virtual void VUpdate()
+			{
+			}
+
+			virtual const char *VGetSystemName();
 		};
-	}
-}
+	} // namespace app
+} // namespace ember
 
 #endif

@@ -1,0 +1,33 @@
+{
+  "vendor": { "ember": { "comment": "Copy to CMakeUserPresets.json (gitignored) and set VCPKG_ROOT to your vcpkg clone. Needed when an IDE does not see VCPKG_ROOT from your shell (CLion started from the macOS Dock, or Visual Studio started before you set VCPKG_ROOT). Keep the preset for your platform and delete the others. Visual Studio's own bundled vcpkg cannot be used: ember needs a full git clone. Add -local variants of the -lean and -strict presets the same way if you want them." } },
+  "version": 6,
+  "cmakeMinimumRequired": { "major": 3, "minor": 25, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "macos-ninja-local",
+      "displayName": "macOS (Ninja, local VCPKG_ROOT)",
+      "inherits": "macos-ninja",
+      "environment": { "VCPKG_ROOT": "/Users/you/vcpkg" }
+    },
+    {
+      "name": "windows-vs-local",
+      "displayName": "Windows (Visual Studio 2022, local VCPKG_ROOT)",
+      "inherits": "windows-vs",
+      "environment": { "VCPKG_ROOT": "C:/Users/you/vcpkg" }
+    },
+    {
+      "name": "linux-ninja-local",
+      "displayName": "Linux (Ninja, local VCPKG_ROOT)",
+      "inherits": "linux-ninja",
+      "environment": { "VCPKG_ROOT": "/home/you/vcpkg" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "macos-ninja-local-debug", "configurePreset": "macos-ninja-local", "configuration": "Debug" },
+    { "name": "macos-ninja-local-release", "configurePreset": "macos-ninja-local", "configuration": "Release" },
+    { "name": "windows-vs-local-debug", "configurePreset": "windows-vs-local", "configuration": "Debug" },
+    { "name": "windows-vs-local-release", "configurePreset": "windows-vs-local", "configuration": "Release" },
+    { "name": "linux-ninja-local-debug", "configurePreset": "linux-ninja-local", "configuration": "Debug" },
+    { "name": "linux-ninja-local-release", "configurePreset": "linux-ninja-local", "configuration": "Release" }
+  ]
+}

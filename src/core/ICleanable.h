@@ -1,6 +1,6 @@
 #pragma once
 #ifndef __EMBER_I_CLEANABLE_H
-#define __EMBER_I_CLEANABLE_H
+#	define __EMBER_I_CLEANABLE_H
 
 /*
  * @file ICleanable.h
@@ -15,16 +15,16 @@ namespace ember
 		class ICleanable
 		{
 			public:
-				virtual ~ICleanable() {};
-				
-				virtual void VClean() = 0;
-				
-				bool IsDirty()
-				{
-					return false;
-				};
+			virtual ~ICleanable() {};
+
+			virtual void VClean() = 0;
+
+			bool IsDirty()
+			{
+				return false;
+			};
 		};
-	}
-}
+	} // namespace core
+} // namespace ember
 
 #endif

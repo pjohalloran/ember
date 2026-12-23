@@ -1,6 +1,6 @@
 #pragma once
 #ifndef __EMBER_MATH_DEFINES_H
-#define __EMBER_MATH_DEFINES_H
+#	define __EMBER_MATH_DEFINES_H
 
 /*
  * @file EmberMathDefines.h
@@ -15,12 +15,11 @@
 //
 
 //
-// Include if you want to have ToString() method on all Math utils for debugging.
+// EMBER_MATH_TO_STRING gives all the Math utils a working ToString() method for debugging.
 // (Otherwise it returns an empty string)
 // Will also include std::string and std::streams.
+// Set by the CMake option EMBER_MATH_TO_STRING (on by default), not in this header.
 //
-#define EMBER_MATH_TO_STRING
-
 //
 // Use Cramer implementation of calculating the inverse of a Matrix.
 // If its off (default) laplaces expansion method is instead used.
@@ -30,25 +29,28 @@
 //
 // Laplace expansion taken from OpenGL Superbible 5th Edition.
 //
-//#define EMBER_MATRIX_USE_CRAMER_INVERSE
+// Set by the CMake option EMBER_MATRIX_USE_CRAMER_INVERSE (off by default), not in this header.
+//
 
 //
 // Defines
 //
 
 // For common std math utils
-#include <cmath>
+#	include <cmath>
 
 // For memset, memcpy
-#include <cstring>
+#	include <cstring>
+
+// For the return type of 'ToString()'
+#	include <string>
 
 // For info in 'ToString()'
-#ifdef EMBER_MATH_TO_STRING
-	#include <string>
-	#include <ostream>
-	#include <sstream>
-#endif
+#	ifdef EMBER_MATH_TO_STRING
+#		include <ostream>
+#		include <sstream>
+#	endif
 
-#include "core/EmberTypes.h"
+#	include "core/EmberTypes.h"
 
 #endif
