@@ -26,13 +26,14 @@ Build presets are named `<preset>-debug` and `<preset>-release` (the Xcode one o
 
 ### Opening in CLion
 CLion reads `CMakePresets.json` and makes one profile per preset (Settings > Build, Execution, Deployment > CMake). Enable `macos-ninja` (or `linux-ninja`).
-- CLion started from the Dock or Spotlight does **not** see `VCPKG_ROOT` from your shell profile, so the configure step fails to find vcpkg. Fix it one of two ways:
-  - Copy `CMakeUserPresets.json.example` to `CMakeUserPresets.json` (gitignored), set your vcpkg path, and enable the `macos-ninja-local` profile. Recommended.
+- CLion's default `Debug` profile ignores the presets. `CMakeLists.txt` then picks up the vcpkg toolchain from `VCPKG_ROOT`, or `~/vcpkg` when that is not set, and builds into `cmake-build-debug/`. A cache from a failed configure keeps no toolchain: use Tools > CMake > Reset Cache and Reload Project. **Not yet verified** in CLion.
+- `Could not find toolchain file /scripts/buildsystems/vcpkg.cmake` means CLion does not see `VCPKG_ROOT`. On macOS, export it in `~/.zshrc` (see `README.md`), quit CLion completely, start it again and reload CMake. If it is still not seen:
+  - Copy `CMakeUserPresets.json.example` to `CMakeUserPresets.json` (gitignored), set your vcpkg path, and enable the `macos-ninja-local` profile.
   - Or start CLion from a terminal where `VCPKG_ROOT` is set, or put `VCPKG_ROOT=<path>` in the profile's Environment field.
 - The first configure installs the vcpkg packages, so it takes a while. Check the CMake tool window for errors.
 - `.idea/` and CLion's default `cmake-build-*` folders are ignored; builds from presets go to `build/<preset>/`.
 - `.clang-tidy` (small bug-finding set, own sources only) is picked up by CLion automatically. Command line: `clang-tidy -p build/macos-ninja <file>`. It has **not been run yet**, so expect to tune noisy checks.
-- Not yet verified from a clean clone.
+- The `macos-ninja` profile with `VCPKG_ROOT` from `~/.zshrc` was verified by the maintainer on a clean checkout on macOS.
 
 ### Visual Studio (Windows) - untested
 Needs Visual Studio 2022 with "Desktop development with C++" and "C++ CMake tools for Windows", plus the "English language pack" component (vcpkg checks for it).

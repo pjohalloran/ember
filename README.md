@@ -12,8 +12,14 @@ ember builds with CMake. Dependencies come from vcpkg (manifest mode, `vcpkg.jso
 
 ### macOS (https://brew.sh)
 - `brew install cmake ninja pkgconf`, and install Xcode from the App Store.
-- CLion or the terminal: `cmake --preset macos-ninja && cmake --build --preset macos-ninja-debug`, then run `build/macos-ninja/bin/Debug/ember-demo`.
-- CLion started from the Dock does not see `VCPKG_ROOT`: copy `CMakeUserPresets.json.example` to `CMakeUserPresets.json` and set the path (details in [`.ai/rules/build-and-test.md`](.ai/rules/build-and-test.md#opening-in-clion)).
+- Terminal: `cmake --preset macos-ninja && cmake --build --preset macos-ninja-debug`, then run `build/macos-ninja/bin/Debug/ember-demo`.
+- CLion: open the folder. The default `Debug` profile works if vcpkg is in `~/vcpkg`, and builds into `cmake-build-debug/`. If it failed to configure before, run Tools > CMake > Reset Cache and Reload Project.
+- CLion with the presets (Settings > Build, Execution, Deployment > CMake, enable the `macos-ninja` Debug profile) builds into `build/macos-ninja/`, like the terminal. These profiles need `VCPKG_ROOT`: add these lines to `~/.zshrc` (use `$HOME`, a quoted `"~"` does not expand), quit CLion completely, start it again and reload the CMake project:
+  ```sh
+  export VCPKG_ROOT="$HOME/vcpkg"
+  export PATH="$VCPKG_ROOT:$PATH"
+  ```
+  `Could not find toolchain file /scripts/buildsystems/vcpkg.cmake` means CLion still does not see it; see [other ways to set it](.ai/rules/build-and-test.md#opening-in-clion).
 - Xcode: `cmake --preset macos-xcode`, then open `build/macos-xcode/ember.xcodeproj`.
 
 ### Windows with Visual Studio (not tested yet)

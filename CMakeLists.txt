@@ -5,6 +5,25 @@
 
 cmake_minimum_required( VERSION 3.25 )
 
+# The presets pass the vcpkg toolchain file. A configure without a preset (CLion's default "Debug"
+# profile, or a plain "cmake -S . -B <dir>") gets it here instead, from VCPKG_ROOT or else ~/vcpkg.
+# It has to be set before project(). A toolchain file given by the caller is left alone.
+if( NOT DEFINED CMAKE_TOOLCHAIN_FILE AND NOT DEFINED ENV{CMAKE_TOOLCHAIN_FILE} )
+	if( DEFINED ENV{VCPKG_ROOT} )
+		file( TO_CMAKE_PATH "$ENV{VCPKG_ROOT}" ember_vcpkg_root )
+	elseif( CMAKE_HOST_WIN32 )
+		file( TO_CMAKE_PATH "$ENV{USERPROFILE}/vcpkg" ember_vcpkg_root )
+	else()
+		set( ember_vcpkg_root "$ENV{HOME}/vcpkg" )
+	endif()
+	if( EXISTS "${ember_vcpkg_root}/scripts/buildsystems/vcpkg.cmake" )
+		set( CMAKE_TOOLCHAIN_FILE "${ember_vcpkg_root}/scripts/buildsystems/vcpkg.cmake" CACHE FILEPATH "vcpkg toolchain file" )
+		message( STATUS "ember: using the vcpkg toolchain in ${ember_vcpkg_root}" )
+	else()
+		message( WARNING "ember: no vcpkg found in '${ember_vcpkg_root}'. Clone it there or set VCPKG_ROOT (see README.md)." )
+	endif()
+endif()
+
 # The profiler option is read before project(): vcpkg runs at project() and, with it off, must
 # skip the "profiler" feature of vcpkg.json (the tracy package), so Tracy is not even installed.
 option( EMBER_ENABLE_PROFILER "Record profiler samples with Tracy (off: the EMBER_PROFILE_ macros are empty and Tracy is not linked)" ON )
