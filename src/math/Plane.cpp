@@ -4,6 +4,8 @@
  * @date 22/12/2016
  */
 
+#include <loguru/loguru.hpp>
+
 #include "Plane.h"
 
 #include "Matrix4.h"
@@ -55,18 +57,33 @@ namespace ember
 		{
 			// We need to calculate the inverse, transpose of the transformation matrix to transform the plane!
 			Matrix4 tmpMat;
-			transformMatrix.Inversed( tmpMat );
+			if ( !transformMatrix.Inversed( tmpMat ) )
+			{
+				LOG_F( WARNING, "Cannot transform a plane with a singular matrix" );
+				outPlane = *this;
+				return;
+			}
 			tmpMat.Transpose();
 
 			// Create a 4 componenet vector from this plane storing the normal in XYZ and the D component in W.
 			Vector4 planeVec4( _normal.X(), _normal.Y(), _normal.Z(), _d );
 
 			// Transform the plane.
-			Vector4 tPlaneVec4 = transformMatrix * planeVec4;
+			Vector4 tPlaneVec4 = tmpMat * planeVec4;
+			Vector3 normal( tPlaneVec4.X(), tPlaneVec4.Y(), tPlaneVec4.Z() );
+			const F32 magnitude = normal.Magnitude();
+			if ( magnitude <= 0.0f || !std::isfinite( magnitude ) || !std::isfinite( tPlaneVec4.W() ) )
+			{
+				LOG_F( WARNING, "Cannot transform a plane to invalid coefficients" );
+				outPlane = *this;
+				return;
+			}
 
 			// Store the result in the output Plane object.
-			outPlane._normal.Set( tPlaneVec4.X(), tPlaneVec4.Y(), tPlaneVec4.Z() );
-			outPlane._d = tPlaneVec4.W();
+			// Vector3 division treats very small divisors as zero; any positive magnitude
+			// is valid here, including normals produced by a large scale.
+			outPlane._normal.Set( normal.X() / magnitude, normal.Y() / magnitude, normal.Z() / magnitude );
+			outPlane._d = tPlaneVec4.W() / magnitude;
 		}
 
 		void Plane::GetNearestPoint( const Point3 &pt, Point3 &nearestPlanePt ) const

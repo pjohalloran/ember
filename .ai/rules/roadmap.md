@@ -18,7 +18,8 @@ Living list of what is done and what is open. Migrated from the former `notes/TO
 - Code style enforced with `.clang-format` and `.editorconfig` (see `build-and-test.md`).
 - Strings: `StringHash` (`core/EmberStringHash.h`), an in-repo 64 bit FNV-1a hash with the `"text"_id` literal.
 - Profiler: Tracy behind the `EMBER_PROFILE_*` macros in `core/EmberProfiler.h` (call sites never use profiler APIs directly). OpenGL GPU zones are off on macOS (Tracy disables them there) and untested on Windows and Linux.
-- Unit tests: Catch2 + CTest, files in `src/<area>/tests/` (see `build-and-test.md`). Covers math, `StringHash`, `EmberVariant`, `EmberTimer`, `Event`, `FileSystem` and `Random`. CI runs them on Linux, Windows and macOS (green as of the Frustrum commit), plus a sanitizer job and a Cramer-inverse job on Linux.
+- Unit tests: Catch2 + CTest, files in `src/<area>/tests/` (see `build-and-test.md`). Covers math, endian conversions, `StringHash`, `EmberVariant`, `EmberTimer`, `Event`, `FileSystem`, `Random` and input listener removal. CI runs them on Linux, Windows and macOS (green as of the Frustrum commit), plus a sanitizer job and a Cramer-inverse job on Linux.
+- Fixed input listener removal, plane transforms, endian swaps and variant string bounds. Variant strings use a 255-byte buffer including the terminator; `SetString()` returns false on invalid input, and string `TryGetValue()` now requires the destination capacity.
 - Decided not to bring over from gameframework: datastructures.
 
 ## Open

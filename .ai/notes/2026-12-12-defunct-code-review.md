@@ -14,7 +14,6 @@ A read-only review for leftovers from the old build and code. It is a **to-do po
    - `Delete` and `DeleteArray` are used only by `EmberApp.cpp`. They still use `throw()` and `NULL`, and nulling the local pointer copy does nothing. Switch them to `noexcept`.
    - The commented boost `SortBy_SharedPtr_Content` and the boost TODO include are dead.
    - `<memory>`, `<new>`, `<cstring>`, `<cstdio>` and `<cstdlib>` look unused.
-3. `src/core/EmberEndianConv.h` is included by nothing. It also has a precedence bug (`value & 0x00FF << 8` should be `( value & 0x00FF ) << 8`). Delete it, or fix it when needed.
 4. `src/math/EmberMath.h` (umbrella header) is included by nothing.
 5. `src/core/ICleanable.h` and `ICleanableObserver.h` are used only by each other.
 6. `src/core/EmberTypes.h` lines 28 to 42: commented-out `DWORD`/`WORD` block.

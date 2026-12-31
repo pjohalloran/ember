@@ -10,91 +10,64 @@
  * Utility functions for endianness conversion.
  */
 
+#	include <bit>
+
 #	include "EmberTypes.h"
 
 namespace ember
 {
 	namespace core
 	{
-		union U32F32
+		inline U16 SwapU16( const U16 value )
 		{
-			U32 m_asU32;
-			F32 m_asF32;
-		};
-
-		union U64F64
-		{
-			U64 m_asU64;
-			F64 m_asF64;
-		};
+			return static_cast<U16>( ( ( value & 0x00FFu ) << 8 ) |
+									 ( ( value & 0xFF00u ) >> 8 ) );
+		}
 
 		inline I16 SwapI16( const I16 value )
 		{
-			return ( ( value & 0x00FF << 8 ) |
-					 ( value & 0xFF00 >> 8 ) );
-		};
-
-		inline U16 SwapU16( const U16 value )
-		{
-			return ( ( value & 0x00FF << 8 ) |
-					 ( value & 0xFF00 >> 8 ) );
-		};
-
-		inline I32 SwapI32( const I32 value )
-		{
-			return ( ( value & 0x000000FF << 8 ) |
-					 ( value & 0x0000FF00 << 8 ) |
-					 ( value & 0x00FF0000 >> 8 ) |
-					 ( value & 0xFF000000 >> 8 ) );
-		};
+			return std::bit_cast<I16>( SwapU16( std::bit_cast<U16>( value ) ) );
+		}
 
 		inline U32 SwapU32( const U32 value )
 		{
-			return ( ( value & 0x000000FF << 8 ) |
-					 ( value & 0x0000FF00 << 8 ) |
-					 ( value & 0x00FF0000 >> 8 ) |
-					 ( value & 0xFF000000 >> 8 ) );
-		};
+			return ( ( value & 0x000000FFu ) << 24 ) |
+				   ( ( value & 0x0000FF00u ) << 8 ) |
+				   ( ( value & 0x00FF0000u ) >> 8 ) |
+				   ( ( value & 0xFF000000u ) >> 24 );
+		}
+
+		inline I32 SwapI32( const I32 value )
+		{
+			return std::bit_cast<I32>( SwapU32( std::bit_cast<U32>( value ) ) );
+		}
 
 		inline U64 SwapU64( const U64 value )
 		{
-			return ( ( value & 0x00000000000000FF << 8 ) |
-					 ( value & 0x000000000000FF00 << 8 ) |
-					 ( value & 0x0000000000FF0000 << 8 ) |
-					 ( value & 0x00000000FF000000 << 8 ) |
-					 ( value & 0x000000FF00000000 >> 8 ) |
-					 ( value & 0x0000FF0000000000 >> 8 ) |
-					 ( value & 0x00FF000000000000 >> 8 ) |
-					 ( value & 0xFF00000000000000 >> 8 ) );
-		};
+			return ( ( value & 0x00000000000000FFull ) << 56 ) |
+				   ( ( value & 0x000000000000FF00ull ) << 40 ) |
+				   ( ( value & 0x0000000000FF0000ull ) << 24 ) |
+				   ( ( value & 0x00000000FF000000ull ) << 8 ) |
+				   ( ( value & 0x000000FF00000000ull ) >> 8 ) |
+				   ( ( value & 0x0000FF0000000000ull ) >> 24 ) |
+				   ( ( value & 0x00FF000000000000ull ) >> 40 ) |
+				   ( ( value & 0xFF00000000000000ull ) >> 56 );
+		}
 
 		inline I64 SwapI64( const I64 value )
 		{
-			return ( ( value & 0x00000000000000FF << 8 ) |
-					 ( value & 0x000000000000FF00 << 8 ) |
-					 ( value & 0x0000000000FF0000 << 8 ) |
-					 ( value & 0x00000000FF000000 << 8 ) |
-					 ( value & 0x000000FF00000000 >> 8 ) |
-					 ( value & 0x0000FF0000000000 >> 8 ) |
-					 ( value & 0x00FF000000000000 >> 8 ) |
-					 ( value & 0xFF00000000000000 >> 8 ) );
-		};
+			return std::bit_cast<I64>( SwapU64( std::bit_cast<U64>( value ) ) );
+		}
 
 		inline F32 SwapF32( const F32 value )
 		{
-			U32F32 u;
-			u.m_asF32 = value;
-			u.m_asU32 = SwapU32( u.m_asU32 );
-			return ( u.m_asF32 );
-		};
+			return std::bit_cast<F32>( SwapU32( std::bit_cast<U32>( value ) ) );
+		}
 
-		inline F64 SwapF64( F64 value )
+		inline F64 SwapF64( const F64 value )
 		{
-			U64F64 u;
-			u.m_asF64 = value;
-			u.m_asU64 = SwapU64( u.m_asU64 );
-			return ( u.m_asF64 );
-		};
+			return std::bit_cast<F64>( SwapU64( std::bit_cast<U64>( value ) ) );
+		}
 	} // namespace core
 } // namespace ember
 

@@ -289,7 +289,13 @@ namespace ember
 
 			typename eastl::vector<T *>::iterator it;
 			it = eastl::remove( container.begin(), container.end(), listener );
-			return it != container.end();
+			if ( it == container.end() )
+			{
+				return false;
+			}
+
+			container.erase( it, container.end() );
+			return true;
 		}
 
 		bool InputSystem::Add( IKeyboardListener *listener )
