@@ -41,7 +41,7 @@ namespace ember
 		{
 			F32 r = static_cast<F32>( Value() );
 			F32 divisor = static_cast<F32>( 0xffffffff );
-			return ( r / divisor ) + 0.5f;
+			return r / divisor;
 		}
 
 		U32 Random::Range( U32 min, U32 max )

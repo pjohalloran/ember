@@ -180,11 +180,9 @@ TEST_CASE( "Random Range draws from one engine, so quick calls do not repeat", "
 	REQUIRE( same < 5 );
 }
 
-// Known issue (roadmap.md): ValueF32() adds 0.5f, so it returns 0.5 to 1.5. When the intended range is
-// decided and fixed, remove [!shouldfail] (Catch2 then fails this test while the bug is still there).
-TEST_CASE( "Random ValueF32 is in 0 to 1", "[math][random][!shouldfail]" )
+TEST_CASE( "Random ValueF32 is in 0 to 1", "[math][random]" )
 {
-	Random rng;
+	Random rng( 42 );
 	for ( int i = 0; i < 200; ++i )
 	{
 		const F32 v = rng.ValueF32();

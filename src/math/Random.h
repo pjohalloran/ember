@@ -35,6 +35,7 @@ namespace ember
 
 			U32 Value();
 
+			// From 0 to 1, inclusive on both ends.
 			F32 ValueF32();
 
 			// Inclusive on both ends. min must not be greater than max.

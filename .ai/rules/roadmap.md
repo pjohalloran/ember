@@ -14,6 +14,7 @@ Read before large work. Update affected status in the same change. Mark unbuilt 
 - String hashing, variants, timers, working-directory paths and Tracy through `EMBER_PROFILE_*`.
 - Catch2 tests cover math, endian conversions, hashing, variants, timers, events, filesystem, randomness and input listener removal. Results and platform/CI verification details live in [build-and-test.md](build-and-test.md#verification).
 - Fixed listener removal, plane transforms, endian swaps and variant string bounds. Variant strings hold 254 characters plus a terminator; `SetString()` reports failure and string `TryGetValue()` requires destination capacity.
+- `Random::ValueF32()` returns 0–1 inclusive; its range regression test is no longer marked as an expected failure.
 
 ## Open
 
@@ -28,7 +29,6 @@ Read before large work. Update affected status in the same change. Mark unbuilt 
 
 - `BuildOrthographic()` maps `zMin` to -1 and `zMax` to +1, opposite OpenGL's `glOrtho` depth direction; intended convention is undecided.
 - `Matrix4()` defaults to zeros rather than identity; intentionality is undecided.
-- `Random::ValueF32()` adds `0.5f`, producing roughly 0.5–1.5. Decide the intended range before changing it; its test is marked `[!shouldfail]`.
 
 ## Web support: undecided
 
