@@ -1,26 +1,26 @@
-# Linux and Windows virtual machines on a Mac
+# Linux and Windows VMs on a Mac
 
-CI (`.github/workflows/ci.yml`) already builds ember on x64 Linux, Windows and macOS for every push and pull request. Use a VM only to debug a failure interactively. Both VMs below are ARM64 on Apple Silicon with weak GPU support: fine for building and running tests, not for judging rendering. Real rendering checks need native hardware.
+CI already covers builds/tests on Linux, Windows and macOS. These optional, manually configured VM workflows are **untested**; use them for interactive diagnostics, not rendering verification. On Apple Silicon they use ARM64, while recorded Windows/Linux CI uses x64, so failures may differ. Check rendering on native hardware.
 
-Nothing here is scripted on purpose: a VM is built once and kept.
+Keep an independent checkout and build directory inside each VM; never reuse macOS build output.
 
-## Linux: Lima (Ubuntu)
-```bash
+## Linux: Lima/Ubuntu
+
+```sh
 brew install lima
-limactl start template://ubuntu    # a couple of minutes
+limactl start template://ubuntu
 limactl shell ubuntu
 ```
-Lima mounts your home folder read-only by default. For ember, either clone the repo inside the VM, or edit the instance (`limactl edit ubuntu`) to make the ember folder writable. Do not build into the macOS-mounted `build/` folder: use a separate clone inside the VM.
 
-Inside the VM, follow `.ai/rules/build-and-test.md` ("Linux"): run `scripts/unix/setup.sh`, set `VCPKG_ROOT`, then `scripts/unix/build.sh linux-ninja`. Ubuntu 22.04 ships a CMake that is too old (3.22), so use the `ubuntu` template's current LTS or install a newer CMake.
+Clone ember inside the VM, run `scripts/unix/setup.sh`, set `VCPKG_ROOT`, then `scripts/unix/test.sh linux-ninja debug`. Follow the [build guide](../.ai/rules/build-and-test.md#windows-and-linux) for packages/CMake requirements.
 
-CLion can use the VM as a remote toolchain over SSH (Settings > Build, Execution, Deployment > Toolchains > Remote Host). Lima prints the SSH config path with `limactl list --format '{{.SSHConfigFile}}'`.
+Optional CLion remote toolchain: Settings > Build, Execution, Deployment > Toolchains > Remote Host. Obtain Lima's SSH configuration with `limactl list --format '{{.SSHConfigFile}}'`.
 
-## Windows: UTM (Windows 11 ARM)
-1. `brew install --cask utm`.
-2. Download the Windows 11 ARM64 ISO from Microsoft (manual download and license acceptance; it cannot be automated).
-3. In UTM: Create a New Virtual Machine > Virtualize > Windows, pick the ISO, tick the option to install the Windows guest tools and drivers, then follow the wizard (suggested: 4+ cores, 8+ GB RAM, 80+ GB disk).
-4. Install Visual Studio 2022 Community with "Desktop development with C++", "C++ CMake tools for Windows" and the English language pack, plus Git.
-5. Clone vcpkg in full (not shallow) and set `VCPKG_ROOT` as a user environment variable. Clone ember inside the VM and follow the "Visual Studio (Windows)" section of `.ai/rules/build-and-test.md` (`scripts\windows\vs.bat`).
+## Windows: UTM/Windows 11 ARM
 
-On an ARM PC the `windows-vs` preset builds ARM64, while CI builds x64, so a failure that only shows in CI may not reproduce in the VM.
+1. Install UTM: `brew install --cask utm`; obtain the Windows 11 ARM64 ISO manually from Microsoft.
+2. Create a virtualized Windows VM from the ISO, with guest tools/drivers. Suggested resources: 4+ cores, 8+ GB RAM, 80+ GB disk.
+3. Install Git and the Visual Studio 2022 components in the [build guide](../.ai/rules/build-and-test.md#windows-and-linux).
+4. Clone ember inside the VM. Run `scripts\windows\setup.bat`, persist its `VCPKG_ROOT` setting, restart the terminal/IDE, then use `scripts\windows\vs.bat`.
+
+The `windows-vs` preset targets ARM64 on this guest; that configuration remains **untested**.

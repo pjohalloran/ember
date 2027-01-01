@@ -11,7 +11,3 @@ Optional to-do pool, not rules or confirmed defects. The original review was rea
 - `ScriptingSystem.cpp`: null check after throwing `new`; early failure paths use `printf`.
 - `RELEASE` has no readers. Matrix4 retains two inverse implementations; the optional Cramer version is now exercised by CI, so it is not dead code.
 - `.gitignore`: reassess legacy entries such as `*.a` before removing them.
-
-## Documentation follow-up
-
-README's Windows/Linux "not tested" wording predates CI verification. Distinguish CI builds/tests from untested interactive demos; current recorded status is in [build-and-test.md](../rules/build-and-test.md#verification).

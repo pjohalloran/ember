@@ -1,6 +1,6 @@
 @AGENTS.md
 
-Claude Code only: the shared rules below are imported so they load automatically. `AGENTS.md` stays the source of truth; edit rules in `.ai/rules/`, not here.
+Claude Code imports the shared rules below. Edit `.ai/rules/`; `AGENTS.md` remains the entry point.
 
 @.ai/rules/00-overview.md
 @.ai/rules/roadmap.md
