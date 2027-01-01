@@ -165,18 +165,18 @@ TEST_CASE( "EmberVariant string reads respect destination capacity", "[core][var
 {
 	EmberVariant v;
 	REQUIRE( v.SetString( "hello" ) );
-	char small[5] = "kept";
-	REQUIRE_FALSE( v.TryGetValue( small, sizeof( small ) ) );
-	REQUIRE( strcmp( small, "kept" ) == 0 );
-	REQUIRE_FALSE( v.TryGetValue( small, 0 ) );
+	char smallBuffer[5] = "kept";
+	REQUIRE_FALSE( v.TryGetValue( smallBuffer, sizeof( smallBuffer ) ) );
+	REQUIRE( strcmp( smallBuffer, "kept" ) == 0 );
+	REQUIRE_FALSE( v.TryGetValue( smallBuffer, 0 ) );
 	REQUIRE_FALSE( v.TryGetValue( nullptr, 6 ) );
 	char exact[6];
 	REQUIRE( v.TryGetValue( exact, sizeof( exact ) ) );
 	REQUIRE( strcmp( exact, "hello" ) == 0 );
 
 	v.SetI32( 17 );
-	REQUIRE_FALSE( v.TryGetValue( small, sizeof( small ) ) );
-	REQUIRE( strcmp( small, "kept" ) == 0 );
+	REQUIRE_FALSE( v.TryGetValue( smallBuffer, sizeof( smallBuffer ) ) );
+	REQUIRE( strcmp( smallBuffer, "kept" ) == 0 );
 
 	// Public storage may be malformed; reading it must still stay within its bounds.
 	v.type = EmberVariant::TypeString;

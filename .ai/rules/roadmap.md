@@ -16,6 +16,7 @@ Read before large work. Update affected status in the same change. Mark unbuilt 
 - Fixed listener removal, plane transforms, endian swaps and variant string bounds. Variant strings hold 254 characters plus a terminator; `SetString()` reports failure and string `TryGetValue()` requires destination capacity.
 - `Random::ValueF32()` returns 0–1 inclusive; its range regression test is no longer marked as an expected failure.
 - Fixed hour/angle conversion macros and `TWO_PI` expression precedence. `Matrix4()` now defaults to identity; `Matrix4( 0.0f )` and `Zero()` provide zero matrices.
+- Renamed a test buffer that collided with Windows' `small` macro, and matched EASTL allocation hooks to its `delete[]` deallocation after CI sanitizer failures.
 
 ## Open
 

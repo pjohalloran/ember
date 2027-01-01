@@ -6,14 +6,16 @@
  * File with simple allocator defines, required to link with and use EASTL.
  */
 
-#include <cstdlib>
+#include <cstddef>
+#include <new>
 
-void *operator new[]( size_t size, const char * /*pName*/, int /*flags*/, unsigned /*debugFlags*/, const char * /*file*/, int /*line*/ )
+// EASTL releases these blocks with delete[], so use the matching array allocator.
+void *operator new[]( std::size_t size, const char * /*pName*/, int /*flags*/, unsigned /*debugFlags*/, const char * /*file*/, int /*line*/ )
 {
-	return malloc( size );
+	return ::operator new[]( size );
 }
 
-void *operator new[]( size_t size, size_t /*alignment*/, size_t /*alignmentOffset*/, const char * /*pName*/, int /*flags*/, unsigned /*debugFlags*/, const char * /*file*/, int /*line*/ )
+void *operator new[]( std::size_t size, std::size_t /*alignment*/, std::size_t /*alignmentOffset*/, const char * /*pName*/, int /*flags*/, unsigned /*debugFlags*/, const char * /*file*/, int /*line*/ )
 {
-	return malloc( size );
+	return ::operator new[]( size );
 }

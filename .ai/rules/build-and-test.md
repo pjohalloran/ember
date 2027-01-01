@@ -78,8 +78,10 @@ Use a native Tracy viewer matching the client version in [dependencies.md](depen
 
 Recorded results, not a claim about the latest push:
 
-- macOS Ninja demo built/run by the maintainer; Xcode built. Latest local Debug and Release tests: 95/95 each on 2026-12-23.
+- macOS Ninja demo built/run by the maintainer; Xcode built. After the math and allocation fixes, local Debug, Release and ASan/UBSan tests passed 99/99 each; the sanitizer run explicitly enabled `alloc_dealloc_mismatch=1`.
 - Windows x64 and Linux GCC built/tested in CI; interactive demos have **not been run by hand** there.
+- Inspected CI run [53148259135](https://github.com/pjohalloran/ember/actions/runs/53148259135) at `76c0a7f` (2027-01-01): Windows Debug/Release failed on the `small` macro collision; Linux Sanitize failed three input tests on an EASTL malloc/delete[] mismatch. The other five jobs passed. Local fixes still require Windows/Linux CI verification.
+- The renamed variant test buffer also passed a local syntax check with Windows' `small` macro defined; this is not an MSVC build.
 - macOS/Linux ASan+UBSan presets previously passed locally/in CI respectively. Linux CI also exercises the optional Cramer inverse. CI uploads JUnit XML; see [ci.yml](../../.github/workflows/ci.yml).
 - Strict/lean builds were verified only on macOS. Broader GCC/MSVC warning cleanliness is **untested**.
 - Unix helper scripts were exercised on macOS Ninja; Xcode opening, cache-deletion prompts, Windows scripts and manual Linux script use remain **untested**. The CLI format script was only checked to fail cleanly without clang-format.

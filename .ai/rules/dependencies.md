@@ -5,7 +5,7 @@ Packages come from the pinned `vcpkg.json` baseline. Build instructions: [build-
 | Package | Use and integration |
 |---|---|
 | `glfw3` | Window, input and OpenGL context |
-| `eastl` | Containers/algorithms via `<EASTL/...>`; allocator hooks in `core/ember_eastl_memory.cpp` |
+| `eastl` | Containers/algorithms via `<EASTL/...>`; hooks in `core/ember_eastl_memory.cpp` use global `new[]` to match EASTL's `delete[]` |
 | `loguru` | `LOG_F`/`DLOG_F` and checks; linked library, never define `LOGURU_IMPLEMENTATION` |
 | `sol2`, `lua` | Scripting via `<sol/sol.hpp>`; documented baseline versions are sol2 3.5.0/Lua 5.5.1, checked with a small compatibility program, not real engine scripts |
 | `tracy` | Client 0.15.0 via the default `profiler` manifest feature; `Tracy::TracyClient` only when `EMBER_ENABLE_PROFILER` is on |
