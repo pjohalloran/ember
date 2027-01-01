@@ -1,6 +1,6 @@
 # Linux and Windows VMs on a Mac
 
-CI already covers builds/tests on Linux, Windows and macOS. These optional, manually configured VM workflows are **untested**; use them for interactive diagnostics, not rendering verification. On Apple Silicon they use ARM64, while recorded Windows/Linux CI uses x64, so failures may differ. Check rendering on native hardware.
+CI covers builds/tests on Linux, Windows and macOS. These optional, manually configured VM workflows are **untested**; use them for interactive diagnostics, not rendering verification. On Apple Silicon they use ARM64, while Windows/Linux CI uses x64, so failures may differ. Check rendering on native hardware.
 
 Keep an independent checkout and build directory inside each VM; never reuse macOS build output.
 

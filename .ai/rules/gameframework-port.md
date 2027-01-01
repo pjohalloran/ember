@@ -15,4 +15,4 @@ Old tests live in `gameframework/src/unittests/` as CxxTest suites. Read each as
 | GameLog, GameOptions, GameException, GameMain, SystemCheck | Only when an ember equivalent exists; no exception types |
 | StackAllocator | When memory is ported |
 
-Circle has no ember type yet. Fine-grained operator tests were grouped into fewer cases; old Frustrum tests were mostly stubs. Test registration: [build-and-test.md](build-and-test.md#tests).
+Circle has no ember type yet. Check existing ember coverage before porting additional cases. Test registration: [build-and-test.md](build-and-test.md#tests).

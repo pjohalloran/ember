@@ -6,7 +6,7 @@ Match the surrounding code and format only task files. `.clang-format` and `.edi
 
 - C++20; no C++23 features. Prefer a simple subset; don't add coroutines, concepts or ranges unless asked.
 - No exceptions or RTTI: no `throw`, `try`, `catch`, `dynamic_cast` or `typeid`. CMake currently does not enforce this with compiler flags. Use `noexcept`, not legacy `throw()`.
-- Desktop platform branches use `_WINDOWS`/`TARGET_OS_MAC`/`__linux__` in `core/EmberPlatform.h`. Verification status: [build-and-test.md](build-and-test.md#verification).
+- Desktop platform branches use `_WINDOWS`/`TARGET_OS_MAC`/`__linux__` in `core/EmberPlatform.h`. Validation guidance: [build-and-test.md](build-and-test.md#validation).
 - Prefer plain structs, arrays and shallow hierarchies. Keep small fixed-size data off the heap.
 - Use `core/EmberTypes.h`'s `I8 U8 I16 U16 I32 U32 I64 U64 F32 F64`. Use `int`/`char **` only where standard signatures such as `main` require them.
 - `I64`/`U64` must remain `long long`/`unsigned long long`; `long` truncates on Windows. Print with `%lld`/`%llu`; ask before changing these types.

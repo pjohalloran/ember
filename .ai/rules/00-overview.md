@@ -1,6 +1,6 @@
 # ember: overview and layout
 
-ember is a hobby desktop C++20 game engine, rewritten from `gameframework`. Simplicity and understanding matter more than features. Read [roadmap.md](roadmap.md) for goals, status and open work.
+ember is a hobby desktop C++20 game engine. Simplicity and understanding matter more than features. Read [roadmap.md](roadmap.md) for goals, status and open work.
 
 ## Layout
 

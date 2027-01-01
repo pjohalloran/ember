@@ -1,6 +1,6 @@
-# Cleanup candidates (reviewed 2026-12-12)
+# Cleanup candidates
 
-Optional to-do pool, not rules or confirmed defects. The original review was read-only, with no build. Recheck users/platform behavior before removing anything; delete resolved entries.
+Optional to-do pool, not rules or confirmed defects. Recheck users/platform behavior before removing anything; delete resolved entries.
 
 ## Code to investigate
 
@@ -9,5 +9,5 @@ Optional to-do pool, not rules or confirmed defects. The original review was rea
 - `math/EmberMath.h`: unused umbrella header. `ICleanable`/`ICleanableObserver`: only reference each other.
 - `core/EmberTypes.h`: commented `DWORD`/`WORD`; `WindowSystem.cpp`: commented fullscreen creation; other stray `};`/`NULL` occurrences.
 - `ScriptingSystem.cpp`: null check after throwing `new`; early failure paths use `printf`.
-- `RELEASE` has no readers. Matrix4 retains two inverse implementations; the optional Cramer version is now exercised by CI, so it is not dead code.
+- `RELEASE` has no readers. Matrix4 retains two inverse implementations; CI exercises the optional Cramer version.
 - `.gitignore`: reassess legacy entries such as `*.a` before removing them.

@@ -1,6 +1,6 @@
 # ember
 
-A hobby desktop C++20 game engine with GLFW, OpenGL 4.1 core and a small math/system layer. See the [roadmap](.ai/rules/roadmap.md) for implemented and planned features.
+A hobby desktop C++20 game engine with GLFW, OpenGL 4.1 core and a small math/system layer. See the [roadmap](.ai/rules/roadmap.md) for goals and open work.
 
 ## Build
 
@@ -29,7 +29,7 @@ build/macos-ninja/bin/Debug/ember-demo
 
 Substitute `linux-ninja` or `windows-vs` on those platforms; the Windows executable ends in `.exe`. Build/test presets append `-debug` or `-release` (Xcode has only Debug). Helpers `scripts/unix/run.sh` and `scripts\windows\run.bat` build and launch the demo.
 
-The demo requires a desktop session and an OpenGL 4.1 driver. Recorded Windows x64/Linux CI builds and tests passed; interactive demos there and Windows ARM64 remain **untested**. Full commands, script options and verification history: [build guide](.ai/rules/build-and-test.md).
+The demo requires a desktop session and an OpenGL 4.1 driver. Windows/Linux interactive demos and Windows ARM64 are **untested**. Full commands, script options and validation guidance: [build guide](.ai/rules/build-and-test.md).
 
 ## IDEs
 

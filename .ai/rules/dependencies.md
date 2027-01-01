@@ -7,7 +7,7 @@ Packages come from the pinned `vcpkg.json` baseline. Build instructions: [build-
 | `glfw3` | Window, input and OpenGL context |
 | `eastl` | Containers/algorithms via `<EASTL/...>`; hooks in `core/ember_eastl_memory.cpp` use global `new[]` to match EASTL's `delete[]` |
 | `loguru` | `LOG_F`/`DLOG_F` and checks; linked library, never define `LOGURU_IMPLEMENTATION` |
-| `sol2`, `lua` | Scripting via `<sol/sol.hpp>`; documented baseline versions are sol2 3.5.0/Lua 5.5.1, checked with a small compatibility program, not real engine scripts |
+| `sol2`, `lua` | Scripting via `<sol/sol.hpp>`; baseline versions are sol2 3.5.0/Lua 5.5.1; real engine-script compatibility is **untested** |
 | `tracy` | Client 0.15.0 via the default `profiler` manifest feature; `Tracy::TracyClient` only when `EMBER_ENABLE_PROFILER` is on |
 | `glad` | Loader 0.1.36, feature `gl-api-41`, target `glad::glad`; see [opengl-loader.md](opengl-loader.md) |
 | `catch2` | v3 via manifest feature `tests`; `Catch2::Catch2WithMain` links only to `ember-tests` |

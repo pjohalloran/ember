@@ -25,19 +25,19 @@ Output: `build/<preset>/bin/<Config>/` and `lib/<Config>/`. Compile commands are
 
 ## Opening in CLion
 
-Enable `macos-ninja` or `linux-ninja` under Settings > Build, Execution, Deployment > CMake. The macOS preset workflow was verified with `VCPKG_ROOT` from `~/.zshrc`.
+Enable `macos-ninja` or `linux-ninja` under Settings > Build, Execution, Deployment > CMake.
 
 - `/scripts/buildsystems/vcpkg.cmake` not found: the IDE cannot see `VCPKG_ROOT`. Set it in the profile environment, launch CLion from a configured shell, or restart CLion after exporting it. Alternatively use the appropriate `-local` preset from `CMakeUserPresets.json.example` with a machine-specific path.
 - Without a preset, root CMake attempts `VCPKG_ROOT`, then `~/vcpkg` (`%USERPROFILE%/vcpkg` on Windows), unless the caller supplied a toolchain. The default Debug profile uses `cmake-build-debug/`; this fallback is **untested in CLion**. Reset Cache and Reload Project after a failed configure retained a bad cache.
-- `.clang-tidy` supplies a small bug-finding set. CLI form: `clang-tidy -p build/macos-ninja <file>`; a full command-line tidy pass has not been verified.
+- `.clang-tidy` supplies a small bug-finding set. CLI form: `clang-tidy -p build/macos-ninja <file>`; full command-line tidy coverage is **untested**.
 
 ## Windows and Linux
 
 Windows needs Visual Studio 2022 with Desktop development with C++, C++ CMake tools and the English language pack. Use Open Folder with `windows-vs`, or `scripts\windows\vs.bat` and `build\windows-vs\ember.sln`; choose `ember-demo` as startup target. Set `VCPKG_ROOT` before starting the IDE, or use `windows-vs-local`. The bundled vcpkg is not a suitable full clone.
 
-The default Windows vcpkg triplets are dynamic: CMake copies DLLs beside the executable. Build through CMake if a copied executable cannot find glfw. ARM64 is offered by the generator but **untested**; recorded CI was x64.
+The default Windows vcpkg triplets are dynamic: CMake copies DLLs beside the executable. Build through CMake if a copied executable cannot find glfw. ARM64 is offered by the generator but **untested**; CI targets x64.
 
-Linux needs GCC 11+ or Clang 14+, Ninja and X11/Wayland/OpenGL development packages. Exact package checks and Debian/Fedora/Arch guidance are in [setup.sh](../../scripts/unix/setup.sh); the [CI workflow](../../.github/workflows/ci.yml) records Ubuntu packages. The exact minimum package set is undetermined. Ubuntu 22.04's default CMake is too old. The demo needs a desktop session and working OpenGL 4.1.
+Linux needs GCC 11+ or Clang 14+, Ninja and X11/Wayland/OpenGL development packages. Exact package checks and Debian/Fedora/Arch guidance are in [setup.sh](../../scripts/unix/setup.sh); the [CI workflow](../../.github/workflows/ci.yml) lists Ubuntu packages. The exact minimum package set is undetermined. Ubuntu 22.04's default CMake is too old. The demo needs a desktop session and working OpenGL 4.1.
 
 ## Helper scripts
 
@@ -74,14 +74,13 @@ Catch2 v3 tests live in `src/<area>/tests/`, link only to `ember-tests`, and reg
 
 Use a native Tracy viewer matching the client version in [dependencies.md](dependencies.md). README lists installation options; viewer installation and live CPU/GPU capture are **untested**. The app listens for the viewer when profiling is enabled. GPU zones are disabled on macOS and untested on Windows/Linux. API rules live in the dependency guide.
 
-## Verification
+## Validation
 
-Recorded results, not a claim about the latest push:
+CI builds/tests macOS, Windows x64 and Linux, including Linux sanitizer and Cramer-inverse jobs, and uploads JUnit XML. See [ci.yml](../../.github/workflows/ci.yml) and inspect live runs with `gh` when needed.
 
-- macOS Ninja demo built/run by the maintainer; Xcode built. After the math and allocation fixes, local Debug, Release and ASan/UBSan tests passed 99/99 each; the sanitizer run explicitly enabled `alloc_dealloc_mismatch=1`.
-- Windows x64 and Linux GCC built/tested in CI; interactive demos have **not been run by hand** there.
-- Inspected CI run [53148259135](https://github.com/pjohalloran/ember/actions/runs/53148259135) at `76c0a7f` (2027-01-01): Windows Debug/Release failed on the `small` macro collision; Linux Sanitize failed three input tests on an EASTL malloc/delete[] mismatch. The other five jobs passed. Local fixes still require Windows/Linux CI verification.
-- The renamed variant test buffer also passed a local syntax check with Windows' `small` macro defined; this is not an MSVC build.
-- macOS/Linux ASan+UBSan presets previously passed locally/in CI respectively. Linux CI also exercises the optional Cramer inverse. CI uploads JUnit XML; see [ci.yml](../../.github/workflows/ci.yml).
-- Strict/lean builds were verified only on macOS. Broader GCC/MSVC warning cleanliness is **untested**.
-- Unix helper scripts were exercised on macOS Ninja; Xcode opening, cache-deletion prompts, Windows scripts and manual Linux script use remain **untested**. The CLI format script was only checked to fail cleanly without clang-format.
+- Windows/Linux interactive demos and Windows ARM64 are **untested**.
+- CLion/Visual Studio test UIs and the default CLion toolchain fallback are **untested**.
+- GPU profiling on Windows/Linux, viewer setup and live capture are **untested**.
+- Strict/lean GCC/MSVC warning cleanliness and manual Windows/Linux helper-script behavior are **untested**.
+
+Report validation results in the task response, not in this file.

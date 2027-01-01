@@ -1,6 +1,6 @@
 # Build options and defines
 
-Update this inventory when a define changes. CMake options use `-DNAME=ON|OFF`; [build-and-test.md](build-and-test.md) owns commands and verification status. Exact flags/feature wiring live in the referenced source files.
+Update this inventory when a define changes. CMake options use `-DNAME=ON|OFF`; [build-and-test.md](build-and-test.md) owns commands and validation guidance. Exact flags/feature wiring live in the referenced source files.
 
 ## CMake options
 
@@ -48,4 +48,4 @@ Strict presets enable warnings-as-errors. Lean disables profiler/math strings wh
 | `CMAKE_INTDIR` | Multi-config generator's configuration name |
 | `VCPKG_ROOT` | Environment path, not a preprocessor define; read by presets/toolchain fallback |
 
-Whether to remove `RELEASE` and the legacy GL/platform helpers remains undecided. Other cleanup candidates: [notes](../notes/2026-12-12-defunct-code-review.md).
+Whether to remove `RELEASE` and the legacy GL/platform helpers remains undecided. Other cleanup candidates: [notes](../notes/cleanup-candidates.md).
