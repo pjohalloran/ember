@@ -2,6 +2,8 @@
 
 Read before large work. Update affected status in the same change. Mark unbuilt work **upcoming** and unverified behavior **untested**. Open cleanup candidates live in [../notes/](../notes/), not in the rules.
 
+The private Miro board holds the editable roadmap, task queue, priorities and current task status. This file records current implementation facts, open technical work and constraints; it does not duplicate the Kanban backlog. Broader future goals on the board are **upcoming**, not implemented behavior. Agents and Dot consult both sources; the project manager selects and starts tasks. Follow [workflow.md](workflow.md) for task status, private access, review and handoffs. Keep private Miro URLs out of Markdown and ask the project manager for access details when unknown.
+
 ## Goals
 
 - Desktop macOS, Windows and Linux; simplicity and data-oriented performance.
@@ -23,7 +25,7 @@ Read before large work. Update affected status in the same change. Mark unbuilt 
 
 ## Web support: undecided
 
-No browser port is started. When a decision or change has web implications, tell PJ and offer the web-friendly option. Relevant differences:
+No browser port is started. When a decision or change has web implications, tell the project manager and offer the web-friendly option. Relevant differences:
 
 - OpenGL 4.1/glad versus GLES3/WebGL2 and `#version 300 es` shaders.
 - Blocking loop/frame sleeps versus one iteration per browser callback.

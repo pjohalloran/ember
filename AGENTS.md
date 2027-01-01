@@ -8,6 +8,7 @@ Entry point for all agents. Rules live in `.ai/rules/`; `CLAUDE.md` imports them
 |---|---|
 | [00-overview.md](.ai/rules/00-overview.md) | Layout and architecture |
 | [roadmap.md](.ai/rules/roadmap.md) | Goals, status and known issues |
+| [workflow.md](.ai/rules/workflow.md) | Task selection, Miro status, roles, review and handoffs |
 | [build-and-test.md](.ai/rules/build-and-test.md) | CMake/vcpkg, presets, scripts and tests |
 | [code-style.md](.ai/rules/code-style.md) | C/C++ conventions |
 | [dependencies.md](.ai/rules/dependencies.md) | Libraries and dependency changes |
@@ -19,6 +20,8 @@ Entry point for all agents. Rules live in `.ai/rules/`; `CLAUDE.md` imports them
 | [skills.md](.ai/rules/skills.md) | Skill location, editing and validation |
 
 [Cleanup candidates](.ai/notes/) are optional to-do pools, not rules.
+
+Read [the workflow](.ai/rules/workflow.md) before task work. Agents and Dot consult both the private Miro board and repository Markdown; the project manager selects and starts tasks. Every task needs a Kanban entry. Keep private board URLs out of Markdown; ask the project manager for access details when unknown. Use [the handoff template](.ai/handoffs/TEMPLATE.md) when unfinished work pauses or changes hands.
 
 ## Non-negotiables
 

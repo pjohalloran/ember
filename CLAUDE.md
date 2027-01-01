@@ -4,6 +4,7 @@ Claude Code imports the shared rules below. Edit `.ai/rules/`; `AGENTS.md` remai
 
 @.ai/rules/00-overview.md
 @.ai/rules/roadmap.md
+@.ai/rules/workflow.md
 @.ai/rules/build-and-test.md
 @.ai/rules/code-style.md
 @.ai/rules/dependencies.md

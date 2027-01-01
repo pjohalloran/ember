@@ -16,7 +16,7 @@ ember is a hobby desktop C++20 game engine. Simplicity and understanding matter 
 | `src/ember-demo/` | Interactive demo; opens a GLFW window with an OpenGL 4.1 core context |
 | `src/<area>/tests/` | Catch2 unit tests |
 | `cmake/`, `scripts/`, root build files | [Build and test](build-and-test.md) |
-| `.ai/`, `AGENTS.md`, `CLAUDE.md` | Agent rules and skills; `CLAUDE.md` imports the entry point |
+| `.ai/`, `AGENTS.md`, `CLAUDE.md` | Shared rules, skills and unfinished-work handoffs; `CLAUDE.md` imports the entry point. See [workflow](workflow.md) for coordination and durable decisions |
 
 Generated `build/` output, including the vcpkg install tree, is ignored and must not be committed.
 
