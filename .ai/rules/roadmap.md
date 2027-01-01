@@ -15,6 +15,7 @@ Read before large work. Update affected status in the same change. Mark unbuilt 
 - Catch2 tests cover math, endian conversions, hashing, variants, timers, events, filesystem, randomness and input listener removal. Results and platform/CI verification details live in [build-and-test.md](build-and-test.md#verification).
 - Fixed listener removal, plane transforms, endian swaps and variant string bounds. Variant strings hold 254 characters plus a terminator; `SetString()` reports failure and string `TryGetValue()` requires destination capacity.
 - `Random::ValueF32()` returns 0–1 inclusive; its range regression test is no longer marked as an expected failure.
+- Fixed hour/angle conversion macros and `TWO_PI` expression precedence. `Matrix4()` now defaults to identity; `Matrix4( 0.0f )` and `Zero()` provide zero matrices.
 
 ## Open
 
@@ -28,7 +29,6 @@ Read before large work. Update affected status in the same change. Mark unbuilt 
 ## Known issues and undecided behavior
 
 - `BuildOrthographic()` maps `zMin` to -1 and `zMax` to +1, opposite OpenGL's `glOrtho` depth direction; intended convention is undecided.
-- `Matrix4()` defaults to zeros rather than identity; intentionality is undecided.
 
 ## Web support: undecided
 

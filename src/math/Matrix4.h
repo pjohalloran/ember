@@ -119,6 +119,7 @@ namespace ember
 			F32 Det3x3( const I32 i, const I32 j ) const;
 
 			public:
+			// Defaults to identity. Use Matrix4( 0.0f ) or Zero() for a zero matrix.
 			explicit Matrix4();
 
 			explicit Matrix4( const F32 scaler );

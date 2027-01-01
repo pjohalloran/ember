@@ -28,8 +28,8 @@ Strict presets enable warnings-as-errors. Lean disables profiler/math strings wh
 | `__linux__` | Compiler-defined; selects Linux platform branch |
 | `EMBER_GL_VERSION_MAJOR`, `EMBER_GL_VERSION_MINOR`, `EMBER_GL_CORE_PROFILE` | `core/EmberPlatform.h`: 4, 1, 1; align with [glad](opengl-loader.md) |
 | `GF_CHECK_GL_ERROR`, `GF_CHECK_GL_ERROR_TRC`, `GF_CLEAR_GL_ERROR` | `core/Ember.h`; legacy GL check wrappers, work inside `DEBUG`; no call sites found |
-| `PI`, `TWO_PI`, `PI_DIV_180`, `INV_PI_DIV_180`, `F32_ERROR_DELTA`, `F64_ERROR_DELTA` | `math/EmberMathUtils.h`; `TWO_PI` lacks enclosing parentheses |
-| `DegreesToRadians`, `RadiansToDegrees`, `HoursToDegrees`, `HoursToRadians`, `DegreesToHours`, `RadiansToHours` | Same header; radians conversion yields double. `DegreesToHours` has an unmatched parenthesis: don't use it. |
+| `PI`, `TWO_PI`, `PI_DIV_180`, `INV_PI_DIV_180`, `F32_ERROR_DELTA`, `F64_ERROR_DELTA` | `math/EmberMathUtils.h`; constants and comparison tolerances, with `TWO_PI` parenthesized for compound expressions |
+| `DegreesToRadians`, `RadiansToDegrees`, `HoursToDegrees`, `HoursToRadians`, `DegreesToHours`, `RadiansToHours` | Same header; conversions yield double. One hour is 15 degrees; a full turn is 24 hours. |
 | `STRCPY`, `mmioFOURCC`, `GLFW_FUNC_PRE` | Legacy platform helpers with no users found; retention undecided |
 | `GCC_NEW` | Commented-out platform allocation hook; inactive |
 | `TARGET_OS_IPHONE`, `TARGET_IPHONE_SIMULATOR`, `TARGET_OS_UNIX` | Legacy platform conditionals, outside supported desktop presets |

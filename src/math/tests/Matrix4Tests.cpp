@@ -3,8 +3,8 @@
  * @author PJ O Halloran
  * @date 16/12/2026
  *
- * Tests for Matrix4 (column major), ported from gameframework's Matrix4TestSuite. Only the default
- * Laplace inverse is tested; the Cramer variant (EMBER_MATRIX_USE_CRAMER_INVERSE) is not run by CI.
+ * Tests for Matrix4 (column major), ported from gameframework's Matrix4TestSuite.
+ * CI also runs these tests with EMBER_MATRIX_USE_CRAMER_INVERSE enabled.
  */
 
 #include <catch2/catch_test_macros.hpp>
@@ -46,13 +46,33 @@ TEST_CASE( "Matrix4 identity and zero", "[math][matrix4]" )
 	}
 }
 
-TEST_CASE( "Matrix4 default constructor is all zeros", "[math][matrix4]" )
+TEST_CASE( "Matrix4 default constructor is identity", "[math][matrix4]" )
 {
-	// Note: not the identity. Call LoadIdentity() for that.
 	const Matrix4 m;
+	const Matrix4 valueInitialized{};
 	for ( I32 i = 0; i < 16; ++i )
 	{
-		REQUIRE( m[i] == 0.0f );
+		const F32 expected = i % 5 == 0 ? 1.0f : 0.0f;
+		REQUIRE( m[i] == expected );
+		REQUIRE( valueInitialized[i] == expected );
+	}
+	const Vector4 point( 2.0f, -3.0f, 4.0f, 1.0f );
+	const Vector4 direction( 2.0f, -3.0f, 4.0f, 0.0f );
+	REQUIRE( Near( m * point, point ) );
+	REQUIRE( Near( m * direction, direction ) );
+	const Matrix4 sample = MakeSample();
+	REQUIRE( ( m * sample ) == sample );
+	REQUIRE( ( sample * m ) == sample );
+	REQUIRE( m.Determinant() == 1.0f );
+}
+
+TEST_CASE( "Matrix4 explicit zero construction remains available", "[math][matrix4]" )
+{
+	const Matrix4 zero( 0.0f );
+	for ( I32 i = 0; i < 16; ++i )
+	{
+		REQUIRE( zero[i] == 0.0f );
+		REQUIRE( ZeroMatrix[i] == 0.0f );
 	}
 }
 
