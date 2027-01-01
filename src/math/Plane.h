@@ -112,6 +112,8 @@ namespace ember
 				return ( Distance( sphere.GetCentre() ) - sphere.GetRadius() >= 0.0f );
 			};
 
+			// Uses the inverse transpose and keeps a unit normal. On a singular matrix or
+			// invalid result, both methods return the original plane (in place or in outPlane).
 			Plane &Transform( const Matrix4 &transformMatrix );
 
 			void Transformed( const Matrix4 &transformMatrix, Plane &outPlane ) const;

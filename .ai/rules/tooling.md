@@ -1,25 +1,17 @@
-# Tooling: searching and modifying code
+# Searching and editing
 
-Prefer the CLion MCP server (tools named `mcp__clion__*`) when it is connected. It works only while CLion is running with this project open. If it is not available, fall back to the agent's built-in file tools and `rg`/`git`, and say so in your report.
+Prefer CLion MCP (`mcp__clion__*`) while CLion has this project open. If unavailable, use built-in file tools and `rg`/`git`, and report the fallback. Exclude generated `build/` content from searches.
 
-## Searching
-| Need | Prefer | Fallback |
+| Need | CLion tool | Fallback |
 |---|---|---|
-| Find a class, function or other symbol | `search_symbol` | `rg -n "\bName\b" src --glob '!build/**'` |
-| Find text | `search_text` | `rg -n` |
-| Find a pattern | `search_regex` | `rg -n` |
-| Find a file by name | `search_file` | `rg --files` / `find` |
-| See the tree | `list_directory_tree` | `ls`, `find` |
-| Read a file | `read_file` | built-in read tool |
+| Symbol | `search_symbol` | `rg -n` in `src/` |
+| Text/pattern | `search_text` / `search_regex` | `rg -n` |
+| Filename/tree | `search_file` / `list_directory_tree` | `rg --files` / `find` |
+| Read | `read_file` | Built-in file reader |
 
-- Exclude `build/` from searches (it holds generated files and the vcpkg install tree).
-- Symbol search understands C++ scopes better than text search, so use it to find definitions, overrides (`V*` methods) and users before changing a signature. Confirm with a text search, since macros and `.lua` build files are not symbols.
-
-## Modifying
-- Make small, targeted edits (`apply_patch` or the built-in edit tool). Read the file first and match its style.
-- After editing C/C++ files, run `get_file_problems` on each changed file when CLion is available, and fix problems you introduced.
-- Format with `reformat_file` (CLion) following `code-style.md` and the `style-changes` skill.
-- Renames and signature changes: search for all users first (symbol and text), update every one, and re-run `get_file_problems`. If files are added, removed or moved, update that folder's `CMakeLists.txt` (source lists are explicit) and re-run `cmake --preset`.
-- CLion opens the `CMakePresets.json` presets (use `macos-ninja` or `linux-ninja`). Don't change CLion or toolchain settings unless asked, and run `load_cmake` only when the build files changed.
-- Don't use CLion's terminal or run configurations to build or run things unless asked or clearly needed to verify your change. Report what you ran.
-- Git stays under `git-and-safety.md`. CLion's changelist and git tools follow the same rules: read-only is fine, anything that writes only when explicitly requested.
+- Read before editing; use small patches matching the surrounding style.
+- For renames/signature changes, find symbols and all users; confirm with text search for macros and non-C++ files. Update every caller.
+- Run `get_file_problems` on each changed C/C++ file when CLion is available; fix introduced problems. Format with `reformat_file` through [style-changes](../skills/style-changes/SKILL.md).
+- Added/removed/moved source files require the area's explicit CMake source list to change and a new configure; see [build-and-test.md](build-and-test.md).
+- Don't change IDE/toolchain settings unless asked. Use `load_cmake` only after build-file changes. Use terminal builds; CLion run configurations/terminal need a request or a clear verification need.
+- CLion Git/changelist tools follow [git-and-safety.md](git-and-safety.md).

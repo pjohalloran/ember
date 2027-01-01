@@ -15,14 +15,14 @@
 #	define F64_ERROR_DELTA 0.000001
 #	define F32_ERROR_DELTA 0.000001f
 #	define PI 3.14159265358979323846
-#	define TWO_PI 2.0 * PI
+#	define TWO_PI ( 2.0 * PI )
 #	define PI_DIV_180 0.017453292519943296
 #	define INV_PI_DIV_180 57.2957795130823229
 #	define DegreesToRadians( x ) ( ( x ) * PI_DIV_180 )
 #	define RadiansToDegrees( x ) ( ( x ) * INV_PI_DIV_180 )
-#	define HoursToDegrees( x ) ( ( x ) * ( 1.0 / 15.0 ) )
+#	define HoursToDegrees( x ) ( ( x ) * 15.0 )
 #	define HoursToRadians( x ) DegreesToRadians( HoursToDegrees( x ) )
-#	define DegreesToHours( x ) ((x) * 15.0))
+#	define DegreesToHours( x ) ( ( x ) / 15.0 )
 #	define RadiansToHours( x ) DegreesToHours( RadiansToDegrees( x ) )
 
 namespace ember

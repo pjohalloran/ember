@@ -56,13 +56,26 @@ namespace ember
 			memcpy( asMatrix4, matrix.GetComponentsConst(), sizeof( F32 ) * SixteenComp );
 		}
 
-		void EmberVariant::SetString( const char *str )
+		bool EmberVariant::SetString( const char *str )
 		{
-			DCHECK_NOTNULL_F( str, "invalid parameter" );
-			DCHECK_LE_F( strlen( str ), MaxStringLen, "String can be mamximum of %u characters in length", MaxStringLen );
+			if ( str == nullptr )
+			{
+				return false;
+			}
 
+			U32 length = 0;
+			while ( length < MaxStringLen && str[length] != '\0' )
+			{
+				++length;
+			}
+			if ( length == MaxStringLen )
+			{
+				return false;
+			}
+
+			memmove( asString, str, length + 1 );
 			type = TypeString;
-			strcpy( asString, str );
+			return true;
 		}
 
 		bool EmberVariant::TryGetValue( Point2 &pt ) const
@@ -133,17 +146,24 @@ namespace ember
 			return true;
 		}
 
-		bool EmberVariant::TryGetValue( char *str ) const
+		bool EmberVariant::TryGetValue( char *str, U32 capacity ) const
 		{
-			DCHECK_NOTNULL_F( str );
-
-			if ( type != TypeString )
+			if ( type != TypeString || str == nullptr || capacity == 0 )
 			{
 				return false;
 			}
 
-			strcpy( str, asString );
+			U32 length = 0;
+			while ( length < MaxStringLen && asString[length] != '\0' )
+			{
+				++length;
+			}
+			if ( length == MaxStringLen || length >= capacity )
+			{
+				return false;
+			}
 
+			memmove( str, asString, length + 1 );
 			return true;
 		}
 	} // namespace core

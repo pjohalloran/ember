@@ -1,31 +1,28 @@
 # ember: overview and layout
 
-ember is a hobby game engine, a rewrite of an older engine (`gameframework`) with lessons learned. It is a learning project: simplicity and understanding matter more than features. For the `@author` tag in new file headers, copy the one in a neighbouring file.
+ember is a hobby desktop C++20 game engine. Simplicity and understanding matter more than features. Read [roadmap.md](roadmap.md) for goals, status and open work.
 
-## Goals
-See `roadmap.md` (goals, wanted features and status live there). In short: simplicity first, data-oriented design, desktop only, few and hidden third-party libs, no exceptions.
+## Layout
 
-## Status today
-Early stage. It builds with CMake (C++20) and opens a GLFW window with an OpenGL 4.1 core context, runs a list of "systems" each frame, and has a basic math lib and event types. `ember-demo` is a demo `main.cpp`; the unit tests are in `src/<area>/tests/`. `roadmap.md` tracks progress; read it before large work.
-
-## Repo layout
-| Path | What it is |
+| Path | Contents |
 |---|---|
-| `src/core/` | Basic types (`I32`, `F32`, ...), platform header, `StringHash` (64 bit FNV-1a hash, `"text"_id` literal), `EmberVariant`, timer, EASTL allocator hooks (`ember_eastl_memory.cpp`) |
-| `src/app/` | `EmberApp` (owns and runs the systems), `AbstractSystem`, and the Window, Time, Render, Logging and Profiler systems |
-| `src/events/` | `Event` (id plus up to 8 `EmberVariant` args) and `EventSystem` (still a skeleton) |
-| `src/file/` | `FileSystem` (exe path, uses `std::filesystem`) |
-| `src/input/` | `InputSystem` and listener interfaces for keyboard, mouse and gamepad |
-| `src/scripting/` | `ScriptingSystem` (sol2 plus Lua 5.5) |
-| `src/math/` | Vector3/4, Point2/3, Matrix4, Plane, Frustum, BoundingSphere/Cube, Random |
-| `src/ember-demo/` | Demo console app (`main.cpp`) |
-| `CMakeLists.txt`, `CMakePresets.json`, `vcpkg.json`, `cmake/`, `scripts/` | The build and helper scripts (see `build-and-test.md`) |
-| `.ai/`, `AGENTS.md`, `CLAUDE.md` | Agent rules (`CLAUDE.md` just imports `AGENTS.md`) |
+| `src/core/` | Types, platform header, 64-bit FNV-1a `StringHash` and `"text"_id`, variant, timer, EASTL allocator hooks |
+| `src/app/` | `EmberApp`, `AbstractSystem`, Window, Time, Render, Logging and Profiler systems |
+| `src/events/` | `Event` (up to 8 variant arguments); `EventSystem` is a skeleton |
+| `src/file/` | `FileSystem`, currently exposing the working directory through `std::filesystem` |
+| `src/input/` | Input system and keyboard, mouse and gamepad listeners |
+| `src/scripting/` | sol2/Lua configuration and scripting system |
+| `src/math/` | Vectors, points, Matrix4, Plane, Frustum, bounding volumes and Random |
+| `src/ember-demo/` | Interactive demo; opens a GLFW window with an OpenGL 4.1 core context |
+| `src/<area>/tests/` | Catch2 unit tests |
+| `cmake/`, `scripts/`, root build files | [Build and test](build-and-test.md) |
+| `.ai/`, `AGENTS.md`, `CLAUDE.md` | Agent rules and skills; `CLAUDE.md` imports the entry point |
 
-Generated and ignored, do not commit: `build/` (CMake output and the vcpkg install tree).
+Generated `build/` output, including the vcpkg install tree, is ignored and must not be committed.
 
-## Architecture in brief
-- C++ namespaces mirror folders: `ember::core`, `ember::app`, `ember::events`, `ember::file`, `ember::input`, `ember::math`, `ember::scripting`.
-- `EmberApp` (in `src/app/EmberApp.cpp`) creates every system with an init priority and an update priority, sorts them, then calls `VInitialize` in init order, `VUpdate` in update order, and `VShutdown` in reverse init order. A global `Application` pointer gives access to the app (and to the string hash database).
-- Every system derives from `AbstractSystem` and implements `VInitialize`, `VUpdate`, `VShutdown`, `VGetSystemName`.
-- Systems are plain owning raw pointers, created with `new` in the app constructor and deleted in its destructor. There is no ownership library.
+## Architecture
+
+- Namespaces mirror folders under `ember::`.
+- `EmberApp` owns systems as raw pointers, creates them with `new` and deletes them in its destructor. Each derives from `AbstractSystem` and implements `VInitialize`, `VUpdate`, `VShutdown` and `VGetSystemName`.
+- Systems initialize by init priority, update by update priority and shut down in reverse init order. The global `Application` points to the app.
+- One static `ember` library currently contains all modules because `core` and `app` include each other.

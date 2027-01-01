@@ -31,6 +31,7 @@ namespace ember
 
 		struct EmberVariant
 		{
+			// Total string storage in bytes, including the null terminator (254 characters).
 			static constexpr U32 MaxStringLen = 255;
 			static constexpr U32 TwoComp = 2;
 			static constexpr U32 ThreeComp = 3;
@@ -162,7 +163,8 @@ namespace ember
 
 			void SetMatrix4( const Matrix4 &matrix );
 
-			void SetString( const char *str );
+			// Returns false for null or oversized strings, leaving the value unchanged.
+			bool SetString( const char *str );
 
 			inline bool TryGetValue( bool &value ) const
 			{
@@ -253,7 +255,8 @@ namespace ember
 
 			bool TryGetValue( Matrix4 &matrix ) const;
 
-			bool TryGetValue( char *str ) const;
+			// Capacity includes the null terminator. On failure, the destination is unchanged.
+			bool TryGetValue( char *str, U32 capacity ) const;
 		};
 	} // namespace core
 } // namespace ember

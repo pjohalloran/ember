@@ -19,6 +19,10 @@ namespace ember
 		Matrix4::Matrix4()
 		{
 			memset( _mat, 0, sizeof( F32 ) * NUMBER_ELEMENTS );
+			_mat[M00] = 1.0f;
+			_mat[M11] = 1.0f;
+			_mat[M22] = 1.0f;
+			_mat[M33] = 1.0f;
 		}
 
 		Matrix4::Matrix4( const F32 scaler )

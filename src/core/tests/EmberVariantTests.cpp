@@ -106,15 +106,91 @@ TEST_CASE( "EmberVariant round trips the math types", "[core][variant]" )
 TEST_CASE( "EmberVariant stores strings and copies keep the value", "[core][variant]" )
 {
 	EmberVariant v;
-	v.SetString( "hello" );
+	REQUIRE( v.SetString( "hello" ) );
 	char buf[EmberVariant::MaxStringLen] = { 0 };
-	REQUIRE( v.TryGetValue( buf ) );
+	REQUIRE( v.TryGetValue( buf, sizeof( buf ) ) );
 	REQUIRE( std::string( buf ) == "hello" );
 
 	EmberVariant copy;
 	copy = v;
 	REQUIRE( copy.type == EmberVariant::TypeString );
 	char buf2[EmberVariant::MaxStringLen] = { 0 };
-	REQUIRE( copy.TryGetValue( buf2 ) );
+	REQUIRE( copy.TryGetValue( buf2, sizeof( buf2 ) ) );
 	REQUIRE( std::string( buf2 ) == "hello" );
+}
+
+TEST_CASE( "EmberVariant string capacity includes the terminator", "[core][variant]" )
+{
+	char text[EmberVariant::MaxStringLen];
+	memset( text, 'x', sizeof( text ) - 1 );
+	text[sizeof( text ) - 1] = '\0';
+	EmberVariant v;
+	v.handle = 42;
+	REQUIRE( v.SetString( text ) );
+	char output[EmberVariant::MaxStringLen];
+	REQUIRE( v.TryGetValue( output, sizeof( output ) ) );
+	REQUIRE( strcmp( output, text ) == 0 );
+	REQUIRE( v.handle == 42 );
+	REQUIRE( v.type == EmberVariant::TypeString );
+
+	REQUIRE( v.SetString( "" ) );
+	char empty[1] = { 'x' };
+	REQUIRE( v.TryGetValue( empty, sizeof( empty ) ) );
+	REQUIRE( empty[0] == '\0' );
+}
+
+TEST_CASE( "EmberVariant rejects invalid strings without changing its value", "[core][variant]" )
+{
+	EmberVariant v;
+	REQUIRE( v.SetString( "kept" ) );
+	v.handle = 42;
+	char oversized[EmberVariant::MaxStringLen + 1];
+	memset( oversized, 'x', sizeof( oversized ) - 1 );
+	oversized[sizeof( oversized ) - 1] = '\0';
+	REQUIRE_FALSE( v.SetString( oversized ) );
+	REQUIRE_FALSE( v.SetString( nullptr ) );
+	char output[5];
+	REQUIRE( v.TryGetValue( output, sizeof( output ) ) );
+	REQUIRE( strcmp( output, "kept" ) == 0 );
+	REQUIRE( v.handle == 42 );
+
+	v.SetI32( 17 );
+	REQUIRE_FALSE( v.SetString( oversized ) );
+	I32 number = 0;
+	REQUIRE( v.TryGetValue( number ) );
+	REQUIRE( number == 17 );
+}
+
+TEST_CASE( "EmberVariant string reads respect destination capacity", "[core][variant]" )
+{
+	EmberVariant v;
+	REQUIRE( v.SetString( "hello" ) );
+	char smallBuffer[5] = "kept";
+	REQUIRE_FALSE( v.TryGetValue( smallBuffer, sizeof( smallBuffer ) ) );
+	REQUIRE( strcmp( smallBuffer, "kept" ) == 0 );
+	REQUIRE_FALSE( v.TryGetValue( smallBuffer, 0 ) );
+	REQUIRE_FALSE( v.TryGetValue( nullptr, 6 ) );
+	char exact[6];
+	REQUIRE( v.TryGetValue( exact, sizeof( exact ) ) );
+	REQUIRE( strcmp( exact, "hello" ) == 0 );
+
+	v.SetI32( 17 );
+	REQUIRE_FALSE( v.TryGetValue( smallBuffer, sizeof( smallBuffer ) ) );
+	REQUIRE( strcmp( smallBuffer, "kept" ) == 0 );
+
+	// Public storage may be malformed; reading it must still stay within its bounds.
+	v.type = EmberVariant::TypeString;
+	memset( v.asString, 'x', sizeof( v.asString ) );
+	REQUIRE_FALSE( v.TryGetValue( exact, sizeof( exact ) ) );
+	REQUIRE( strcmp( exact, "hello" ) == 0 );
+}
+
+TEST_CASE( "EmberVariant string copies support overlapping storage", "[core][variant]" )
+{
+	EmberVariant v;
+	REQUIRE( v.SetString( "hello" ) );
+	REQUIRE( v.SetString( v.asString + 1 ) );
+	REQUIRE( strcmp( v.asString, "ello" ) == 0 );
+	REQUIRE( v.TryGetValue( v.asString, sizeof( v.asString ) ) );
+	REQUIRE( strcmp( v.asString, "ello" ) == 0 );
 }
